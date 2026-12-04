@@ -1,3 +1,18 @@
+<p align="center">
+  <img src="profile/assets/profile-banner.svg" alt="Brian Sagini Nyakonu — Finance, Business Intelligence, Data Science and AI" width="100%" />
+</p>
+
+<p align="center">
+  <strong>Finance &amp; Business Intelligence | Data Science | Applied AI</strong><br/>
+  A portfolio of practical analytical systems built around real business questions, transparent methods and decision support.
+</p>
+
+<p align="center">
+  <a href="profile/README.md">View the professional GitHub profile README draft</a>
+</p>
+
+---
+
 # Data Analytics Portfolio
 
 Four analytics projects, one shared Airflow + Postgres stack, a genuinely different problem in
