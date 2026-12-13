@@ -16,7 +16,7 @@ These are configurable development defaults. Published services bind to `127.0.0
 ## Bring up
 
 ```bash
-cp .env.example .env   # populate every required password and Airflow secret as described in README
+python scripts/create_env.py   # generates a private .env with unique required secrets
 
 docker compose up -d --build postgres airflow-init airflow-apiserver airflow-scheduler airflow-dag-processor
 docker compose ps
