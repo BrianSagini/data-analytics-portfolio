@@ -31,6 +31,16 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
+      - name: Validate Docker Compose configuration
+        env:
+          POSTGRES_PASSWORD: ci-only-postgres-password
+          AIRFLOW_DB_PASSWORD: ci-only-airflow-db-password
+          ANALYTICS_RO_PASSWORD: ci-only-readonly-password
+          AIRFLOW_ADMIN_PASSWORD: ci-only-admin-password
+          AIRFLOW_FERNET_KEY: ci-only-fernet-key
+          AIRFLOW_JWT_SECRET: ci-only-jwt-secret
+        run: docker compose config --quiet
+
       - name: Install project dependencies
         run: |
           python -m pip install --upgrade pip
