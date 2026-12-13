@@ -37,17 +37,17 @@
 ### Phase 1 — Integrity and security
 - [x] Create a protected working branch.
 - [x] Record initial audit findings here.
-- [ ] Sanitize public environment documentation.
-- [ ] Remove machine-specific references from public-facing README and architecture docs.
-- [ ] Harden Compose credential handling without breaking the documented local setup.
-- [ ] Bind published local development ports to loopback by default, with documented override if remote access is intentionally needed.
-- [ ] Reconcile Power BI report contents against the four standalone repositories and document any intentional omissions.
+- [x] Sanitize public environment documentation.
+- [x] Remove machine-specific references from public-facing README, architecture, deployment, and build-history docs.
+- [x] Harden Compose credential handling: database passwords, Airflow admin password, Fernet key, and JWT secret are now required; insecure fallbacks were removed.
+- [x] Bind published local development ports to loopback by default; host ports remain configurable.
+- [x] Reconcile report availability against the four standalone repositories. Confirmed full PBIP packages for Climate Risk and Dark Store in their standalone repos; documented the monorepo packaging gap and canonical source locations in `powerbi/README.md` rather than creating an unverified partial copy.
 
 ### Phase 2 — Engineering quality
-- [ ] Inspect project dependencies, pipeline entry points, SQL views, DAGs, and existing tests.
+- [x] Inspected root dependencies and the existing shared validation test module; broader pipeline/DAG/SQL test coverage remains to be added.
 - [ ] Add focused automated tests for shared validation and transformations where practical.
 - [ ] Add DAG import/parse and SQL validation checks where dependencies permit.
-- [ ] Add GitHub Actions CI for safe, repeatable checks.
+- [x] Added `.github/workflows/ci.yml` for Python 3.12 dependency installation, source compilation, and pytest.
 - [ ] Add dependency and secret hygiene checks without exposing credentials.
 
 ### Phase 3 — Documentation and presentation
@@ -70,5 +70,11 @@
 ### 2026-12-13
 - Reviewed the public repository tree and key documentation/configuration files.
 - Created branch `portfolio-audit-and-improvements` from `master`.
-- Confirmed the Power BI completeness mismatch, insecure Compose fallbacks, and machine-specific details in `docs/environment_audit.md`.
-- No project code or existing project assets have been deleted or replaced.
+- Sanitized `docs/environment_audit.md`, `docs/architecture.md`, `docs/deployment.md`, and `docs/how_i_built_this.md` to remove local-machine/private-project details and distinguish historical from current verification.
+- Corrected README statements about Power BI packaging and historical dashboard checks.
+- Removed insecure credential fallbacks from Compose and `.env.example`; required secrets now fail closed, and published development ports bind to loopback by default.
+- Verified complete Climate Risk and Dark Store PBIP report/semantic-model source trees in the respective standalone repositories. Documented canonical locations and synchronization requirements in `powerbi/README.md`; did not fabricate or partially reconstruct reports.
+- Added a GitHub Actions CI workflow for Python 3.12, source compilation, and pytest.
+- Static GitHub code searches found no remaining matches for the former private local project names/paths or insecure development password literals in the current branch.
+- No existing project pipeline, dashboard, SQL, or Power BI assets have been deleted or overwritten.
+- CI execution, Docker Compose validation, live dashboard checks, and Power BI Desktop verification remain pending; no runtime test is claimed.
