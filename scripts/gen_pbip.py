@@ -1,10 +1,13 @@
-"""Generate .pbip / TMDL Power BI project files for the 4 portfolio reports.
+"""Legacy generator for minimal PBIP/TMDL scaffolding.
 
-NEVER opened or validated in Power BI Desktop (see docs/final_release_audit_report.md
-for why). The semantic model (tables/relationships/measures) is authored as
-completely and correctly as this script's author has confidence in the current
-TMDL schema; the Report side is deliberately minimal (pages present, no visuals)
-since hand-authoring visual JSON blind is the highest-risk, least-verifiable part.
+This generator creates page scaffolding without report visuals. The complete,
+canonical report packages are already maintained under powerbi/ and in the
+standalone project repositories. Do not run this against those existing
+packages unless you intentionally want to replace them: existing output folders
+are protected unless POWERBI_FORCE_OVERWRITE=1 is explicitly set.
+
+Power BI Desktop opening, refresh and rendering checks must be performed
+separately; generating JSON/TMDL files is not proof of a valid report.
 """
 import json
 import os
