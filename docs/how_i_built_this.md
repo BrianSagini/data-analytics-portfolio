@@ -39,9 +39,7 @@ things came up getting it stable:
 
 ## Verification
 
-**Airflow**: all four DAGs run end to end against real, timestamped runs (6–30 minutes each,
-Dark Store is the slow one because it parses a real ~45MB spreadsheet). Confirmed by querying
-Airflow's own metadata database directly, not just trusting the CLI.
+**Airflow (historical build verification)**: the original build record reports all four DAGs running end to end against timestamped runs (6–30 minutes each; Dark Store was the slowest because it parses a real ~45MB spreadsheet). This is historical evidence from the original build environment, not a fresh execution on the current branch.
 
 **Dashboards**: historical headless-Chromium testing (Playwright) against all four — page load, chart
 and metric rendering, a filter interaction, zero console/JS errors, and a narrow-viewport
@@ -49,8 +47,7 @@ render. The recorded results are dated September 2026; the current deployment ha
 retested as part of this review. See `scripts/browser_test_results.json` and
 `docs/browser_testing.md` for the historical record.
 
-**KPIs**: I picked one KPI per project and traced it through all three layers — the SQL query, the
-Power BI view built on top of it, and what the live dashboard actually displays:
+**KPIs (historical reconciliation)**: the original build record traced one KPI per project through the SQL query, Power BI view and dashboard output. The recorded values below are historical results, not a current live-service check:
 
 | Project | KPI | SQL | Power BI view | Dashboard | Match |
 |---|---|---|---|---|---|
@@ -93,10 +90,7 @@ imply. In rough order:
    merged the other two into a trend-plus-pattern pairing that suits a report named "Pattern
    Evolution" better split across four thinner pages.
 
-The original build log records Power BI Desktop verification at the time. The current monorepo's
-tracked report packaging is being reconciled against the standalone project repositories; the
-presence of a historical verification note should not be read as proof that every report is
-currently packaged or has been re-opened in the current environment.
+The original build log records manual Power BI Desktop checks during report development. The current monorepo packages have since been synchronized byte-for-byte with the four standalone repository snapshots recorded in `powerbi/README.md`. This review has verified the package inventories and JSON-based structure, but has not opened, refreshed or rendered the reports in Power BI Desktop. Treat the original Desktop checks as historical, not as fresh validation of this synchronized snapshot.
 
 One safety note worth keeping: an early screenshot attempt captured live desktop content that had
 nothing to do with Power BI, and a later one caught the wrong window because focus had shifted.
