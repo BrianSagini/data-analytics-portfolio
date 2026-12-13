@@ -8,8 +8,7 @@ a QA log next to the actual project made the repo read like a test report instea
 ## Infrastructure
 
 Everything runs in its own isolated Docker Compose stack — Postgres 16 on a non-default port
-(5433), Airflow 3.3.1 on LocalExecutor, four Streamlit containers — chosen deliberately so it
-never collides with anything else already running on the machine I built this on. A few real
+(5433), Airflow 3.3.1 on LocalExecutor, four Streamlit containers — chosen deliberately to keep the portfolio independent from unrelated applications. A few real
 things came up getting it stable:
 
 - Postgres 15+ stopped granting `CREATE` on the `public` schema to new roles by default, which
@@ -44,10 +43,11 @@ things came up getting it stable:
 Dark Store is the slow one because it parses a real ~45MB spreadsheet). Confirmed by querying
 Airflow's own metadata database directly, not just trusting the CLI.
 
-**Dashboards**: real headless-Chromium testing (Playwright) against all four — page load, chart
-and metric rendering, a real filter interaction, zero console/JS errors, and a narrow-viewport
-render. Screenshots in `scripts/browser_test_screenshots/`, full detail in
-`docs/browser_testing.md`.
+**Dashboards**: historical headless-Chromium testing (Playwright) against all four — page load, chart
+and metric rendering, a filter interaction, zero console/JS errors, and a narrow-viewport
+render. The recorded results are dated September 2026; the current deployment has not been
+retested as part of this review. See `scripts/browser_test_results.json` and
+`docs/browser_testing.md` for the historical record.
 
 **KPIs**: I picked one KPI per project and traced it through all three layers — the SQL query, the
 Power BI view built on top of it, and what the live dashboard actually displays:
@@ -93,9 +93,10 @@ imply. In rough order:
    merged the other two into a trend-plus-pattern pairing that suits a report named "Pattern
    Evolution" better split across four thinner pages.
 
-Every one of those fixes was confirmed by actually reopening the file in Power BI Desktop and
-watching the page render correctly, not by re-reading the JSON and hoping. Screenshots are in each
-project's `docs/evidence/`.
+The original build log records Power BI Desktop verification at the time. The current monorepo's
+tracked report packaging is being reconciled against the standalone project repositories; the
+presence of a historical verification note should not be read as proof that every report is
+currently packaged or has been re-opened in the current environment.
 
 One safety note worth keeping: an early screenshot attempt captured live desktop content that had
 nothing to do with Power BI, and a later one caught the wrong window because focus had shifted.
