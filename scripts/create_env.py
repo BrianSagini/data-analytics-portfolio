@@ -7,6 +7,7 @@ The script never prints secret values and refuses to overwrite an existing
 from __future__ import annotations
 
 import base64
+import os
 import secrets
 from pathlib import Path
 
@@ -49,12 +50,11 @@ def main() -> None:
     if missing:
         raise SystemExit(f".env.example is missing required keys: {', '.join(sorted(missing))}")
 
-    DESTINATION.write_text("\n".join(updated) + "\n", encoding="utf-8")
-    try:
-        DESTINATION.chmod(0o600)
-    except OSError:
-        # Windows does not support POSIX permission bits in the same way.
-        pass
+    # O_EXCL prevents overwriting a file created between the earlier existence
+    # check and this write. The 0o600 mode protects the secrets on POSIX hosts.
+    descriptor = os.open(DESTINATION, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+        handle.write("\n".join(updated) + "\n")
     print("Created .env with unique secrets. Secret values were not displayed.")
     print("Keep .env private; it is excluded from Git by .gitignore.")
 
