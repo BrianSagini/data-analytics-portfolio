@@ -13,7 +13,8 @@ import json
 import os
 import uuid
 
-OUT_ROOT = r"H:\Claude\data-analytics-portfolio\powerbi"
+OUT_ROOT = os.environ.get("POWERBI_OUTPUT_ROOT", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "powerbi"))
+FORCE_OVERWRITE = os.environ.get("POWERBI_FORCE_OVERWRITE", "").lower() in {"1", "true", "yes"}
 
 PG_TO_TMDL = {
     "text": "string",
@@ -96,6 +97,11 @@ def build_project(project_key, display_name, tables, relationships, pages):
     pages: list of page display names (Executive Overview first).
     """
     base = os.path.join(OUT_ROOT, project_key)
+    if os.path.isdir(base) and os.listdir(base) and not FORCE_OVERWRITE:
+        raise SystemExit(
+            f"Refusing to overwrite existing Power BI package: {base}. "
+            "Set POWERBI_FORCE_OVERWRITE=1 only if replacement is intentional."
+        )
     sm_dir = os.path.join(base, f"{display_name}.SemanticModel")
     rpt_dir = os.path.join(base, f"{display_name}.Report")
     os.makedirs(os.path.join(sm_dir, "definition", "tables"), exist_ok=True)
