@@ -83,41 +83,40 @@ powerbi/0N_*/            each project's .pbip report, mirrored from its standalo
 docs/                    architecture notes, data sourcing, methodology, build log
 ```
 
-I isolated this whole stack deliberately — its own Postgres, its own Airflow, ports chosen to
-avoid clashing with anything else already running on the machine I built this on. The reasoning
-(what else was already running, why I didn't reuse it, service/port/executor choices) is in
-`docs/environment_audit.md` and `docs/architecture.md`.
+The stack is intentionally isolated from other applications: it has its own PostgreSQL service,
+Airflow deployment, and configurable development ports. The design rationale and local setup
+assumptions are documented in `docs/environment_audit.md` and `docs/architecture.md`.
 
 ## Power BI
 
 Every project's Postgres schema exposes read-only `*.powerbi_*` views — the same underlying data
-the Streamlit dashboards read, so the two can never disagree. On top of those, I hand-built a
-complete Power BI report per project: real semantic models (tables, relationships, DAX measures
-checked field-by-field against the SQL), a themed design (a tinted canvas per project's own
-accent palette, dense grids instead of visuals floating in half-empty pages, semantic accent
-colors — red for risk, green for revenue, amber for warnings), and I opened every page of every
-report in Power BI Desktop myself and confirmed it renders with real data before calling any of it
-done. Screenshots are in each project's `docs/evidence/`.
+the Streamlit dashboards read, so the two can never disagree. The intended deliverable is a Power BI report per project, using the same underlying SQL views as
+the Streamlit dashboards. **Repository packaging is currently incomplete:** the tracked report
+folders for Climate Risk and Dark Store do not currently contain complete PBIP projects, while the
+Hiring Bias and Fraud report structures are present. The standalone repositories may contain
+additional report assets; these must be reconciled and verified before this monorepo can claim all
+four reports are packaged here. Do not treat historical desktop checks as evidence that the
+currently tracked report folders are complete. No screenshot evidence is claimed in this repository
+until the corresponding files are committed.
 
 ```
-powerbi/01_climate_risk_business_impact/ClimateRisk.pbip           4 pages, 22 visuals
-powerbi/02_dark_store_intelligence/DarkStoreIntelligence.pbip      4 pages, 23 visuals
-powerbi/03_ai_hiring_bias_detector/HiringBiasDetector.pbip         4 pages, 20 visuals
-powerbi/04_fraud_pattern_evolution/FraudPatternEvolution.pbip      2 pages, 16 visuals
+powerbi/01_climate_risk_business_impact/  incomplete in this repository
+powerbi/02_dark_store_intelligence/       no report files currently tracked
+powerbi/03_ai_hiring_bias_detector/       report structure tracked
+powerbi/04_fraud_pattern_evolution/       report structure tracked
 ```
 
-Fraud's report is 2 pages instead of 4 — I originally split it the same way as the others, found
-two of those pages duplicated a table and a card outright, and merged them rather than leave the
-duplication in. Full design reasoning and page-by-page detail live in each project's own repo
-(linked at the top) under `docs/powerbi_guide.md`; the story of how I actually got here across all
-four — the real bugs, the wrong assumptions I had to correct — is in `docs/how_i_built_this.md`.
+The report structures and design decisions should be checked against the standalone project
+repositories before restoring missing files. Full design reasoning and build history are documented
+in `docs/how_i_built_this.md` and the project-specific guides.
 
 ## Everything else I verified
 
-Real Airflow runs, real headless-browser testing of all four dashboards, and a KPI reconciliation
-that traces one number per project through SQL → Power BI view → live dashboard and checks they
-agree exactly — plus the real bugs that surfaced along the way and how I fixed them. All of that
-is in `docs/how_i_built_this.md` rather than kept as a separate pass/fail audit log.
+The repository includes historical records of Airflow runs, headless-browser testing, and KPI
+reconciliation in `docs/how_i_built_this.md` and `scripts/browser_test_results.json`. These records
+describe checks performed in September 2026; they are historical evidence, not a current health
+check. Live dashboard availability and current pipeline execution have not been independently
+verified as part of this repository review.
 
 ## If something breaks
 
