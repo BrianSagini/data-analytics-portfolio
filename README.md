@@ -42,16 +42,11 @@ know about, not just the results.
 
 ## Running it
 
-```bash
-cp .env.example .env
-# Generate unique values for POSTGRES_PASSWORD, AIRFLOW_DB_PASSWORD,
-# ANALYTICS_RO_PASSWORD and AIRFLOW_ADMIN_PASSWORD, then enter them in .env.
-python -c "import secrets; print(secrets.token_urlsafe(32))"  # run separately for each password
-# Airflow 3 also requires these two generated secrets:
-python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"  # AIRFLOW_FERNET_KEY
-python -c "import secrets; print(secrets.token_urlsafe(32))"                                # AIRFLOW_JWT_SECRET
-# Paste the generated values into .env. Compose now refuses to start if any required password or Airflow secret is blank.
-# Published development ports bind to 127.0.0.1 by default.
+\`\`\`bash
+python scripts/create_env.py
+# The script creates .env with unique passwords and Airflow encryption/JWT secrets.
+# It refuses to overwrite an existing .env and never prints secret values.
+\`\`\`
 
 docker compose up -d --build postgres airflow-init airflow-apiserver airflow-scheduler airflow-dag-processor
 docker compose ps   # airflow-init should exit 0, everything else healthy/starting
