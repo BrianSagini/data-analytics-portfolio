@@ -4,7 +4,7 @@
 **Base branch:** `master`  
 **Working branch:** `portfolio-audit-and-improvements`  
 **Audit date:** 2026-12-13  
-**Status:** First implementation pass complete. Desktop and live-service validation remain outstanding.
+**Status:** First implementation pass complete. Docker/Airflow runtime, live application and data reconciliation validation remain outstanding. Power BI Desktop validation is explicitly deferred and excluded from the current completion scope by user decision.
 
 ## Operating rules
 
@@ -55,10 +55,10 @@
 
 These checks cannot be honestly marked complete from the current GitHub-hosted environment:
 
-- [ ] **Docker runtime:** start the full stack, run all four Airflow DAGs, confirm PostgreSQL initialization, and inspect service health.
-- [ ] **Live dashboards:** verify each Streamlit and AutoML deployment in a real browser. Current web access could not independently retrieve the Streamlit URLs, so their availability is unconfirmed—not declared down.
-- [ ] **Power BI Desktop:** open all four PBIP files, refresh each semantic model against the intended PostgreSQL source, and inspect every page/visual. CI validates file structure only.
-- [ ] **End-to-end data reconciliation:** run the pipelines and compare selected SQL, Streamlit and Power BI KPIs against the same current dataset.
+- [ ] **Docker runtime:** start/confirm the full stack, run all four Airflow DAGs, confirm PostgreSQL initialization, inspect service health and capture task logs. User has confirmed Docker is running; actual runtime results still need verification.
+- [ ] **Live dashboards:** verify each Streamlit and AutoML deployment in a real browser. Automated web retrieval could not independently access the Streamlit URLs, so their availability is unconfirmed—not declared down.
+- [x] **Power BI Desktop:** deferred by user decision because Power BI Desktop is not available in the current environment. Power BI package structural validation remains passed; visual/semantic-model validation is not claimed and is not a blocker for the remaining workflow.
+- [ ] **End-to-end data reconciliation:** run the pipelines and compare selected SQL and Streamlit KPIs against the same current dataset. Power BI comparison is deferred with Desktop validation.
 - [ ] **Final merge:** review the completed pull request and merge only after the remaining external validation or an explicit decision to accept those limitations.
 
 ## Change log
@@ -78,3 +78,11 @@ These checks cannot be honestly marked complete from the current GitHub-hosted e
 - Updated browser-testing and build-history documentation to distinguish historical evidence from current verification.
 - GitHub Actions passed on the latest reviewed commit `b7cf16ccf87f99c3cb992f14187c25430ac72424`: Compose configuration, Python compilation, PBIP structural validation and 12 pytest cases all passed.
 - No existing pipeline, dashboard or SQL project was intentionally deleted or rewritten.
+
+
+### 2026-12-13 — Scope decision
+
+- User confirmed Docker has been restarted and is running.
+- User requested that Power BI Desktop validation be set aside because Power BI Desktop is not available online in the current environment.
+- The remaining completion workflow is Docker/PostgreSQL/Airflow runtime validation, deployed Streamlit/AutoML checks, SQL-to-dashboard KPI reconciliation, and final documentation/release review.
+- Power BI package integrity and structural validation remain recorded as complete; visual rendering and semantic-model refresh are explicitly deferred and are not represented as passed.
