@@ -50,7 +50,7 @@ python -c "import secrets; print(secrets.token_urlsafe(32))"  # run separately f
 # Airflow 3 also requires these two generated secrets:
 python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"  # AIRFLOW_FERNET_KEY
 python -c "import secrets; print(secrets.token_urlsafe(32))"                                # AIRFLOW_JWT_SECRET
-# Paste the generated values into .env. Compose now refuses to start with blank passwords.
+# Paste the generated values into .env. Compose now refuses to start if any required password or Airflow secret is blank.
 # Published development ports bind to 127.0.0.1 by default.
 
 docker compose up -d --build postgres airflow-init airflow-apiserver airflow-scheduler airflow-dag-processor
