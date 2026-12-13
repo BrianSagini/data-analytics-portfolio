@@ -74,7 +74,7 @@ See repo root listing (`README.md`) — top-level: `airflow/`, `database/`, `sha
 
 ## Credential management
 
-- All secrets are read from environment variables via `.env` (git-ignored), with variable names documented in `.env.example`. Compose requires non-empty database and Airflow admin passwords; it has no insecure password fallbacks.
+- All secrets are read from environment variables via `.env` (git-ignored), with variable names documented in `.env.example`. Compose requires all database and Airflow passwords plus the Fernet and JWT secrets; no insecure password fallbacks are provided.
 - No API key is required for any of the four projects' primary data sources (see `docs/data_sources.md`) — this was verified live, not assumed.
 - Airflow Connections are used only if a future optional data source needs one; none are hardcoded in DAG files.
 - Postgres roles: one read-write role for the ETL/Airflow user, one read-only role for dashboards (least privilege).
@@ -82,7 +82,8 @@ See repo root listing (`README.md`) — top-level: `airflow/`, `database/`, `sha
 ## Startup / shutdown
 
 ```bash
-# from repo root, after `cp .env.example .env`
+# from repo root; generate a private .env and refuse to overwrite an existing one
+python scripts/create_env.py
 docker compose up -d --build      # start Postgres + Airflow (init runs once and exits 0)
 docker compose ps                  # confirm airflow-init exited 0, others healthy
 docker compose logs -f airflow-init  # first-run troubleshooting
