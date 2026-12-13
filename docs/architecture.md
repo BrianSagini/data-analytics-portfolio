@@ -41,7 +41,7 @@
 
 | Service | Image | Host port | Purpose |
 |---|---|---|---|
-| `airflow-postgres` | `postgres:16` (reused, already local) | 5433 | Airflow metadata (`airflow` DB) + analytics data (`analytics` DB, one schema per project) |
+| `postgres` | `postgres:16` (reused, already local) | 5433 | Airflow metadata (`airflow` DB) + analytics data (`analytics` DB, one schema per project) |
 | `airflow-init` | built from `airflow/Dockerfile` | — | One-shot: migrate DB, create admin user (idempotent — checks first) |
 | `airflow-apiserver` | built from `airflow/Dockerfile` | 8081 | Airflow 3.x webserver/API |
 | `airflow-scheduler` | built from `airflow/Dockerfile` | — | Schedules/executes DAGs (LocalExecutor) |
@@ -84,12 +84,13 @@ See repo root listing (`README.md`) — top-level: `airflow/`, `database/`, `sha
 ```bash
 # from repo root; generate a private .env and refuse to overwrite an existing one
 python scripts/create_env.py
-docker compose up -d --build      # start Postgres + Airflow (init runs once and exits 0)
-docker compose ps                  # confirm airflow-init exited 0, others healthy
+docker compose up -d --build postgres airflow-init airflow-apiserver airflow-scheduler airflow-dag-processor
+docker compose ps
 docker compose logs -f airflow-init  # first-run troubleshooting
 
-# dashboards (run locally against the container's published Postgres port, not in Compose,
-# so they can be iterated on without a rebuild — see docs/deployment.md)
+# after the relevant DAGs have completed, start the dashboard containers:
+docker compose up -d --build dashboard-climate dashboard-darkstore dashboard-hiring dashboard-fraud
+
 docker compose down                # stop everything, keep volumes (no -v)
 ```
 
