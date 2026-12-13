@@ -42,11 +42,11 @@ know about, not just the results.
 
 ## Running it
 
-\`\`\`bash
+```bash
 python scripts/create_env.py
 # The script creates .env with unique passwords and Airflow encryption/JWT secrets.
 # It refuses to overwrite an existing .env and never prints secret values.
-\`\`\`
+```
 
 docker compose up -d --build postgres airflow-init airflow-apiserver airflow-scheduler airflow-dag-processor
 docker compose ps   # airflow-init should exit 0, everything else healthy/starting
