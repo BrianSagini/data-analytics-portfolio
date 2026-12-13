@@ -74,7 +74,7 @@
 - Corrected README statements about Power BI packaging and historical dashboard checks.
 - Removed insecure credential fallbacks from Compose and `.env.example`; required secrets now fail closed, and published development ports bind to loopback by default.
 - Verified complete Climate Risk and Dark Store PBIP report/semantic-model source trees in the respective standalone repositories. Documented canonical locations and synchronization requirements in `powerbi/README.md`; did not fabricate or partially reconstruct reports.
-- Added a GitHub Actions CI workflow for Python 3.12, source compilation, and pytest.
+- Added a GitHub Actions CI workflow for Docker Compose configuration validation, Python 3.12 source compilation, and pytest.
 - Static GitHub code searches found no remaining matches for the former private local project names/paths or insecure development password literals in the current branch.
 - No existing project pipeline, dashboard, SQL, or Power BI assets have been deleted or overwritten.
-- CI execution, Docker Compose validation, live dashboard checks, and Power BI Desktop verification remain pending; no runtime test is claimed.
+- GitHub Actions was triggered by the draft PR; its status is being monitored. Docker Compose runtime startup, live dashboard checks, and Power BI Desktop verification remain outside the current hosted CI checks; no such runtime test is claimed.
