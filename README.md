@@ -36,20 +36,28 @@ Each is also published as its own self-contained repo if you want to see one in 
 [fraud-pattern-evolution-tracker](https://github.com/BrianSagini/fraud-pattern-evolution-tracker).
 This repo is where I actually built and ran them together, sharing one Airflow instance.
 
-See `docs/data_sources.md` for exactly what's real vs. synthetic in each project, and each
-project's `docs/methodology_*.md` for formulas, assumptions, and limitations I want a reader to
-know about, not just the results.
+Explore the [project case studies](docs/case_studies/) for the business questions, data provenance,
+analytical workflow, outputs and limitations. See `docs/data_sources.md` and the methodology guides
+for detailed source attribution, formulas, assumptions and responsible interpretation.
+
+## Project case studies
+
+| Project | Case study |
+|---|---|
+| Climate Risk & Business Impact | [Business question, risk scoring and scenario analysis](docs/case_studies/01-climate-risk-business-impact.md) |
+| Dark Store Intelligence | [Retail demand, inventory simulation and operational analytics](docs/case_studies/02-dark-store-intelligence.md) |
+| AI Hiring Bias Detector | [Fairness metrics and responsible-AI audit](docs/case_studies/03-ai-hiring-bias-detector.md) |
+| Fraud Pattern Evolution Tracker | [Graph analytics, anomaly detection and evaluation](docs/case_studies/04-fraud-pattern-evolution.md) |
 
 ## Running it
 
 ```bash
 python scripts/create_env.py
-# The script creates .env with unique passwords and Airflow encryption/JWT secrets.
+# Creates .env with unique passwords and Airflow encryption/JWT secrets.
 # It refuses to overwrite an existing .env and never prints secret values.
-```
 
 docker compose up -d --build postgres airflow-init airflow-apiserver airflow-scheduler airflow-dag-processor
-docker compose ps   # airflow-init should exit 0, everything else healthy/starting
+docker compose ps   # airflow-init should exit 0; the other services should become healthy
 ```
 
 Airflow's at http://localhost:8081. From there, or the CLI:
@@ -79,7 +87,7 @@ database/init/           first-boot Postgres bootstrap (roles, schemas)
 shared/                  ingestion/validation/database helpers used by every DAG
 projects/0N_*/           each project's pipeline.py, sql/, dashboard/app.py, data_raw/
 powerbi/0N_*/            each project's .pbip report, mirrored from its standalone repo
-docs/                    architecture notes, data sourcing, methodology, build log
+docs/                    architecture, data sources, methodology, case studies, build log
 ```
 
 The stack is intentionally isolated from other applications: it has its own PostgreSQL service,
@@ -88,15 +96,12 @@ assumptions are documented in `docs/environment_audit.md` and `docs/architecture
 
 ## Power BI
 
-Every project's Postgres schema exposes read-only `*.powerbi_*` views — the same underlying data
-the Streamlit dashboards read, so the two can never disagree. The intended deliverable is a Power BI report per project, using the same underlying SQL views as
-the Streamlit dashboards. **Repository packaging is currently incomplete:** the tracked report
-folders for Climate Risk and Dark Store do not currently contain complete PBIP projects, while the
-Hiring Bias and Fraud report structures are present. The standalone repositories may contain
-additional report assets; these must be reconciled and verified before this monorepo can claim all
-four reports are packaged here. Do not treat historical desktop checks as evidence that the
-currently tracked report folders are complete. No screenshot evidence is claimed in this repository
-until the corresponding files are committed.
+Every project's Postgres schema exposes read-only `*.powerbi_*` views for reporting.
+The four text-based PBIP report packages and semantic models are now tracked in this repository.
+The package inventory and standalone source snapshots are documented in
+[`powerbi/README.md`](powerbi/README.md). The report structures have been restored and their
+relative report-to-model paths checked; opening, refreshing and rendering every report in Power BI
+Desktop remains a separate validation step and is not claimed as completed here.
 
 ```
 powerbi/01_climate_risk_business_impact/  ClimateRisk.pbip + report + semantic model
