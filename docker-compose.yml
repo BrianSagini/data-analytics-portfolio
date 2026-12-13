@@ -153,7 +153,7 @@ services:
     container_name: analytics-portfolio-dashboard-darkstore
     env_file: [.env]
     environment:
-      ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:-analytics_ro_dev_password}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
+      ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:?Set ANALYTICS_RO_PASSWORD in .env}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
     command: ["streamlit", "run", "projects/02_dark_store_intelligence/dashboard/app.py", "--server.port=8502", "--server.address=0.0.0.0"]
     ports:
       - "127.0.0.1:${DARKSTORE_DASHBOARD_PORT:-8502}:8502"
@@ -168,7 +168,7 @@ services:
     container_name: analytics-portfolio-dashboard-hiring
     env_file: [.env]
     environment:
-      ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:-analytics_ro_dev_password}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
+      ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:?Set ANALYTICS_RO_PASSWORD in .env}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
     command: ["streamlit", "run", "projects/03_ai_hiring_bias_detector/dashboard/app.py", "--server.port=8503", "--server.address=0.0.0.0"]
     ports:
       - "127.0.0.1:${HIRING_DASHBOARD_PORT:-8503}:8503"
@@ -183,7 +183,7 @@ services:
     container_name: analytics-portfolio-dashboard-fraud
     env_file: [.env]
     environment:
-      ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:-analytics_ro_dev_password}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
+      ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:?Set ANALYTICS_RO_PASSWORD in .env}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
     command: ["streamlit", "run", "projects/04_fraud_pattern_evolution/dashboard/app.py", "--server.port=8504", "--server.address=0.0.0.0"]
     ports:
       - "127.0.0.1:${FRAUD_DASHBOARD_PORT:-8504}:8504"
