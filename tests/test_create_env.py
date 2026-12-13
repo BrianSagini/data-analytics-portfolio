@@ -40,7 +40,8 @@ def test_create_env_generates_required_unique_secrets(tmp_path, monkeypatch, cap
     assert all(values[name] for name in secret_names)
     assert len({values[name] for name in secret_names}) == len(secret_names)
     assert values["AIRFLOW_UID"] == "50000"
-    assert "secret values" not in capsys.readouterr().out.lower()
+    output = capsys.readouterr().out
+    assert all(values[name] not in output for name in secret_names)
 
 
 def test_create_env_refuses_to_overwrite_existing_file(tmp_path, monkeypatch):
