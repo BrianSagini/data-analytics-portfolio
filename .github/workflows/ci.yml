@@ -70,7 +70,10 @@ jobs:
           python -m pip install -r requirements.txt
 
       - name: Compile Python sources
-        run: python -m compileall -q airflow shared projects
+        run: python -m compileall -q airflow shared projects scripts
+
+      - name: Validate Power BI project packages
+        run: python scripts/validate_powerbi_packages.py
 
       - name: Run automated tests
         run: python -m pytest -q
