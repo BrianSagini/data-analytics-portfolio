@@ -51,7 +51,7 @@
 | `dashboard-hiring` | `python:3.12-slim` + streamlit | 8503 | Project 3 dashboard |
 | `dashboard-fraud` | `python:3.12-slim` + streamlit | 8504 | Project 4 dashboard |
 
-No Redis/Celery: LocalExecutor is sufficient at this workload (4 lightweight DAGs, daily/on-demand schedules) — matches the pattern already used by `atlas-ai-trading`'s Airflow, avoiding unneeded infrastructure.
+No Redis/Celery: LocalExecutor is sufficient for this workload (four lightweight DAGs with daily/on-demand schedules), so a separate message broker is unnecessary.
 
 ## Executor & auth
 
@@ -74,7 +74,7 @@ See repo root listing (`README.md`) — top-level: `airflow/`, `database/`, `sha
 
 ## Credential management
 
-- All secrets read from environment variables via `.env` (git-ignored), templated in `.env.example`.
+- All secrets are read from environment variables via `.env` (git-ignored), with variable names documented in `.env.example`. Compose requires non-empty database and Airflow admin passwords; it has no insecure password fallbacks.
 - No API key is required for any of the four projects' primary data sources (see `docs/data_sources.md`) — this was verified live, not assumed.
 - Airflow Connections are used only if a future optional data source needs one; none are hardcoded in DAG files.
 - Postgres roles: one read-write role for the ETL/Airflow user, one read-only role for dashboards (least privilege).
@@ -94,6 +94,6 @@ docker compose down                # stop everything, keep volumes (no -v)
 
 ## Reuse decisions carried over from the environment audit
 
-- Isolated stack, not wired into `atlas-ai-trading`'s Airflow (see `docs/environment_audit.md`).
-- Base images (`apache/airflow:3.3.1-python3.13`, `postgres:16`) reused from local cache, not re-pulled.
-- Host ports chosen to avoid the 5432/5434/6379/8080 already in use by the other two projects.
+- Isolated stack, not coupled to another application's orchestration or database (see `docs/environment_audit.md`).
+- Base images are specified explicitly in the Docker configuration; Docker may pull them when they are not already available locally.
+- Host ports are configurable through `.env`; published development services bind to `127.0.0.1` by default.
