@@ -29,7 +29,7 @@ The stack uses one PostgreSQL service for its two logical databases to keep the 
 
 ## Reproducibility and security notes
 
-- Copy `.env.example` to `.env` and generate unique, strong values for all required passwords and Airflow secrets.
+- Run `python scripts/create_env.py` to create a private `.env` with unique secrets. The script refuses to overwrite an existing `.env` and never prints secret values.
 - Never commit `.env`, credentials, private keys, database dumps containing personal data, or production connection strings.
 - Keep local development services bound to loopback unless remote access is explicitly required and protected by an appropriate network/security layer.
 - Use a managed secrets store and hardened deployment configuration for production; this local Compose setup is not a production security architecture.
