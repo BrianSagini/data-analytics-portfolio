@@ -39,9 +39,9 @@
 ### 3. Engineering quality
 
 - [x] Hardened shared dataframe validation: missing constraint columns are reported as schema errors, non-numeric range values are rejected cleanly, and invalid thresholds are rejected.
-- [x] Expanded unit coverage for shared validation.
+- [x] Expanded unit coverage for shared validation.\n- [x] Added tests for environment-secret generation, uniqueness and no-overwrite behaviour.
 - [x] Added GitHub Actions CI for Docker Compose configuration validation, Python 3.12 dependency installation, source compilation, PBIP package validation and pytest.
-- [x] GitHub Actions passed on commit `9a3575c1a321d2761af170272e366bf4d85f2d48`: Compose validation passed, Python compilation passed, all four PBIP packages passed structural validation, and **10 tests passed**.
+- [x] GitHub Actions passed on the latest reviewed commit `b7cf16ccf87f99c3cb992f14187c25430ac72424`: Compose validation passed, Python compilation passed, all four PBIP packages passed structural validation, and **12 tests passed**. The suite now also verifies secure `.env` generation and that existing `.env` files are never overwritten.
 
 ### 4. Documentation and portfolio presentation
 
@@ -76,5 +76,5 @@ These checks cannot be honestly marked complete from the current GitHub-hosted e
   - Fraud Pattern: `26fea5f961292999fae062f40a86079a8fa86ec5`
 - Added PBIP structural validation, shared dataframe validation tests, CI and four case studies.
 - Updated browser-testing and build-history documentation to distinguish historical evidence from current verification.
-- GitHub Actions passed on the recorded commit: Compose configuration, Python compilation, PBIP structural validation and 10 pytest cases all passed.
+- GitHub Actions passed on the latest reviewed commit `b7cf16ccf87f99c3cb992f14187c25430ac72424`: Compose configuration, Python compilation, PBIP structural validation and 12 pytest cases all passed.
 - No existing pipeline, dashboard or SQL project was intentionally deleted or rewritten.
