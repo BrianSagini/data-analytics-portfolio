@@ -11,13 +11,12 @@
 | Dashboard — Hiring Bias | 8503 |
 | Dashboard — Fraud Pattern | 8504 |
 
-Chosen to avoid the 5432/5434/6379/8080 already used by two other unrelated local Docker
-projects on this machine (`ai-video-factory`, `atlas-ai-trading`) — see `docs/environment_audit.md`.
+These are configurable development defaults. Published services bind to `127.0.0.1` by default; change the port variables in `.env` if a port is already occupied. See `docs/environment_audit.md`.
 
 ## Bring up
 
 ```bash
-cp .env.example .env   # then generate & paste AIRFLOW_FERNET_KEY / AIRFLOW_JWT_SECRET, see README
+cp .env.example .env   # populate every required password and Airflow secret as described in README
 
 docker compose up -d --build postgres airflow-init airflow-apiserver airflow-scheduler airflow-dag-processor
 docker compose ps
@@ -62,6 +61,6 @@ docker compose down -v       # ALSO deletes all data -- only do this deliberatel
   in addition to anything you `dags trigger` manually — see the gotcha in `docs/airflow_guide.md`.
 - Healthcheck timeouts for the scheduler/dag-processor are set to 30s (not Airflow's more common
   10s default) because `airflow jobs check`'s own cold-start cost showed up as a flaky `unhealthy`
-  status under concurrent CPU load from other Docker projects on this machine — functionally
+  status under concurrent CPU load — functionally
   harmless (confirmed via a full successful DAG run while "unhealthy"), but the longer timeout
   avoids the noise.
