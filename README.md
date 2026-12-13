@@ -62,7 +62,7 @@ docker compose up -d --build postgres airflow-init airflow-apiserver airflow-sch
 docker compose ps   # airflow-init should exit 0; the other services should become healthy
 ```
 
-Airflow's at http://localhost:8081. From there, or the CLI:
+Airflow is available at http://localhost:8081. You can manage the DAGs there or through the CLI:
 
 ```bash
 docker compose exec airflow-scheduler airflow dags unpause climate_risk_pipeline
