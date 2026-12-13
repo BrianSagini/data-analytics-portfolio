@@ -1,8 +1,6 @@
-# Airflow 3.3.1, LocalExecutor, single Postgres instance hosting both the
-# Airflow metadata DB and the "analytics" application DB (one schema per
-# project) -- see docs/architecture.md and docs/environment_audit.md for why
-# this repo gets its own isolated stack instead of reusing atlas-ai-trading's
-# Airflow, and why there's no Redis here (LocalExecutor needs none).
+# Airflow 3.3.1, LocalExecutor, one PostgreSQL service hosting the Airflow
+# metadata database and the analytics database. See docs/architecture.md and
+# docs/environment_audit.md for isolation and service design rationale.
 x-airflow-common:
   &airflow-common
   build:
@@ -15,7 +13,7 @@ x-airflow-common:
     &airflow-common-env
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
     AIRFLOW__CORE__AUTH_MANAGER: airflow.providers.fab.auth_manager.fab_auth_manager.FabAuthManager
-    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_DB_USER:-airflow}:${AIRFLOW_DB_PASSWORD:-airflow_dev_password}@postgres:5432/${AIRFLOW_DB_NAME:-airflow}
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://${AIRFLOW_DB_USER:-airflow}:${AIRFLOW_DB_PASSWORD:?Set AIRFLOW_DB_PASSWORD in .env}@postgres:5432/${AIRFLOW_DB_NAME:-airflow}
     AIRFLOW__CORE__FERNET_KEY: ${AIRFLOW_FERNET_KEY:-}
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
     AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
@@ -24,7 +22,7 @@ x-airflow-common:
     AIRFLOW__SCHEDULER__ENABLE_HEALTH_CHECK: 'true'
     # Containers reach Postgres by service name on its container-internal
     # port regardless of the host port POSTGRES_HOST_PORT publishes below.
-    ANALYTICS_DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-analytics}:${POSTGRES_PASSWORD:-analytics_dev_password}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
+    ANALYTICS_DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-analytics}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
     PYTHONPATH: /opt/airflow
   volumes:
     - ./airflow/dags:/opt/airflow/dags
@@ -52,9 +50,9 @@ services:
       AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD:-airflow_dev_password}
       ANALYTICS_DB_NAME: ${ANALYTICS_DB_NAME:-analytics}
       ANALYTICS_RO_USER: ${ANALYTICS_RO_USER:-analytics_ro}
-      ANALYTICS_RO_PASSWORD: ${ANALYTICS_RO_PASSWORD:-analytics_ro_dev_password}
+      ANALYTICS_RO_PASSWORD: ${ANALYTICS_RO_PASSWORD:?Set ANALYTICS_RO_PASSWORD in .env}
     ports:
-      - "${POSTGRES_HOST_PORT:-5433}:5432"
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./database/init:/docker-entrypoint-initdb.d
@@ -76,7 +74,7 @@ services:
         /entrypoint airflow db migrate
         airflow users list | grep -q "^${AIRFLOW_ADMIN_USER:-admin} " || /entrypoint airflow users create \
           --username "${AIRFLOW_ADMIN_USER:-admin}" \
-          --password "${AIRFLOW_ADMIN_PASSWORD:-admin_dev_password}" \
+          --password "${AIRFLOW_ADMIN_PASSWORD:?Set AIRFLOW_ADMIN_PASSWORD in .env}" \
           --firstname Portfolio \
           --lastname Admin \
           --role Admin \
@@ -88,7 +86,7 @@ services:
     container_name: analytics-portfolio-airflow-apiserver
     command: api-server
     ports:
-      - "${AIRFLOW_HOST_PORT:-8081}:8080"
+      - "127.0.0.1:${AIRFLOW_HOST_PORT:-8081}:8080"
     healthcheck:
       test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
       interval: 30s
@@ -143,7 +141,7 @@ services:
       ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:-analytics_ro_dev_password}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
     command: ["streamlit", "run", "projects/01_climate_risk_business_impact/dashboard/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
     ports:
-      - "${CLIMATE_DASHBOARD_PORT:-8501}:8501"
+      - "127.0.0.1:${CLIMATE_DASHBOARD_PORT:-8501}:8501"
     depends_on:
       postgres:
         condition: service_healthy
@@ -158,7 +156,7 @@ services:
       ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:-analytics_ro_dev_password}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
     command: ["streamlit", "run", "projects/02_dark_store_intelligence/dashboard/app.py", "--server.port=8502", "--server.address=0.0.0.0"]
     ports:
-      - "${DARKSTORE_DASHBOARD_PORT:-8502}:8502"
+      - "127.0.0.1:${DARKSTORE_DASHBOARD_PORT:-8502}:8502"
     depends_on:
       postgres:
         condition: service_healthy
@@ -173,7 +171,7 @@ services:
       ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:-analytics_ro_dev_password}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
     command: ["streamlit", "run", "projects/03_ai_hiring_bias_detector/dashboard/app.py", "--server.port=8503", "--server.address=0.0.0.0"]
     ports:
-      - "${HIRING_DASHBOARD_PORT:-8503}:8503"
+      - "127.0.0.1:${HIRING_DASHBOARD_PORT:-8503}:8503"
     depends_on:
       postgres:
         condition: service_healthy
@@ -188,7 +186,7 @@ services:
       ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:-analytics_ro_dev_password}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
     command: ["streamlit", "run", "projects/04_fraud_pattern_evolution/dashboard/app.py", "--server.port=8504", "--server.address=0.0.0.0"]
     ports:
-      - "${FRAUD_DASHBOARD_PORT:-8504}:8504"
+      - "127.0.0.1:${FRAUD_DASHBOARD_PORT:-8504}:8504"
     depends_on:
       postgres:
         condition: service_healthy
