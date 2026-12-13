@@ -110,9 +110,9 @@ powerbi/03_ai_hiring_bias_detector/       report structure tracked
 powerbi/04_fraud_pattern_evolution/       report structure tracked
 ```
 
-The report structures and design decisions should be checked against the standalone project
-repositories before restoring missing files. Full design reasoning and build history are documented
-in `docs/how_i_built_this.md` and the project-specific guides.
+The canonical report locations, current monorepo packaging status, and safe synchronization rules
+are documented in [`powerbi/README.md`](powerbi/README.md). Full design reasoning and build history
+are documented in `docs/how_i_built_this.md` and the project-specific guides.
 
 ## Everything else I verified
 
