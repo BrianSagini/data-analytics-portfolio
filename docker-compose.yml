@@ -43,11 +43,11 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-analytics}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-analytics_dev_password}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
       POSTGRES_DB: ${POSTGRES_USER:-analytics}
       AIRFLOW_DB_NAME: ${AIRFLOW_DB_NAME:-airflow}
       AIRFLOW_DB_USER: ${AIRFLOW_DB_USER:-airflow}
-      AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD:-airflow_dev_password}
+      AIRFLOW_DB_PASSWORD: ${AIRFLOW_DB_PASSWORD:?Set AIRFLOW_DB_PASSWORD in .env}
       ANALYTICS_DB_NAME: ${ANALYTICS_DB_NAME:-analytics}
       ANALYTICS_RO_USER: ${ANALYTICS_RO_USER:-analytics_ro}
       ANALYTICS_RO_PASSWORD: ${ANALYTICS_RO_PASSWORD:?Set ANALYTICS_RO_PASSWORD in .env}
@@ -138,7 +138,7 @@ services:
     container_name: analytics-portfolio-dashboard-climate
     env_file: [.env]
     environment:
-      ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:-analytics_ro_dev_password}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
+      ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:?Set ANALYTICS_RO_PASSWORD in .env}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
     command: ["streamlit", "run", "projects/01_climate_risk_business_impact/dashboard/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
     ports:
       - "127.0.0.1:${CLIMATE_DASHBOARD_PORT:-8501}:8501"
