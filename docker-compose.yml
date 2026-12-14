@@ -54,6 +54,9 @@ services:
         condition: service_healthy
 
   dashboard-darkstore:
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
     image: analytics-portfolio-python:3.12
     container_name: analytics-portfolio-dashboard-darkstore
     env_file: [.env]
@@ -67,6 +70,9 @@ services:
         condition: service_healthy
 
   dashboard-hiring:
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
     image: analytics-portfolio-python:3.12
     container_name: analytics-portfolio-dashboard-hiring
     env_file: [.env]
@@ -80,6 +86,9 @@ services:
         condition: service_healthy
 
   dashboard-fraud:
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
     image: analytics-portfolio-python:3.12
     container_name: analytics-portfolio-dashboard-fraud
     env_file: [.env]
