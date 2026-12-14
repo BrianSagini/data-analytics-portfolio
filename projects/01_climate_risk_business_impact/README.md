@@ -86,6 +86,22 @@ The dashboard's business exposure caption explicitly identifies the financial as
 
 Deployment links are provided for portfolio navigation; their current availability is not guaranteed by repository CI.
 
+## Recorded AutoML model results
+
+The archived H2O AutoML leaderboard from **20 September 2026** contains 22 candidate models for the target `monthly_risk_score`. Its rank-one model was a Gradient Boosting Machine (GBM).
+
+| Recorded measure | Leaderboard result |
+|---|---:|
+| Model family | GBM |
+| Mean absolute error (MAE) | 1.0456 |
+| Root mean squared error (RMSE) | 2.3435 |
+| Mean squared error (MSE) | 5.4922 |
+| Root mean squared log error (RMSLE) | 0.0790 |
+
+These are historical leaderboard metrics copied from the saved output of the [original climate-risk modelling notebook](https://github.com/BrianSagini/climate-risk-business-impact-analyzer/blob/master/climate_risk_model.ipynb). They are not a new training run or an independent validation on the current monorepo branch. The target is a project-generated monthly risk score, not observed insured loss or verified physical damage. Consequently, low prediction error against this target does not establish that the heuristic risk score is scientifically valid or that the model predicts real-world climate losses.
+
+The companion AutoML page displays the archived leaderboard snapshot; it does not retrain the models.
+
 ## Repository components
 
 | Path | Purpose |
