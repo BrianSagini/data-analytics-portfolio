@@ -28,7 +28,7 @@ for attempt in {1..30}; do
   if docker compose exec -T postgres psql \
       -U "$POSTGRES_USER" \
       -d "$ANALYTICS_DB_NAME" \
-      -Atqc "SELECT 1 FROM pg_roles WHERE rolname = '$ANALYTICS_RO_USER'" 2>/dev/null | grep -qx "1"; then
+      -Atqc "SELECT 1 WHERE EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '$ANALYTICS_RO_USER') AND EXISTS (SELECT 1 FROM information_schema.schemata WHERE schema_name = 'climate_risk') AND EXISTS (SELECT 1 FROM information_schema.schemata WHERE schema_name = 'dark_store') AND EXISTS (SELECT 1 FROM information_schema.schemata WHERE schema_name = 'hiring_bias') AND EXISTS (SELECT 1 FROM information_schema.schemata WHERE schema_name = 'fraud_pattern')" 2>/dev/null | grep -qx "1"; then
     ready=true
     break
   fi
