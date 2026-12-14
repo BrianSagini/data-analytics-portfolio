@@ -103,6 +103,43 @@ docker compose up -d --build dashboard-hiring
 
 The local dashboard port is 8503 by default. In GitHub Codespaces, use the forwarded port shown in the Ports panel.
 
+## Repository structure
+
+```text
+03_ai_hiring_bias_detector/
+├── pipeline.py              # Synthetic data generation and fairness analysis
+├── data_raw/                # Generated/source-data storage location
+├── sql/
+│   ├── 001_schema.sql
+│   ├── 002_fairness_metrics.sql
+│   └── 003_powerbi_views.sql
+├── dashboard/app.py         # Streamlit fairness-audit dashboard
+└── automl/app.py            # Historical AutoML leaderboard view
+```
+
+## Getting started
+
+The project runs through the shared portfolio environment and should be launched from the repository root. It is not a standalone candidate-screening application.
+
+**Requirements:** GitHub Codespaces or a machine with Docker Engine and the Docker Compose plugin. Python 3.10+ is needed for the environment bootstrap script.
+
+1. Create the private environment file with `python scripts/create_env.py`.
+2. Start PostgreSQL with `docker compose up -d --build postgres`.
+3. Synchronize database credentials with `bash scripts/sync_db_credentials.sh`.
+4. Run the project pipeline:
+
+```bash
+docker compose run --build --rm pipeline python scripts/run_pipelines.py --project hiring
+```
+
+5. Start the dashboard:
+
+```bash
+docker compose up -d --build dashboard-hiring
+```
+
+The dashboard is available on local port **8503** by default. In Codespaces, open the forwarded port from the Ports panel. See the [root setup guide](../../README.md#run-in-github-codespaces-or-locally) for environment details and safe shutdown instructions.
+
 ## Limitations and responsible use
 
 - All records and outcomes are synthetic; they do not establish the presence or absence of bias in a real organisation.
