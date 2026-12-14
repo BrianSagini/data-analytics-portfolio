@@ -27,21 +27,28 @@ import pandas as pd
 from sqlalchemy import Engine, create_engine, text
 
 
+def _normalize_database_url(url: str) -> str:
+    if url.startswith("postgresql://"):
+        return url.replace("postgresql://", "postgresql+psycopg2://", 1)
+    return url
+
+
 def _resolve_database_url() -> str:
+    # Prefer the explicit runtime environment in Docker/Codespaces. Only
+    # Streamlit Community Cloud needs to fall back to st.secrets.
+    url = os.environ.get("ANALYTICS_DATABASE_URL")
+    if url:
+        return _normalize_database_url(url)
+
     try:
         import streamlit as st
 
         url = st.secrets["postgres"]["url"]
-    except Exception:  # noqa: BLE001 -- no streamlit, no secrets.toml, no [postgres] table: fall back
-        pass
-    else:
-        # Neon's sslmode=require/channel_binding=require query params pass
-        # through to psycopg2/libpq unchanged; only the driver prefix needs
-        # normalizing so SQLAlchemy resolves the same dialect as the local URL.
-        if url.startswith("postgresql://"):
-            url = url.replace("postgresql://", "postgresql+psycopg2://", 1)
-        return url
-    return os.environ["ANALYTICS_DATABASE_URL"]
+    except Exception as exc:  # noqa: BLE001 -- no Streamlit secrets configured
+        raise RuntimeError(
+            "Set ANALYTICS_DATABASE_URL or configure [postgres].url in Streamlit secrets."
+        ) from exc
+    return _normalize_database_url(url)
 
 
 @lru_cache(maxsize=1)
