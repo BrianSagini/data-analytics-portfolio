@@ -231,3 +231,25 @@ The user clarified that the intended optimization includes a substantial improve
 - [ ] Run CI on the latest documentation commits.
 - [ ] Review the rendered GitHub Markdown pages for layout, broken badges and readability.
 - [ ] Add genuine application screenshots only after the apps have been run and the images are captured from actual output.
+
+
+### 2026-12-14 — Project README parity enhancement
+
+The four project guides were further aligned with the supplied standalone Credit Card Fraud Detection README reference. In addition to the existing business question, provenance, workflow, methodology, outputs, limitations and next steps, each guide now includes:
+
+- A project-specific repository tree showing the actual pipeline, SQL, dashboard and AutoML files.
+- A Getting started section that states the shared runtime prerequisites and gives the exact project runner and dashboard service commands.
+- A clear instruction to run from the repository root and use the shared environment bootstrap and credential synchronization steps.
+- The correct dashboard port for each project (8501–8504).
+
+The setup instructions deliberately point to the root README for common environment setup rather than duplicating or contradicting the shared operational guidance. They do not require Airflow and do not claim Power BI Desktop rendering has been verified. No performance figures, screenshots or runtime results were invented.
+
+Updated files:
+- `projects/01_climate_risk_business_impact/README.md`
+- `projects/02_dark_store_intelligence/README.md`
+- `projects/03_ai_hiring_bias_detector/README.md`
+- `projects/04_fraud_pattern_evolution/README.md`
+
+- [x] Added repository structure and project-specific Getting started instructions to all four project READMEs.
+- [ ] Re-run relative-link, command and rendered-Markdown checks after these additions.
+- [ ] Re-run CI on the final documentation commit and review the GitHub-rendered pages.
