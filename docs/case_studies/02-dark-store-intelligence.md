@@ -1,5 +1,7 @@
 # Dark Store Intelligence
 
+[← Read the full project guide](../../projects/02_dark_store_intelligence/README.md)
+
 ## Executive summary
 
 A retail and fulfilment analytics prototype using real historical online retail transactions, enriched with a synthetic dark-store network and inventory simulation. It explores how sales activity can be translated into store-level operational and profitability indicators while keeping observed facts separate from simulated assumptions.
