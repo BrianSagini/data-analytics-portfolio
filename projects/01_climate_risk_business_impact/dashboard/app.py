@@ -97,7 +97,7 @@ if risk_f.empty:
     st.info(
         "Locations are loaded but no yearly risk scores exist yet — the "
         "pipeline's `compute_risk_scores` task needs at least one full "
-        "DAG run to populate `climate_risk.risk_scores`."
+        "The climate pipeline will populate `climate_risk.risk_scores`."
     )
     st.stop()
 
