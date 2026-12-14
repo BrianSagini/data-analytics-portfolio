@@ -1,5 +1,7 @@
 # AI Hiring Bias Detector
 
+[← Read the full project guide](../../projects/03_ai_hiring_bias_detector/README.md)
+
 ## Executive summary
 
 A responsible-AI audit demonstration that measures group-level differences in a simulated recruitment funnel. It uses synthetic candidates and deliberately injected selection disparities to demonstrate fairness metrics, funnel validation and interpretable model analysis.
