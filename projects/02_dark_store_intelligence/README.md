@@ -96,6 +96,46 @@ docker compose up -d --build dashboard-darkstore
 
 The local dashboard port is 8502 by default. In GitHub Codespaces, use the forwarded port shown in the Ports panel.
 
+## Repository structure
+
+```text
+02_dark_store_intelligence/
+├── pipeline.py              # Source ingestion, simulation and loading
+├── data_raw/                # Downloaded source-data storage location
+├── sql/
+│   ├── 001_schema.sql
+│   ├── 002_store_daily_metrics.sql
+│   ├── 003_inventory_analysis.sql
+│   ├── 004_store_profitability.sql
+│   ├── 005_cross_store_correlation.sql
+│   └── 006_powerbi_views.sql
+├── dashboard/app.py         # Streamlit operations dashboard
+└── automl/app.py            # Historical AutoML leaderboard view
+```
+
+## Getting started
+
+The project runs through the shared portfolio environment; execute commands from the repository root rather than treating `pipeline.py` as a standalone script.
+
+**Requirements:** GitHub Codespaces or a machine with Docker Engine and the Docker Compose plugin. Python 3.10+ is needed for the environment bootstrap script.
+
+1. Create the private environment file with `python scripts/create_env.py`.
+2. Start PostgreSQL with `docker compose up -d --build postgres`.
+3. Synchronize database credentials with `bash scripts/sync_db_credentials.sh`.
+4. Run the project pipeline:
+
+```bash
+docker compose run --build --rm pipeline python scripts/run_pipelines.py --project dark-store
+```
+
+5. Start the dashboard:
+
+```bash
+docker compose up -d --build dashboard-darkstore
+```
+
+The dashboard is available on local port **8502** by default. In Codespaces, open the forwarded port from the Ports panel. See the [root setup guide](../../README.md#run-in-github-codespaces-or-locally) for environment details and safe shutdown instructions.
+
 ## Limitations and responsible interpretation
 
 - The source data is historical and represents one online retailer; it is not a current market-wide demand sample.
