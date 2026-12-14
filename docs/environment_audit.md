@@ -1,41 +1,26 @@
-# Environment and Reproducibility Notes
+# Environment and Runtime Audit
 
-**Audit date:** 2026-09-12  
-**Purpose:** Record the technical assumptions used to design the local development stack, without publishing personal machine details or information about unrelated projects.
+## Current supported runtime
 
-## Toolchain used during the original local audit
+The supported portfolio runtime is Docker Compose with PostgreSQL 16 and Python 3.12. Python pipelines run directly through scripts/run_pipelines.py; Streamlit dashboards run as separate Compose services.
 
-The original implementation was developed and tested on a Windows 11 workstation using a Unix-compatible shell, Python, Git, Docker Desktop, and Docker Compose. The audit recorded Python 3.14.2, Git 2.55.0, Docker 29.6.2, and Docker Compose 5.3.1 at that time.
+No workflow orchestrator is required by the active project workflow. The repository's current runtime does not start or depend on an Airflow deployment.
 
-These are historical environment details, not current minimum-version requirements. Refer to the repository dependency files and Docker images for the versions used by the project itself. A fresh environment should verify compatibility before upgrading Python, Airflow, PostgreSQL, or other pinned components.
+## Isolation
 
-## Local service isolation
+The portfolio owns its PostgreSQL service and named data volume. Development ports are bound to 127.0.0.1 by default. The analytics writer role is separate from the read-only role used by dashboards.
 
-The portfolio was designed as an isolated Docker Compose project with:
+## Environment configuration
 
-- One PostgreSQL service hosting the Airflow metadata database and the analytics database.
-- One Airflow deployment using LocalExecutor.
-- Four Streamlit dashboard services, one per project.
-- No separate Redis service because LocalExecutor does not require Redis.
-- Separate project schemas and shared Python ingestion, validation, and database utilities.
+- .env is private and git-ignored.
+- .env.example documents non-secret configuration.
+- scripts/create_env.py creates unique PostgreSQL credentials and refuses to overwrite an existing .env.
+- The database initialization script is a first-volume-creation bootstrap only. Existing database roles and passwords must be changed inside PostgreSQL; editing .env alone does not rotate an existing database role password.
 
-The original local development configuration used dedicated host ports to avoid conflicts with other applications. Host port assignments are configurable through environment variables in `.env`. Do not assume the historical port assignments will be available on another workstation.
+## Historical observations
 
-## Isolation decision
+The original project development environment and historical test notes are retained in the build-history document. They are not current health checks and do not establish that external Streamlit deployments or source providers are available now.
 
-The portfolio remains an independent project rather than sharing another application's Airflow deployment or database. This reduces coupling: changes, upgrades, or shutdowns in another project should not take down this portfolio's orchestration or analytics database.
+## Verification boundaries
 
-The stack uses one PostgreSQL service for its two logical databases to keep the local footprint smaller while retaining logical separation between Airflow metadata and analytics data.
-
-## Reproducibility and security notes
-
-- Run `python scripts/create_env.py` to create a private `.env` with unique secrets. The script refuses to overwrite an existing `.env` and never prints secret values.
-- Never commit `.env`, credentials, private keys, database dumps containing personal data, or production connection strings.
-- Keep local development services bound to loopback unless remote access is explicitly required and protected by an appropriate network/security layer.
-- Use a managed secrets store and hardened deployment configuration for production; this local Compose setup is not a production security architecture.
-- Do not reuse credentials across environments.
-- Review the current Docker Compose configuration and README before starting services; this document records design rationale, not a guarantee that the stack has been run successfully on the reader's machine.
-
-## Historical verification boundary
-
-This note describes the environment observed during the original audit on 2026-09-12. It is not a live health check and does not prove that Docker services, dashboards, or pipelines are currently running.
+A successful Compose health check confirms PostgreSQL is accepting connections. It does not prove that project tables exist, pipelines have completed, dashboards can query populated tables, or external deployments are reachable. Those checks are recorded in docs/implementation-plan.md.
