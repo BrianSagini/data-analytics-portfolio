@@ -75,6 +75,9 @@ CREATE INDEX IF NOT EXISTS idx_transactions_timestamp ON fraud_pattern.transacti
 -- Static H2O AutoML leaderboard snapshot displayed by the companion app.
 CREATE TABLE IF NOT EXISTS fraud_pattern.automl_leaderboard (
     model_id                TEXT PRIMARY KEY,
+    model_label             TEXT,
+    snapshot_date           DATE,
+    source_notebook         TEXT,
     algorithm               TEXT NOT NULL,
     rank                    INT NOT NULL,
     is_leader               BOOLEAN NOT NULL DEFAULT FALSE,
@@ -92,3 +95,7 @@ CREATE TABLE IF NOT EXISTS fraud_pattern.automl_leaderboard (
     mean_residual_deviance  DOUBLE PRECISION
 );
 CREATE INDEX IF NOT EXISTS idx_fraud_pattern_automl_rank ON fraud_pattern.automl_leaderboard(rank);
+
+ALTER TABLE fraud_pattern.automl_leaderboard ADD COLUMN IF NOT EXISTS model_label TEXT;
+ALTER TABLE fraud_pattern.automl_leaderboard ADD COLUMN IF NOT EXISTS snapshot_date DATE;
+ALTER TABLE fraud_pattern.automl_leaderboard ADD COLUMN IF NOT EXISTS source_notebook TEXT;
