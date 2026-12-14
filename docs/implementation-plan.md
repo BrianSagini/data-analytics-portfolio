@@ -191,3 +191,43 @@ A second CI run showed that pg_isready alone can report the temporary PostgreSQL
 GitHub Actions run 49224967661 passed on commit fe3c94019341704d73b7da9be7cd862a7d592610. It passed all 15 tests, shell/Python/PBIP checks, credential synchronization, all four schema applications, 109 AutoML snapshot inserts, read-only dashboard connection, table inventory checks and clean Compose shutdown.
 
 The CI integration stage is now green on the current branch head. Full project data pipeline execution and interactive dashboard verification in the Codespaces environment remain outstanding.
+
+## 2026-12-14 — Portfolio README and project presentation enhancement
+
+The user clarified that the intended optimization includes a substantial improvement to the public-facing portfolio documentation, using the supplied Credit Card Fraud Detection README as the quality and structure reference. This is a documentation and presentation workstream, separate from runtime/database troubleshooting.
+
+### Completed
+
+- Reworked the root README as a professional portfolio landing page, with project navigation, application links, technology stack, capability matrix, architecture, Codespaces/local setup, repository structure, data-provenance statements, quality-gate boundaries and documentation links.
+- Created a dedicated README in each of the four project folders:
+  - `projects/01_climate_risk_business_impact/README.md`
+  - `projects/02_dark_store_intelligence/README.md`
+  - `projects/03_ai_hiring_bias_detector/README.md`
+  - `projects/04_fraud_pattern_evolution/README.md`
+- Standardized the project README structure around business question, data provenance, analytical workflow, methodology, outputs, dashboard links, repository components, reproducibility, limitations and potential next improvements.
+- Added technology badges and navigation links consistently, while avoiding fabricated screenshots or unverified runtime claims.
+- Preserved the distinction between real observations and synthetic data:
+  - Climate: real Open-Meteo observations; synthetic business exposure and financial assumptions.
+  - Dark Store: real UCI Online Retail II transactions; synthetic store assignment, inventory and cost assumptions.
+  - Hiring: fully synthetic applicant/funnel data and deliberately injected disparities.
+  - Fraud: fully synthetic accounts, transactions, injected rings and generated ground truth.
+- Preserved the fraud project's historical evaluation figures as historical results from a documented synthetic run, explicitly noting that they have not been independently reproduced on the current branch.
+- Documented ethical and operational boundaries, particularly that the hiring audit does not select candidates and the fraud alerts are not production decisions.
+- Corrected the root README to clarify that the AutoML leaderboard applications are linked hosted apps and are not separate Docker Compose services.
+
+### Documentation quality rules
+
+- Do not invent model scores, business impact, data volumes, screenshots, deployment health or validation results.
+- Label historical results with their source date and reproduction status.
+- Distinguish real source records from synthetic dimensions and assumptions.
+- Explain why a metric matters in business terms, including relevant trade-offs and limitations.
+- Keep the root README as the portfolio overview; use each project README for its full technical/business narrative; use `docs/methodology_*.md` for deeper implementation details.
+- Keep all instructions aligned with the direct Python + PostgreSQL + Streamlit architecture. Airflow is not part of the operating workflow.
+
+### Remaining documentation review
+
+- [ ] Validate every relative README link against the repository tree.
+- [ ] Review README commands against the current Compose service names and runner arguments.
+- [ ] Run CI on the latest documentation commits.
+- [ ] Review the rendered GitHub Markdown pages for layout, broken badges and readability.
+- [ ] Add genuine application screenshots only after the apps have been run and the images are captured from actual output.
