@@ -61,7 +61,7 @@ Prerequisites: Docker with Compose, Git, and Python 3.10+ for the environment bo
    docker compose ps
    bash scripts/sync_db_credentials.sh
 
-3. Run all four pipelines directly. This applies the idempotent project table schemas before loading data:
+3. Run all four pipelines directly. This applies the idempotent project table schemas, loads the sourced AutoML leaderboard snapshots and then runs the project data pipelines:
 
    docker compose run --build --rm pipeline
 
