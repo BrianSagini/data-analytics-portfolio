@@ -59,7 +59,7 @@ def upsert_dataframe(
 ) -> int:
     """Idempotent load: insert new rows, update existing ones on conflict.
 
-    Used instead of pandas' `to_sql(if_exists="append")` because DAG reruns
+    Used instead of pandas' `to_sql(if_exists="append")` because pipeline reruns
     for the same logical date must replace that data, not duplicate it.
     Returns the number of rows written.
     """
