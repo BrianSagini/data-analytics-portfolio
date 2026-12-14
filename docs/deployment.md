@@ -1,66 +1,52 @@
-# Deployment / Operations
+# Deployment and Local Runtime
 
-## Services & ports (recap of `docs/architecture.md`)
+## Services and ports
 
-| Service | Host port |
-|---|---|
-| Postgres | 5433 |
-| Airflow API server (UI) | 8081 |
-| Dashboard — Climate Risk | 8501 |
-| Dashboard — Dark Store | 8502 |
-| Dashboard — Hiring Bias | 8503 |
-| Dashboard — Fraud Pattern | 8504 |
+| Component | Compose service | Default port |
+|---|---|---:|
+| PostgreSQL | postgres | 5433 |
+| Climate Risk dashboard | dashboard-climate | 8501 |
+| Dark Store dashboard | dashboard-darkstore | 8502 |
+| Hiring Bias dashboard | dashboard-hiring | 8503 |
+| Fraud Pattern dashboard | dashboard-fraud | 8504 |
 
-These are configurable development defaults. Published services bind to `127.0.0.1` by default; change the port variables in `.env` if a port is already occupied. See `docs/environment_audit.md`.
+The Python pipeline is an on-demand Compose service, not a long-running service.
 
-## Bring up
+## First run
 
-```bash
-python scripts/create_env.py   # generates a private .env with unique required secrets
+Generate a private environment file:
 
-docker compose up -d --build postgres airflow-init airflow-apiserver airflow-scheduler airflow-dag-processor
-docker compose ps
-```
+    python scripts/create_env.py
 
-`airflow-init` is a one-shot container (migrates the Airflow metadata DB, creates the admin user
-idempotently) — it should show `Exited (0)`, not `Up`. If it exits non-zero, `docker compose logs
-airflow-init` first.
+Start PostgreSQL and wait for its health check:
 
-Bring dashboards up individually once their DAG has run at least once:
+    docker compose up -d --build postgres
+    docker compose ps
 
-```bash
-docker compose up -d --build dashboard-climate dashboard-darkstore dashboard-hiring dashboard-fraud
-```
+Run all project pipelines directly:
 
-## Tear down
+    docker compose run --build --rm pipeline
 
-```bash
-docker compose down          # stops everything, keeps the postgres_data volume
-docker compose down -v       # ALSO deletes all data -- only do this deliberately
-```
+Run one project for debugging:
 
-## Rebuilding after a code change
+    docker compose run --rm pipeline python scripts/run_pipelines.py --project climate
 
-- Changes under `shared/`, `airflow/dags/`, or `projects/*/pipeline.py` and `sql/`: **no rebuild
-  needed** — these are bind-mounted into the Airflow containers, picked up live (DAG files within
-  ~30s by the dag-processor's scan interval; `pipeline.py`/`sql/` changes take effect on the next
-  task run, since each task loads the module fresh via `shared/dag_utils.py`).
-- Changes under `projects/*/dashboard/app.py` or `shared/`: dashboard containers bake `shared/` and
-  `projects/` into the image (see `docker/dashboard.Dockerfile`), so `docker compose up -d --build
-  dashboard-<name>` is required to see the change.
-- Changes to `airflow/requirements.txt` or `airflow/Dockerfile`: `docker compose build airflow-init`
-  (all four Airflow services share one image via the `x-airflow-common` anchor) then restart.
+Start dashboards after data has been loaded:
 
-## Known operational notes
+    docker compose up -d --build dashboard-climate dashboard-darkstore dashboard-hiring dashboard-fraud
 
-- The very first `docker compose up` for `postgres` runs `database/init/*.sh` **once**, against a
-  fresh volume — changes to those scripts after that have no effect until the volume is recreated
-  (`docker compose down -v` then back up), since Postgres only runs `docker-entrypoint-initdb.d`
-  on an empty data directory.
-- Every DAG has a past `start_date`, so unpausing it immediately schedules a `scheduled__...` run
-  in addition to anything you `dags trigger` manually — see the gotcha in `docs/airflow_guide.md`.
-- Healthcheck timeouts for the scheduler/dag-processor are set to 30s (not Airflow's more common
-  10s default) because `airflow jobs check`'s own cold-start cost showed up as a flaky `unhealthy`
-  status under concurrent CPU load — functionally
-  harmless (confirmed via a full successful DAG run while "unhealthy"), but the longer timeout
-  avoids the noise.
+In GitHub Codespaces, open the forwarded ports in the Ports panel. The Compose ports bind to localhost inside the Codespace.
+
+## Rebuild guidance
+
+- Changes to pipeline scripts, shared modules, SQL or dashboard apps require rebuilding the Python image before launching containers: use docker compose up --build for dashboards or docker compose run --build for the pipeline.
+- Changes to Dockerfile or requirements.txt require an image rebuild.
+- Database schema files are idempotent and are applied by the direct pipeline runner before each selected project is run.
+
+## Data safety
+
+    docker compose down
+
+This stops containers but preserves the postgres_data volume. Do not use docker compose down -v unless the database is intentionally being destroyed.
+
+PostgreSQL's docker-entrypoint-initdb.d scripts run only when the data directory is first initialized. Changes to those scripts do not retroactively alter existing database roles or passwords. For existing installations, update roles explicitly and preserve the existing data volume.
