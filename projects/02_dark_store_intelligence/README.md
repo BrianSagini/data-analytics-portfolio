@@ -11,6 +11,14 @@ A retail and fulfilment analytics prototype built around historical online retai
 
 > **Interpretation note:** The source transactions are real historical records, but the dark stores, inventory history and profitability assumptions are synthetic. Results describe the analytical simulation, not the actual operations or financial performance of the source retailer.
 
+## Application screenshots
+
+The images below show the published Streamlit retail dashboard and its companion historical H2O AutoML leaderboard. Store allocation and financial assumptions remain synthetic, as explained below.
+
+| Business dashboard | Machine-learning results |
+|---|---|
+| ![Dark Store Streamlit dashboard](../../docs/screenshots/dark-store-dashboard.png) | ![Dark Store H2O AutoML leaderboard](../../docs/screenshots/dark-store-automl.png) |
+
 ## Business question
 
 How might an online retailer explore demand patterns, fulfilment activity, inventory coverage and indicative store economics when transaction-level data is mapped to a hypothetical multi-location fulfilment network?
