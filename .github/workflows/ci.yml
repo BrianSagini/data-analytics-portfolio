@@ -42,8 +42,8 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Compile Python sources
-        run: python -m compileall -q airflow shared projects scripts
+      - name: Compile active Python sources
+        run: python -m compileall -q shared projects scripts
 
       - name: Validate Power BI project packages
         run: python scripts/validate_powerbi_packages.py
