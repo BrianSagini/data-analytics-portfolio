@@ -128,3 +128,14 @@ The user reconfirmed that this portfolio does not use Airflow. The operational d
 - Never ask the user to paste .env contents or passwords. Use redacted configuration and prompt-based role password updates.
 - Airflow is not a dependency, service, execution path or completion requirement.
 - Power BI Desktop rendering/refresh is deferred and is not a blocker for the direct Python/PostgreSQL/Streamlit workflow.
+
+### Additional database and runtime hardening — 2026-12-14
+
+- Added scripts/sync_db_credentials.sh. It synchronizes the writer and read-only PostgreSQL role passwords from the private .env using local socket authentication and psql variable quoting; it does not print credentials or require manual password pasting.
+- Updated README and deployment instructions to run this synchronization after PostgreSQL starts. This is important for existing named volumes because changing .env alone does not rotate database role passwords.
+- Added a direct-runner unit test that imports all four numbered project directories by file path and verifies the expected pipeline functions.
+- Added shell syntax validation for the PostgreSQL bootstrap and credential synchronization scripts to CI.
+- Updated shared database and validation module documentation to remove stale orchestration assumptions.
+- Added the direct execution instructions to dashboard empty states.
+
+The latest full CI run available at this point passed on commit dd2d1a08cd2238053338706eccf96dc804fb8371, including the direct runner test, Compose configuration, Python compilation, PBIP structure validation and pytest. Subsequent changes were documentation, dashboard messaging, database bootstrap/credential tooling and shell validation; CI must be rerun against the final branch head before declaring this pass complete.
