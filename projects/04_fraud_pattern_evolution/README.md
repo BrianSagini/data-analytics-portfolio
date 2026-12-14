@@ -84,6 +84,22 @@ These are historical results from one documented synthetic run. They have not be
 
 The metrics should not be compared with production fraud systems or presented as evidence of real-world detection effectiveness.
 
+## Recorded AutoML model-comparison results
+
+A separate archived H2O AutoML leaderboard dated **20 September 2026** contains 14 candidate models for the synthetic target `is_fraud`. Its rank-one entry is a Stacked Ensemble.
+
+| Recorded measure | Leaderboard result |
+|---|---:|
+| Model family | Stacked Ensemble |
+| Area under ROC curve (AUC) | 0.9360 |
+| Area under precision-recall curve (AUCPR) | 0.5886 |
+| Log loss | 0.0208 |
+| Mean per-class error | 0.2598 |
+
+These metrics are from the saved output of the [original fraud model-comparison notebook](https://github.com/BrianSagini/fraud-pattern-evolution-tracker/blob/master/fraud_model_comparison.ipynb). They are a historical AutoML leaderboard snapshot, not a fresh training run or independent validation on the current branch. They should not be conflated with the separate Isolation Forest evaluation figures reported above: the two sections describe different model-comparison outputs.
+
+The AUCPR is included because precision-recall performance is particularly relevant when fraud is rare. Even so, performance against generated labels in a synthetic dataset does not establish performance on real financial transactions. The companion AutoML page displays the archived leaderboard; it does not retrain the models.
+
 ## Dashboard and analytical outputs
 
 The Streamlit dashboard provides:
