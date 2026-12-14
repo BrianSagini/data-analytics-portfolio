@@ -139,3 +139,20 @@ The user reconfirmed that this portfolio does not use Airflow. The operational d
 - Added the direct execution instructions to dashboard empty states.
 
 The latest full CI run available at this point passed on commit dd2d1a08cd2238053338706eccf96dc804fb8371, including the direct runner test, Compose configuration, Python compilation, PBIP structure validation and pytest. Subsequent changes were documentation, dashboard messaging, database bootstrap/credential tooling and shell validation; CI must be rerun against the final branch head before declaring this pass complete.
+
+### AutoML application data and provenance — 2026-12-14
+
+A further inspection found that the former AutoML migration expected a local standalone-repos directory and saved H2O model binaries that are not present in this monorepo. The four canonical standalone repositories do contain executed notebook outputs with their recorded H2O leaderboard tables.
+
+To make the eight Streamlit applications self-contained without inventing results:
+
+- Extracted the actual recorded leaderboard tables from the four canonical notebook outputs (September 20, 2026).
+- Added data/automl_leaderboards.json with source repository, notebook, output cell, snapshot date, target and all displayed metric rows.
+- The notebook display truncates some long H2O model IDs. Those labels are preserved exactly as displayed; stable snapshot IDs are used as database primary keys. The snapshot data does not claim to contain downloadable model binaries or full untruncated model IDs.
+- Added model_label, snapshot_date and source_notebook provenance columns to each project's automl_leaderboard table.
+- Added scripts/load_automl_snapshots.py and integrated snapshot loading into the direct runner after schema creation.
+- Updated all four AutoML apps to display the original notebook model labels and the historical snapshot date.
+- Removed the obsolete migration script that depended on an absent standalone-repos directory and untracked model binaries.
+- Added tests to verify all four snapshots exist, each has a rank-one leader, exactly one leader per project and source provenance.
+
+Recorded snapshot row counts: climate_risk 22, dark_store 28, hiring_bias 45, fraud_pattern 14 (109 rows total). These are historical H2O notebook results, not fresh model training or current production model performance.
