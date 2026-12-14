@@ -20,8 +20,8 @@ def capture_one(browser,spec):
  page=browser.new_page(viewport=VIEWPORT,device_scale_factor=1); errors=[]
  page.on("pageerror",lambda exc:errors.append(str(exc))); result={**spec,"status":"FAIL"}
  try:
-  page.goto(spec["url"],wait_until="domcontentloaded",timeout=90000)
-  page.wait_for_selector("h1",timeout=120000); page.wait_for_timeout(9000)
+  page.goto(spec["url"],wait_until="domcontentloaded",timeout=60000)
+  page.wait_for_selector("h1",timeout=60000); page.wait_for_timeout(7000)
   body=page.locator("body").inner_text(timeout=15000); normalized=body.casefold()
   if spec["expected"].casefold() not in normalized: raise RuntimeError(f"Expected heading {spec['expected']!r} not visible")
   if len(body.strip())<250: raise RuntimeError("Page content too short; likely a loading shell")
