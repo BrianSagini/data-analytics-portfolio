@@ -1,5 +1,7 @@
 # Fraud Pattern Evolution Tracker
 
+[← Read the full project guide](../../projects/04_fraud_pattern_evolution/README.md)
+
 ## Executive summary
 
 A financial-crime analytics demonstration combining graph-based relationship analysis, unsupervised anomaly detection and explainable alert rules. It uses fully synthetic transactions with known injected fraud labels, allowing the model output to be evaluated against generated ground truth.
