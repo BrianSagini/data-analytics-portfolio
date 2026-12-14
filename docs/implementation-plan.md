@@ -161,3 +161,25 @@ Recorded snapshot row counts: climate_risk 22, dark_store 28, hiring_bias 45, fr
 - Added tests for the four snapshot datasets and their provenance; CI is rerunning against the current branch head.
 
 - Extended CI with a real PostgreSQL integration stage: start an ephemeral Postgres service, build/run the direct pipeline image, apply all four schema files, load the sourced AutoML snapshots, verify table inventories and snapshot row counts, then stop the database without deleting any user data (the CI database is ephemeral).
+
+### CI integration result — 2026-12-14
+
+<badge>Passed</badge>
+
+GitHub Actions run 49224408350 passed on commit 7ff9e31f7d65448be9a6cca013ae379da1f495ee.
+
+Verified in that run:
+- 15 automated tests passed.
+- Docker Compose configuration and shell syntax passed.
+- Active Python source compilation passed.
+- Four PBIP packages passed the structural validator.
+- PostgreSQL 16 started successfully in an ephemeral CI database.
+- scripts/sync_db_credentials.sh synchronized the writer and reader roles successfully after waiting for PostgreSQL readiness.
+- All four project schema files applied successfully.
+- The pipeline Docker image built successfully and loaded all four sourced AutoML snapshots.
+- Read-only dashboard container connected using the analytics_ro URL and successfully queried the climate leaderboard (22 rows).
+- PostgreSQL contained 5 climate_risk tables, 10 dark_store tables, 4 hiring_bias tables and 8 fraud_pattern tables.
+- AutoML leaderboard row counts matched the source snapshot records: 22, 28, 45 and 14 respectively (109 total).
+- The ephemeral CI stack was stopped with docker compose down; no volume deletion command was used.
+
+This is a verified PostgreSQL/schema/credential/AutoML integration test. It does not yet establish that the four full data pipelines have completed, or that all eight Streamlit applications render correctly against fully populated project data. Those runtime checks remain assigned to the Codespaces execution stage.
