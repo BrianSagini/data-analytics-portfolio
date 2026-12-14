@@ -276,3 +276,46 @@ Files updated:
 - [x] Distinguish the fraud project's archived AutoML classification leaderboard from its separate Isolation Forest evaluation.
 - [ ] Confirm the current CI run completes successfully.
 - [ ] Review the GitHub-rendered README pages for final visual polish.
+
+
+## 2026-12-14 — Streamlit-first visual evidence and repository benchmarking
+
+The user requested genuine screenshots for the portfolio's Streamlit applications and machine-learning views, using those instead of Power BI screenshots, and asked for high-star comparable GitHub repositories to inform the presentation.
+
+### Presentation decision
+
+- Streamlit is the primary visual showcase: four project dashboards plus four companion H2O AutoML leaderboard applications.
+- Power BI PBIP packages remain preserved as optional source assets; Power BI Desktop rendering/screenshots are not a visual-evidence requirement for this pass.
+- The AutoML apps display archived H2O leaderboard snapshots sourced from the original notebooks. Screenshots must not imply that a model is currently training or that archived scores are newly validated.
+- All eight screenshots must be real browser captures of the published Streamlit apps. Do not use mockups, generated dashboard images, or unrelated images.
+- Screenshot capture must verify the expected app heading, meaningful page content and absence of visible database/application errors before a PNG is accepted.
+
+### Repository benchmark and patterns adopted
+
+Repository star counts are approximate observations from GitHub pages/API results checked on 2026-12-14 and will change over time.
+
+- jrieke/best-of-streamlit — approximately 1.4k stars. Relevant pattern: a dedicated, curated screenshot gallery that makes Streamlit applications easy to scan. Adopted: a dedicated screenshot directory, descriptive filenames and a gallery in the root README.
+- streamlit/streamlit — approximately 46.7k stars. Relevant pattern: clear app-framework identity and focused documentation/navigation. Adopted: Streamlit-first presentation and explicit links from each project to its live app and screenshots.
+- DataTalksClub/machine-learning-zoomcamp — approximately 15.1k stars. Relevant pattern: structured learning/project navigation, modular topic organization, deployment-focused ML material and supporting images. Adopted: separate business-dashboard and ML-results visuals, clear project-level navigation and reproducibility boundaries.
+- DataTalksClub/mlops-zoomcamp — approximately 15.7k stars. Relevant pattern: staged ML lifecycle documentation and monitoring/deployment concepts. Adopted selectively as a future presentation standard; no new MLOps capabilities are claimed unless implemented and tested.
+- DataTalksClub/data-engineering-zoomcamp — approximately 47k stars. Relevant pattern: modular project structure, clear prerequisites and reproducible step-by-step execution. Adopted: preserve project-specific READMEs, root setup instructions and transparent runtime boundaries.
+
+The reference repositories are design and documentation benchmarks, not code sources to copy. This portfolio remains a distinct set of four finance/business-focused projects.
+
+### Implemented
+
+- [x] Added scripts/capture_portfolio_screenshots.py to capture the four business dashboards and four H2O AutoML leaderboard apps using Playwright Chromium.
+- [x] Added docs/screenshots/README.md with evidence standards, capture method and re-capture instructions.
+- [x] Added screenshot gallery references to the root README and all four project READMEs.
+- [x] Updated the root README to identify Streamlit as the primary visual showcase and PBIP as optional supporting source assets.
+- [x] Added .github/workflows/capture-screenshots.yml, which captures screenshots on relevant pull-request updates or manual dispatch, uploads a run artifact, and commits verified PNGs plus a capture manifest to the working branch.
+
+### Pending evidence
+
+- [ ] Confirm the screenshot workflow runs against the eight hosted Streamlit applications and all eight expected app headings/content checks pass.
+- [ ] Confirm eight genuine PNG files and capture_manifest.json are committed under docs/screenshots/.
+- [ ] Review the screenshots for layout quality, readability, data visibility and any error/empty states before treating them as portfolio evidence.
+- [ ] Review root and project README rendered galleries after images are present.
+- [ ] Re-run the main CI workflow on the final screenshot/documentation branch head.
+
+A workflow run that cannot reach an app, or that detects an error/empty state, must be treated as a failed capture. In that case, diagnose the hosted app or database issue first; do not create substitute images or mark screenshot delivery complete.
