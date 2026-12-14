@@ -226,8 +226,8 @@ The user clarified that the intended optimization includes a substantial improve
 
 ### Remaining documentation review
 
-- [ ] Validate every relative README link against the repository tree.
-- [ ] Review README commands against the current Compose service names and runner arguments.
+- [x] Validate every relative link in the root README and four new project READMEs against the repository tree; no missing targets were found.
+- [x] Review README commands against the current Compose service names and runner arguments; project keys and dashboard ports match the direct runner and Compose configuration.
 - [ ] Run CI on the latest documentation commits.
 - [ ] Review the rendered GitHub Markdown pages for layout, broken badges and readability.
 - [ ] Add genuine application screenshots only after the apps have been run and the images are captured from actual output.
