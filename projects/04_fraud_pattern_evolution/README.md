@@ -126,6 +126,44 @@ docker compose up -d --build dashboard-fraud
 
 The local dashboard port is 8504 by default. In GitHub Codespaces, use the forwarded port shown in the Ports panel.
 
+## Repository structure
+
+```text
+04_fraud_pattern_evolution/
+├── pipeline.py              # Synthetic transaction generation and detection
+├── data_raw/                # Generated/source-data storage location
+├── sql/
+│   ├── 001_schema.sql
+│   ├── 003_fraud_trends.sql
+│   ├── 004_alerts.sql
+│   └── 005_powerbi_views.sql
+├── dashboard/app.py         # Streamlit fraud-pattern dashboard
+└── automl/app.py            # Historical AutoML leaderboard view
+```
+
+## Getting started
+
+The project runs through the shared portfolio environment and should be launched from the repository root. It is an analytical prototype, not a live transaction-monitoring service.
+
+**Requirements:** GitHub Codespaces or a machine with Docker Engine and the Docker Compose plugin. Python 3.10+ is needed for the environment bootstrap script.
+
+1. Create the private environment file with `python scripts/create_env.py`.
+2. Start PostgreSQL with `docker compose up -d --build postgres`.
+3. Synchronize database credentials with `bash scripts/sync_db_credentials.sh`.
+4. Run the project pipeline:
+
+```bash
+docker compose run --build --rm pipeline python scripts/run_pipelines.py --project fraud
+```
+
+5. Start the dashboard:
+
+```bash
+docker compose up -d --build dashboard-fraud
+```
+
+The dashboard is available on local port **8504** by default. In Codespaces, open the forwarded port from the Ports panel. See the [root setup guide](../../README.md#run-in-github-codespaces-or-locally) for environment details and safe shutdown instructions.
+
 ## Limitations and responsible interpretation
 
 - The entire dataset is synthetic; generated fraud patterns do not represent the full diversity of financial crime.
