@@ -1,4 +1,4 @@
-"""Lightweight dataframe validation shared by all four DAGs.
+"""Lightweight dataframe validation shared by all four project pipelines.
 
 Deliberately not a dependency on Great Expectations or pandera: the checks
 each pipeline needs (required columns, non-null keys, numeric ranges,
