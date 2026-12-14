@@ -251,5 +251,28 @@ Updated files:
 - `projects/04_fraud_pattern_evolution/README.md`
 
 - [x] Added repository structure and project-specific Getting started instructions to all four project READMEs.
-- [ ] Re-run relative-link, command and rendered-Markdown checks after these additions.
+- [x] Re-run relative-link and command checks after these additions; the project runner keys, Compose service names and dashboard ports were checked against the current source files. GitHub-rendered visual review remains outstanding.
 - [ ] Re-run CI on the final documentation commit and review the GitHub-rendered pages.
+
+
+### 2026-12-14 — Recorded model-result parity with the reference README
+
+A final content pass added concise, evidence-based model-result sections to all four project guides. The source of truth is the archived H2O AutoML leaderboard data in `data/automl_leaderboards.json`, extracted from saved notebook outputs dated 20 September 2026.
+
+- **Climate Risk:** documented the archived GBM leader for `monthly_risk_score` (MAE 1.0456, RMSE 2.3435, MSE 5.4922, RMSLE 0.0790) and clarified that the target is a generated heuristic score, not observed insured loss.
+- **Dark Store:** documented the archived Deep Learning leader for `units_demanded` (MAE 12.7503 units, RMSE 51.2797 units, MSE 2,629.6097) and explained the significance of the MAE/RMSE gap and simulated target.
+- **AI Hiring:** documented the archived GLM leader for `reached_hire` (AUC 0.6359, AUCPR 0.0361, log loss 0.0937, mean per-class error 0.4591) with explicit warning that predictive performance is not a fairness finding and cannot be used for real candidate decisions.
+- **Fraud Pattern:** documented the separate archived Stacked Ensemble leader for `is_fraud` (AUC 0.9360, AUCPR 0.5886, log loss 0.0208, mean per-class error 0.2598), explicitly distinguishing it from the Isolation Forest evaluation already reported in the guide.
+
+All four sections identify the source notebook, snapshot date and non-reproduction status. They explain relevant metric interpretation and avoid presenting archived leaderboard scores as current or independently validated results. No metrics were generated or inferred.
+
+Files updated:
+- `projects/01_climate_risk_business_impact/README.md`
+- `projects/02_dark_store_intelligence/README.md`
+- `projects/03_ai_hiring_bias_detector/README.md`
+- `projects/04_fraud_pattern_evolution/README.md`
+
+- [x] Add documented historical AutoML leader metrics to each project README.
+- [x] Distinguish the fraud project's archived AutoML classification leaderboard from its separate Isolation Forest evaluation.
+- [ ] Confirm the current CI run completes successfully.
+- [ ] Review the GitHub-rendered README pages for final visual polish.
