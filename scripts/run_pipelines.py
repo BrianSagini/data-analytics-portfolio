@@ -121,13 +121,13 @@ def main() -> int:
     apply_schemas(selected)
     failures = {}
     for key in selected:
-        log(f"\\n=== Starting {key} ===")
+        log(f"=== Starting {key} ===")
         try:
             run_project(key)
-            log(f"=== Completed {key} ===\\n")
+            log(f"=== Completed {key} ===")
         except Exception as exc:  # noqa: BLE001 - continue so all project failures are reported
             failures[key] = f"{type(exc).__name__}: {exc}"
-            log(f"=== FAILED {key}: {failures[key]} ===\\n")
+            log(f"=== FAILED {key}: {failures[key]} ===")
 
     if failures:
         log(f"Pipeline failures: {failures}")
