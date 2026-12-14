@@ -156,3 +156,6 @@ To make the eight Streamlit applications self-contained without inventing result
 - Added tests to verify all four snapshots exist, each has a rank-one leader, exactly one leader per project and source provenance.
 
 Recorded snapshot row counts: climate_risk 22, dark_store 28, hiring_bias 45, fraud_pattern 14 (109 rows total). These are historical H2O notebook results, not fresh model training or current production model performance.
+
+- Added the AutoML snapshot JSON to the shared runtime Docker image after checking that the pipeline container needs the same source data as the repository-side loader.
+- Added tests for the four snapshot datasets and their provenance; CI is rerunning against the current branch head.
