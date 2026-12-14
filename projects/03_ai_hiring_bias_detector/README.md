@@ -13,6 +13,14 @@ A responsible-AI audit demonstration that examines group-level differences acros
 <strong>Important ethical boundary:</strong> This project uses 100% synthetic data. It is an audit and monitoring demonstration, not a candidate-ranking, screening or hiring decision system. It must not be used to make decisions about real applicants.
 </blockquote>
 
+## Application screenshots
+
+The images below show the published Streamlit fairness-audit dashboard and its companion historical H2O AutoML leaderboard. All applicant data are synthetic; neither view is a candidate-selection tool.
+
+| Fairness audit dashboard | Machine-learning results |
+|---|---|
+| ![AI Hiring Bias Streamlit dashboard](../../docs/screenshots/hiring-dashboard.png) | ![AI Hiring Bias H2O AutoML leaderboard](../../docs/screenshots/hiring-automl.png) |
+
 ## Business question
 
 How can an organisation examine selection-rate differences across recruitment stages, identify where disparities appear and provide transparent evidence for further human review?
