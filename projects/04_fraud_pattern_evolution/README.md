@@ -12,6 +12,14 @@ A financial-crime analytics demonstration combining transaction anomaly detectio
 
 > **Interpretation note:** The generated labels make evaluation possible within this simulation. They do not establish that the same model performance would be achieved on real banking or payment data. This is not a production fraud-control system.
 
+## Application screenshots
+
+The images below show the published Streamlit fraud analytics dashboard and its companion historical H2O AutoML leaderboard. All accounts, transactions and fraud labels are synthetic.
+
+| Fraud analytics dashboard | Machine-learning results |
+|---|---|
+| ![Fraud Pattern Streamlit dashboard](../../docs/screenshots/fraud-dashboard.png) | ![Fraud Pattern H2O AutoML leaderboard](../../docs/screenshots/fraud-automl.png) |
+
 ## Business question
 
 How can unusual transaction behaviour and relationships between accounts be combined to identify activity that may warrant human investigation?
