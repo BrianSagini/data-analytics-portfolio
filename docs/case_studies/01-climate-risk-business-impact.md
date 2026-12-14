@@ -1,5 +1,7 @@
 # Climate Risk & Business Impact Analyzer
 
+[← Read the full project guide](../../projects/01_climate_risk_business_impact/README.md)
+
 ## Executive summary
 
 A climate-risk analytics prototype that combines historical weather observations with clearly labelled illustrative business exposures. It translates selected weather indicators into transparent location-level risk scores and scenario-based estimates of potential asset impact.
