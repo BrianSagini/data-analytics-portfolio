@@ -39,3 +39,24 @@ CREATE TABLE IF NOT EXISTS hiring_bias.audit_model_coefficients (
     coef_ci_low   DOUBLE PRECISION,
     coef_ci_high  DOUBLE PRECISION
 );
+
+-- Static H2O AutoML leaderboard snapshot displayed by the companion app.
+CREATE TABLE IF NOT EXISTS hiring_bias.automl_leaderboard (
+    model_id                TEXT PRIMARY KEY,
+    algorithm               TEXT NOT NULL,
+    rank                    INT NOT NULL,
+    is_leader               BOOLEAN NOT NULL DEFAULT FALSE,
+    target_column           TEXT,
+    project_name            TEXT,
+    trained_at              TIMESTAMPTZ,
+    auc                     DOUBLE PRECISION,
+    logloss                 DOUBLE PRECISION,
+    aucpr                   DOUBLE PRECISION,
+    mean_per_class_error    DOUBLE PRECISION,
+    mae                     DOUBLE PRECISION,
+    rmse                    DOUBLE PRECISION,
+    mse                     DOUBLE PRECISION,
+    rmsle                   DOUBLE PRECISION,
+    mean_residual_deviance  DOUBLE PRECISION
+);
+CREATE INDEX IF NOT EXISTS idx_hiring_bias_automl_rank ON hiring_bias.automl_leaderboard(rank);
