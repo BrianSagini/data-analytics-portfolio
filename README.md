@@ -3,28 +3,44 @@
 </p>
 
 <p align="center">
-  <strong>Finance &amp; Business Intelligence | Data Science | Applied AI</strong><br/>
-  Practical analytical systems built around business questions, transparent methods and decision support.
+  <strong>Finance &amp; Business Intelligence | Data Analytics | Data Science | Applied AI</strong><br/>
+  Business-focused analytical projects built around transparent methods, reproducible data workflows and decision support.
 </p>
 
 <p align="center">
-  <a href="profile/README.md">View the professional GitHub profile README draft</a>
+  <a href="https://github.com/BrianSagini/data-analytics-portfolio/actions/workflows/ci.yml"><img src="https://github.com/BrianSagini/data-analytics-portfolio/actions/workflows/ci.yml/badge.svg?branch=portfolio-audit-and-improvements" alt="Portfolio CI" /></a>
+  <img src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white" alt="Streamlit" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white" alt="Docker" />
+  <a href="profile/README.md">Professional profile</a>
 </p>
-
----
 
 # Data Analytics Portfolio
 
-Four end-to-end analytics projects covering climate exposure, retail operations, responsible-AI auditing and fraud-pattern detection. Each project has a Python pipeline, PostgreSQL data model and SQL analytics, a Streamlit dashboard, and a separate AutoML-results app.
+This repository brings together four end-to-end analytical projects across climate exposure, retail operations, responsible AI and financial-crime analytics. The work demonstrates how raw or generated data can be transformed into validated datasets, PostgreSQL models, analytical measures and interactive decision-support applications.
 
-| # | Project | Data | Dashboard | AutoML results |
+The portfolio is intentionally business-led: each project starts with a practical question, explains its data provenance and assumptions, documents its analytical method, and distinguishes demonstrated results from limitations.
+
+## Portfolio at a glance
+
+| # | Project | Business / analytical focus | Data provenance | Project guide |
 |---|---|---|---|---|
-| 1 | [Climate Risk & Business Impact](projects/01_climate_risk_business_impact/) | Open-Meteo climate observations + explicitly synthetic business exposure | [Dashboard](https://climate-risk-business-impact.streamlit.app/) | [Results](https://climate-risk-automl.streamlit.app/) |
-| 2 | [Dark Store Intelligence](projects/02_dark_store_intelligence/) | UCI Online Retail II + explicitly synthetic store/inventory dimensions | [Dashboard](https://dark-store-intelligence.streamlit.app/) | [Results](https://dark-store-automl.streamlit.app/) |
-| 3 | [AI Hiring Bias Detector](projects/03_ai_hiring_bias_detector/) | Fully synthetic applicant and hiring-funnel data | [Dashboard](https://ai-hiring-bias-detector.streamlit.app/) | [Results](https://hiring-bias-automl.streamlit.app/) |
-| 4 | [Fraud Pattern Evolution Tracker](projects/04_fraud_pattern_evolution/) | Fully synthetic transactions with documented fraud-ring injection | [Dashboard](https://fraud-pattern-evolution.streamlit.app/) | [Results](https://fraud-pattern-automl.streamlit.app/) |
+| 01 | **Climate Risk & Business Impact Analyzer** | Climate indicators, location risk scoring and scenario-based asset impact | Real Open-Meteo observations + synthetic business exposure | [Project README](projects/01_climate_risk_business_impact/README.md) |
+| 02 | **Dark Store Intelligence** | Retail demand, fulfilment performance, inventory simulation and store economics | Real UCI Online Retail II transactions + synthetic store, inventory and cost assumptions | [Project README](projects/02_dark_store_intelligence/README.md) |
+| 03 | **AI Hiring Bias Detector** | Recruitment funnel analysis, group selection rates and fairness auditing | Fully synthetic applicant and hiring-funnel data | [Project README](projects/03_ai_hiring_bias_detector/README.md) |
+| 04 | **Fraud Pattern Evolution Tracker** | Transaction anomaly detection, graph relationships and explainable alerts | Fully synthetic accounts and transactions with injected fraud patterns | [Project README](projects/04_fraud_pattern_evolution/README.md) |
 
-Deployment URLs are portfolio links; current availability is not asserted by repository CI.
+### Explore the applications
+
+| Project | Interactive dashboard | AutoML leaderboard |
+|---|---|---|
+| Climate Risk | [Open dashboard](https://climate-risk-business-impact.streamlit.app/) | [Open results](https://climate-risk-automl.streamlit.app/) |
+| Dark Store | [Open dashboard](https://dark-store-intelligence.streamlit.app/) | [Open results](https://dark-store-automl.streamlit.app/) |
+| Hiring Bias | [Open dashboard](https://ai-hiring-bias-detector.streamlit.app/) | [Open results](https://hiring-bias-automl.streamlit.app/) |
+| Fraud Pattern | [Open dashboard](https://fraud-pattern-evolution.streamlit.app/) | [Open results](https://fraud-pattern-automl.streamlit.app/) |
+
+Application URLs are published portfolio links. Their live availability is not guaranteed by repository CI; use the local/Codespaces deployment instructions below if a hosted application is unavailable.
 
 Each project also has a standalone repository:
 - [Climate Risk Business Impact Analyzer](https://github.com/BrianSagini/climate-risk-business-impact-analyzer)
@@ -32,77 +48,190 @@ Each project also has a standalone repository:
 - [AI Hiring Bias Detector](https://github.com/BrianSagini/ai-hiring-bias-detector)
 - [Fraud Pattern Evolution Tracker](https://github.com/BrianSagini/fraud-pattern-evolution-tracker)
 
-See the [project case studies](docs/case_studies/) for business questions, data provenance, analytical workflows, outputs and limitations. Methodology and source attribution are documented in the project guides and [data sources register](docs/data_sources.md).
+## What this portfolio demonstrates
+
+| Capability | Examples in this repository |
+|---|---|
+| Business analysis | Translating climate, retail, recruitment and fraud questions into measurable analytical outputs |
+| Data engineering | API extraction, dataset ingestion, raw-data persistence, validation, transformation and database loading |
+| SQL and data modelling | PostgreSQL schemas, analytical tables, reporting views, aggregations and reconciliation |
+| Business intelligence | Streamlit dashboards, KPI presentation, filters, trend analysis and decision-support reporting |
+| Data science and machine learning | Fairness metrics, logistic regression, Isolation Forest, graph analytics and persisted AutoML leaderboard results |
+| Data quality and governance | Required-field checks, numeric-range validation, provenance, synthetic-data flags and documented limitations |
+| Reproducible delivery | Docker Compose, environment bootstrap, direct Python execution and GitHub Actions CI |
+
+## Technology stack
+
+- **Python:** ingestion, transformation, validation, analytical logic and model execution.
+- **PostgreSQL 16:** central analytics database with a separate schema for each project.
+- **SQL:** project data models, analytical calculations and dashboard-facing tables.
+- **Streamlit and Plotly:** interactive dashboards and AutoML leaderboard applications.
+- **scikit-learn / NetworkX / H2O outputs:** selected modelling, fairness and graph-analysis methods; AutoML leaderboard snapshots are persisted for reporting.
+- **Docker Compose:** repeatable development and Codespaces runtime.
+- **GitHub Actions:** automated configuration, syntax, package-structure and test checks.
+- **Power BI Project (PBIP):** retained report and semantic-model source packages. Desktop rendering and refresh are a separate validation step and are not claimed as completed by CI.
 
 ## Architecture
 
-The operational stack is intentionally simple and directly executable:
+The active runtime is designed to be straightforward and directly executable. It does not require Airflow or another workflow orchestrator.
 
-- Python runs each project's ingestion, validation, transformation, modelling and loading steps.
-- PostgreSQL stores project tables and analytical outputs in four schemas.
-- SQL computes project metrics and reporting tables.
-- Streamlit serves four dashboards and four AutoML-results apps.
-- Docker Compose provides a repeatable local/Codespaces runtime.
-- GitHub Actions checks syntax, configuration, package structure and automated tests.
+```text
+External source data / synthetic generators
+                  |
+                  v
+       Project Python pipelines
+                  |
+       validation and cleaning
+                  |
+                  v
+             PostgreSQL
+        (four project schemas)
+                  |
+             SQL models
+                  |
+          +-------+-------+
+          |               |
+          v               v
+   Streamlit dashboards  AutoML result apps
+```
 
-No workflow orchestrator is required. The four pipelines are run directly through scripts/run_pipelines.py. Power BI project packages are retained and structurally validated; opening and refreshing them in Power BI Desktop is outside the current hosted validation workflow.
+The four projects execute independently through `scripts/run_pipelines.py`. PostgreSQL stores their source records and analytical outputs. Streamlit apps query the prepared tables using a read-only database role.
 
-## Run locally or in GitHub Codespaces
+## Run in GitHub Codespaces or locally
 
-Prerequisites: Docker with Compose, Git, and Python 3.10+ for the environment bootstrap.
+### Prerequisites
 
-1. Generate a private environment file:
+- Git
+- Docker Engine with Docker Compose
+- Python 3.10+ for the environment bootstrap script
 
-   python scripts/create_env.py
+### 1. Get the repository
 
-2. Start PostgreSQL:
+```bash
+git clone https://github.com/BrianSagini/data-analytics-portfolio.git
+cd data-analytics-portfolio
+```
 
-   docker compose up -d --build postgres
-   docker compose ps
-   bash scripts/sync_db_credentials.sh
+In Codespaces, open the repository in a Codespace instead of cloning it to a personal computer.
 
-3. Run all four pipelines directly. This applies the idempotent project table schemas, loads the sourced AutoML leaderboard snapshots and then runs the project data pipelines:
+### 2. Generate a private environment file
 
-   docker compose run --build --rm pipeline
+```bash
+python scripts/create_env.py
+```
 
-   Run one project at a time when debugging:
+This creates a local `.env` with unique database credentials. The script refuses to overwrite an existing file. Do not commit or share `.env`.
 
-   docker compose run --build --rm pipeline python scripts/run_pipelines.py --project climate
-   docker compose run --rm pipeline python scripts/run_pipelines.py --project dark-store
-   docker compose run --rm pipeline python scripts/run_pipelines.py --project hiring
-   docker compose run --rm pipeline python scripts/run_pipelines.py --project fraud
+### 3. Start PostgreSQL and synchronize credentials
 
-4. Start the four dashboards after the pipelines have populated their tables:
+```bash
+docker compose up -d --build postgres
+docker compose ps
+bash scripts/sync_db_credentials.sh
+```
 
-   docker compose up -d --build dashboard-climate dashboard-darkstore dashboard-hiring dashboard-fraud
+Wait for PostgreSQL to report healthy before proceeding.
 
-   The default local ports are 8501–8504. In GitHub Codespaces, open the forwarded ports from the Ports panel.
+### 4. Run the pipelines
 
-5. Stop services without deleting database data:
+Run all four projects:
 
-   docker compose down
+```bash
+docker compose run --build --rm pipeline
+```
 
-Do not use docker compose down -v unless you deliberately intend to destroy the PostgreSQL data volume.
+Or run a project individually:
 
-## Repository layout
+```bash
+docker compose run --build --rm pipeline python scripts/run_pipelines.py --project climate
+docker compose run --rm pipeline python scripts/run_pipelines.py --project dark-store
+docker compose run --rm pipeline python scripts/run_pipelines.py --project hiring
+docker compose run --rm pipeline python scripts/run_pipelines.py --project fraud
+```
 
-    database/init/           first-boot PostgreSQL roles and schema bootstrap
-    docker/                  shared Python/Streamlit container image
-    projects/01_* ... 04_*/  four independent pipeline, SQL, dashboard and AutoML apps
-    scripts/                 environment bootstrap, direct pipeline runner and validators
-    shared/                  database, ingestion, transformation and validation helpers
-    powerbi/                 retained PBIP reports and semantic-model packages
-    docs/                    architecture, data sources, methodology and case studies
-    profile/                 professional GitHub profile README and visual assets
+The direct runner applies the project table schemas, loads the documented AutoML leaderboard snapshots and executes the selected project pipeline. It reports project failures through a non-zero exit status.
 
-## Data integrity and responsible interpretation
+### 5. Start the dashboards
 
-- Climate observations and UCI retail transactions are sourced from the providers identified in the project documentation. Business exposure, store allocation/inventory, hiring and fraud-ring data are explicitly labelled synthetic where applicable.
-- The hiring project is a fairness-audit demonstration, not a candidate-selection system.
-- The fraud project uses synthetic ground truth; its evaluation metrics must not be represented as production fraud performance.
-- Financial impact, profitability and inventory assumptions are illustrative and are not actuarial or audited financial estimates.
-- Historical browser tests and reconciliation records are labelled by date; they are not presented as current runtime verification.
+```bash
+docker compose up -d --build dashboard-climate dashboard-darkstore dashboard-hiring dashboard-fraud
+```
 
-## Quality and validation
+| Application | Default local port |
+|---|---:|
+| Climate Risk dashboard | 8501 |
+| Dark Store dashboard | 8502 |
+| Hiring Bias dashboard | 8503 |
+| Fraud Pattern dashboard | 8504 |
 
-GitHub Actions validates Docker Compose configuration, Python compilation, PBIP package structure and automated tests. Runtime checks are recorded separately in docs/implementation-plan.md; CI passing does not imply that external Streamlit deployments or live data sources are reachable.
+In GitHub Codespaces, open the forwarded ports from the Ports panel. The four AutoML applications are also available as Compose services; see `docker-compose.yml` for their service names and port mappings.
+
+### 6. Stop services safely
+
+```bash
+docker compose down
+```
+
+This stops and removes containers but preserves the named PostgreSQL data volume. Do not add `-v` unless you deliberately intend to delete the database volume.
+
+## Repository structure
+
+```text
+.
+├── database/                 PostgreSQL first-boot initialization
+├── docker/                   Shared Python / Streamlit image
+├── projects/
+│   ├── 01_climate_risk_business_impact/
+│   ├── 02_dark_store_intelligence/
+│   ├── 03_ai_hiring_bias_detector/
+│   └── 04_fraud_pattern_evolution/
+├── shared/                   Database, ingestion, transformation and validation helpers
+├── scripts/                  Environment setup, pipeline runner and validation utilities
+├── powerbi/                  Four PBIP report and semantic-model packages
+├── docs/                     Architecture, methodology, data sources and case studies
+└── profile/                  GitHub profile README draft and visual assets
+```
+
+## Data provenance and responsible interpretation
+
+The portfolio deliberately distinguishes source observations from generated assumptions:
+
+- **Climate Risk:** Open-Meteo weather observations are real; business exposure and financial values are synthetic.
+- **Dark Store:** UCI Online Retail II transactions are real historical records; store allocation, inventory and cost assumptions are synthetic.
+- **AI Hiring Bias:** all applicant records, group labels, funnel outcomes and injected disparities are synthetic.
+- **Fraud Pattern:** all accounts, transactions, fraud rings and labels are synthetic.
+
+Historical model results are identified as historical and are not presented as independently reproduced current performance. A passing CI run verifies only the checks included in that workflow; it does not establish live hosted-app availability, production readiness or Power BI Desktop rendering.
+
+Read the [data-source register](docs/data_sources.md), [architecture](docs/architecture.md), [project case studies](docs/case_studies/) and project-specific methodology notes before interpreting the outputs.
+
+## Quality assurance
+
+GitHub Actions checks the repository's configured quality gates, including:
+- Docker Compose configuration and shell syntax.
+- Python source compilation and automated tests.
+- PBIP package structure and required report/model assets.
+- PostgreSQL integration, project schema initialization, AutoML snapshot loading and read-only database access.
+
+See the [implementation plan and audit log](docs/implementation-plan.md) for recorded changes, validation evidence and outstanding checks. CI passing should not be interpreted as proof that all four full pipelines or all eight Streamlit apps have been manually exercised in every environment.
+
+## Further documentation
+
+- [Architecture and data flow](docs/architecture.md)
+- [Data sources and provenance](docs/data_sources.md)
+- [Database schema](docs/database_schema.md)
+- [Deployment guide](docs/deployment.md)
+- [How this portfolio was built](docs/how_i_built_this.md)
+- [Climate Risk methodology](docs/methodology_climate_risk.md)
+- [Dark Store methodology](docs/methodology_dark_store.md)
+- [Hiring Bias methodology](docs/methodology_hiring_bias.md)
+- [Fraud Pattern methodology](docs/methodology_fraud_pattern.md)
+- [Power BI package inventory and validation boundary](powerbi/README.md)
+- [Implementation plan and audit record](docs/implementation-plan.md)
+
+---
+
+<p align="center">
+  <strong>Finance · Business Intelligence · Data Analytics · Data Engineering · Data Science · Applied AI</strong><br/>
+  <sub>Built to demonstrate practical analytical thinking, transparent assumptions and reproducible delivery.</sub>
+</p>
