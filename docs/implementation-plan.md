@@ -164,7 +164,7 @@ Recorded snapshot row counts: climate_risk 22, dark_store 28, hiring_bias 45, fr
 
 ### CI integration result — 2026-12-14
 
-<badge>Passed</badge>
+**Status: Passed**
 
 GitHub Actions run 49224408350 passed on commit 7ff9e31f7d65448be9a6cca013ae379da1f495ee.
 
