@@ -1,17 +1,8 @@
-"""Run the portfolio's four analytics pipelines directly, without an orchestrator.
-
-Usage:
-    python scripts/run_pipelines.py
-    python scripts/run_pipelines.py --project climate
-    python scripts/run_pipelines.py --project dark-store
-    python scripts/run_pipelines.py --project hiring
-    python scripts/run_pipelines.py --project fraud
-
-The script applies each project's idempotent 001_schema.sql before loading data.
-"""
+"""Run the portfolio's four analytics pipelines directly, without an orchestrator."""
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import os
 import sys
 import time
@@ -32,6 +23,18 @@ def log(message: str) -> None:
     print(message, flush=True)
 
 
+def load_pipeline(key: str):
+    """Load pipeline.py by path; project directory names intentionally start with numbers."""
+    path = ROOT / PROJECTS[key] / "pipeline.py"
+    module_name = f"portfolio_{key.replace('-', '_')}_pipeline"
+    spec = importlib.util.spec_from_file_location(module_name, path)
+    if spec is None or spec.loader is None:
+        raise ImportError(f"Cannot load pipeline module: {path}")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def apply_schemas(selected: list[str]) -> None:
     from shared.database import run_sql_file
 
@@ -41,22 +44,9 @@ def apply_schemas(selected: list[str]) -> None:
         run_sql_file(str(schema_file))
 
 
-def run_climate() -> dict:
-    from projects_01_climate import pipeline
-    return {}
-
-
 def run_project(key: str) -> dict:
     started = time.monotonic()
-    if key == "climate":
-        from projects.01_climate_risk_business_impact import pipeline
-    elif key == "dark-store":
-        from projects.02_dark_store_intelligence import pipeline
-    elif key == "hiring":
-        from projects.03_ai_hiring_bias_detector import pipeline
-    else:
-        from projects.04_fraud_pattern_evolution import pipeline
-
+    pipeline = load_pipeline(key)
     results: dict[str, object] = {}
 
     def record(label: str, value: object) -> None:
@@ -131,13 +121,13 @@ def main() -> int:
     apply_schemas(selected)
     failures = {}
     for key in selected:
-        log(f"\n=== Starting {key} ===")
+        log(f"\\n=== Starting {key} ===")
         try:
             run_project(key)
-            log(f"=== Completed {key} ===\n")
-        except Exception as exc:  # noqa: BLE001 - report the project failure and continue other projects
+            log(f"=== Completed {key} ===\\n")
+        except Exception as exc:  # noqa: BLE001 - continue so all project failures are reported
             failures[key] = f"{type(exc).__name__}: {exc}"
-            log(f"=== FAILED {key}: {failures[key]} ===\n")
+            log(f"=== FAILED {key}: {failures[key]} ===\\n")
 
     if failures:
         log(f"Pipeline failures: {failures}")
