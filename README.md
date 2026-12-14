@@ -164,7 +164,7 @@ docker compose up -d --build dashboard-climate dashboard-darkstore dashboard-hir
 | Hiring Bias dashboard | 8503 |
 | Fraud Pattern dashboard | 8504 |
 
-In GitHub Codespaces, open the forwarded ports from the Ports panel. The four AutoML applications are also available as Compose services; see `docker-compose.yml` for their service names and port mappings.
+In GitHub Codespaces, open the forwarded ports from the Ports panel. The AutoML leaderboard applications are linked in the portfolio table above and read persisted leaderboard snapshots. They are not currently defined as separate Docker Compose services.
 
 ### 6. Stop services safely
 
