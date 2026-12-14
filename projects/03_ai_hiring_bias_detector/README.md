@@ -78,6 +78,22 @@ The audit model is presented for interpretability only. It is not used to rank o
 
 Deployment links are included for portfolio navigation; their current availability is not guaranteed by repository CI.
 
+## Recorded AutoML model-comparison results
+
+The archived H2O AutoML leaderboard dated **20 September 2026** contains 45 candidate models for the synthetic target `reached_hire`. Its rank-one entry is a Generalised Linear Model (GLM).
+
+| Recorded measure | Leaderboard result |
+|---|---:|
+| Model family | GLM |
+| Area under ROC curve (AUC) | 0.6359 |
+| Area under precision-recall curve (AUCPR) | 0.0361 |
+| Log loss | 0.0937 |
+| Mean per-class error | 0.4591 |
+
+These metrics are transcribed from the saved output of the [original hiring model-comparison notebook](https://github.com/BrianSagini/ai-hiring-bias-detector/blob/master/hiring_bias_model_comparison.ipynb). They are historical leaderboard results, not a fresh model run or independent validation on the current branch. The relatively low AUCPR is an important caution when interpreting performance on an imbalanced target; ROC-AUC alone does not describe precision at a practical operating threshold.
+
+The model-comparison exercise is separate from the fairness-audit workflow. Predicting a synthetic hiring outcome is not evidence that a hiring process is fair, and these models must not be used to rank, screen or select real applicants. The companion AutoML page displays the archived snapshot and does not retrain models.
+
 ## Repository components
 
 | Path | Purpose |
