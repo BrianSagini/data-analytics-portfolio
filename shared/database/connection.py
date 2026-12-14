@@ -1,9 +1,9 @@
-"""Shared Postgres access for every project's ingestion/transform tasks.
+"""Shared Postgres access for project pipelines and Streamlit applications.
 
 Reads ANALYTICS_DATABASE_URL from the environment (set in docker-compose.yml,
 pointed at the container-internal ``postgres`` service) rather than
 hardcoding host/credentials, so the same code works whether it runs inside
-an Airflow task container or a local `python -m` invocation with `.env`
+an Python pipeline container or a local `python -m` invocation with `.env`
 loaded some other way.
 
 On Streamlit Community Cloud there is no .env/docker-compose, so
@@ -14,7 +14,7 @@ Neon database:
     [postgres]
     url = "postgresql://..."
 
-Streamlit isn't installed in the Airflow task containers, so the import is
+Streamlit isn't installed in the Python pipeline containers, so the import is
 attempted lazily and any failure just falls through to the existing
 env-var path unchanged.
 """
