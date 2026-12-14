@@ -18,10 +18,11 @@ Generate a private environment file:
 
     python scripts/create_env.py
 
-Start PostgreSQL and wait for its health check:
+Start PostgreSQL and wait for its health check. Synchronize the existing PostgreSQL role passwords with the private .env file (safe for both new and existing volumes):
 
     docker compose up -d --build postgres
     docker compose ps
+    bash scripts/sync_db_credentials.sh
 
 Run all project pipelines directly:
 
