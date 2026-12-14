@@ -159,3 +159,5 @@ Recorded snapshot row counts: climate_risk 22, dark_store 28, hiring_bias 45, fr
 
 - Added the AutoML snapshot JSON to the shared runtime Docker image after checking that the pipeline container needs the same source data as the repository-side loader.
 - Added tests for the four snapshot datasets and their provenance; CI is rerunning against the current branch head.
+
+- Extended CI with a real PostgreSQL integration stage: start an ephemeral Postgres service, build/run the direct pipeline image, apply all four schema files, load the sourced AutoML snapshots, verify table inventories and snapshot row counts, then stop the database without deleting any user data (the CI database is ephemeral).
