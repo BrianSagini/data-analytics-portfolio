@@ -11,6 +11,14 @@ A climate-risk analytics prototype that combines observed historical weather wit
 
 > **Interpretation note:** This is a portfolio demonstration using a heuristic score and illustrative financial assumptions. It is not an actuarial model, catastrophe model, insurance pricing tool or validated estimate of expected loss.
 
+## Application screenshots
+
+The images below are captured from the published Streamlit applications, not mockups. The AutoML view is a historical leaderboard snapshot rather than a live training session.
+
+| Business dashboard | Machine-learning results |
+|---|---|
+| ![Climate Risk Streamlit dashboard](../../docs/screenshots/climate-dashboard.png) | ![Climate Risk H2O AutoML leaderboard](../../docs/screenshots/climate-automl.png) |
+
 ## Business question
 
 How can an organisation compare selected climate-related indicators across locations and explore how different severity assumptions change an illustrative estimate of asset exposure?
