@@ -22,6 +22,21 @@ set +a
 : "${ANALYTICS_RO_USER:?ANALYTICS_RO_USER is required in .env}"
 : "${ANALYTICS_RO_PASSWORD:?ANALYTICS_RO_PASSWORD is required in .env}"
 
+echo "Waiting for PostgreSQL to become ready..."
+ready=false
+for attempt in {1..30}; do
+  if docker compose exec -T postgres pg_isready -U "$POSTGRES_USER" -d "$ANALYTICS_DB_NAME" >/dev/null 2>&1; then
+    ready=true
+    break
+  fi
+  sleep 2
+done
+if [[ "$ready" != true ]]; then
+  echo "PostgreSQL did not become ready within 60 seconds." >&2
+  docker compose logs --tail=30 postgres >&2 || true
+  exit 1
+fi
+
 docker compose exec -T postgres psql \
   -U "$POSTGRES_USER" \
   -d "$ANALYTICS_DB_NAME" \
