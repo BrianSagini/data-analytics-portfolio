@@ -183,3 +183,11 @@ Verified in that run:
 - The ephemeral CI stack was stopped with docker compose down; no volume deletion command was used.
 
 This is a verified PostgreSQL/schema/credential/AutoML integration test. It does not yet establish that the four full data pipelines have completed, or that all eight Streamlit applications render correctly against fully populated project data. Those runtime checks remain assigned to the Codespaces execution stage.
+
+### Credential initialization race — final correction and passing rerun
+
+A second CI run showed that pg_isready alone can report the temporary PostgreSQL initialization server as ready before the analytics database and project schemas have finished initializing. The credential-sync script was strengthened to wait until it can connect to the analytics database and confirm the read-only role plus all four schemas exist before applying role changes.
+
+GitHub Actions run 49224967661 passed on commit fe3c94019341704d73b7da9be7cd862a7d592610. It passed all 15 tests, shell/Python/PBIP checks, credential synchronization, all four schema applications, 109 AutoML snapshot inserts, read-only dashboard connection, table inventory checks and clean Compose shutdown.
+
+The CI integration stage is now green on the current branch head. Full project data pipeline execution and interactive dashboard verification in the Codespaces environment remain outstanding.
