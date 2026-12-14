@@ -86,3 +86,45 @@ These checks cannot be honestly marked complete from the current GitHub-hosted e
 - User requested that Power BI Desktop validation be set aside because Power BI Desktop is not available online in the current environment.
 - The remaining completion workflow is PostgreSQL schema/role inspection, direct Python pipeline validation, Streamlit/AutoML checks, SQL-to-dashboard KPI reconciliation, and final documentation/release review. Airflow is not required or used.
 - Power BI package integrity and structural validation remain recorded as complete; visual rendering and semantic-model refresh are explicitly deferred and are not represented as passed.
+
+## 2026-12-14 — Direct-execution architecture correction and implementation
+
+The user reconfirmed that this portfolio does not use Airflow. The operational design and documentation have been corrected accordingly. Power BI Desktop remains deferred.
+
+### Implemented on the working branch
+
+- Replaced the Airflow-based Compose stack with PostgreSQL, an on-demand Python pipeline service and four Streamlit dashboard services.
+- Removed the unused Airflow DAGs, Airflow image/dependency files, Airflow guide and shared DAG loader.
+- Removed Airflow credentials and encryption secrets from .env.example and scripts/create_env.py. The environment bootstrap now creates only the PostgreSQL writer and dashboard-reader passwords.
+- Added scripts/run_pipelines.py to apply project schema DDL and execute each existing pipeline directly. It supports all projects or one project at a time and returns a non-zero status if a selected project fails.
+- Added the direct runner to the shared Python Docker image.
+- Added automl_leaderboard tables to each project schema so the companion AutoML apps have a defined database contract even before leaderboard snapshots are loaded.
+- Replaced obsolete Airflow instructions in the root README, deployment, architecture, database and environment documentation, and dashboard empty-state guidance.
+- Updated CI to compile the active Python runtime and scripts rather than the removed orchestration scaffold.
+- Updated environment bootstrap tests for the reduced credential set.
+- Preserved the existing PostgreSQL named volume. No volume deletion or database reset has been performed.
+
+### Current Codespaces/database observations
+
+- PostgreSQL 16 was previously confirmed healthy in Codespaces.
+- The analytics database contains the four expected schemas: climate_risk, dark_store, hiring_bias and fraud_pattern.
+- The last confirmed inspection found zero application tables; the new direct runner now applies the four project 001_schema.sql files before executing pipelines.
+- The existing database was initialized before the environment credentials were regenerated. The .env values and PostgreSQL role passwords may therefore still need explicit synchronization. Editing .env does not rotate credentials inside an existing database volume.
+- The actual pipeline runs, database table creation, dashboards, AutoML pages and KPI reconciliation remain unverified until the updated branch is executed in Codespaces.
+
+### Next execution and validation sequence
+
+1. Confirm the latest branch is pulled into Codespaces and inspect the Compose configuration without destroying the existing data volume.
+2. Synchronize PostgreSQL role passwords with the current private .env values; verify the read-only role can connect and query.
+3. Build the shared Python image and run each pipeline independently, starting with the smallest synthetic-data projects, then climate and Dark Store. Capture errors and row counts.
+4. Fix runtime, SQL, schema, dependency or data-quality defects discovered by those runs. Do not mask failures or mark a project complete when its pipeline has failed.
+5. Start all four dashboards and all four AutoML apps; verify database connectivity, populated-state rendering and expected query results.
+6. Reconcile selected KPIs directly against the SQL tables/views used by the dashboards. Record exact query, result and comparison.
+7. Run CI after all fixes, update this implementation record and review the PR diff before merge. Do not merge without explicit user approval.
+
+### Important operational safety
+
+- Never run docker compose down -v or delete postgres_data during this optimization.
+- Never ask the user to paste .env contents or passwords. Use redacted configuration and prompt-based role password updates.
+- Airflow is not a dependency, service, execution path or completion requirement.
+- Power BI Desktop rendering/refresh is deferred and is not a blocker for the direct Python/PostgreSQL/Streamlit workflow.
