@@ -71,3 +71,24 @@ CREATE TABLE IF NOT EXISTS fraud_pattern.alerts (
 
 CREATE INDEX IF NOT EXISTS idx_transactions_account ON fraud_pattern.transactions(account_id);
 CREATE INDEX IF NOT EXISTS idx_transactions_timestamp ON fraud_pattern.transactions(txn_timestamp);
+
+-- Static H2O AutoML leaderboard snapshot displayed by the companion app.
+CREATE TABLE IF NOT EXISTS fraud_pattern.automl_leaderboard (
+    model_id                TEXT PRIMARY KEY,
+    algorithm               TEXT NOT NULL,
+    rank                    INT NOT NULL,
+    is_leader               BOOLEAN NOT NULL DEFAULT FALSE,
+    target_column           TEXT,
+    project_name            TEXT,
+    trained_at              TIMESTAMPTZ,
+    auc                     DOUBLE PRECISION,
+    logloss                 DOUBLE PRECISION,
+    aucpr                   DOUBLE PRECISION,
+    mean_per_class_error    DOUBLE PRECISION,
+    mae                     DOUBLE PRECISION,
+    rmse                    DOUBLE PRECISION,
+    mse                     DOUBLE PRECISION,
+    rmsle                   DOUBLE PRECISION,
+    mean_residual_deviance  DOUBLE PRECISION
+);
+CREATE INDEX IF NOT EXISTS idx_fraud_pattern_automl_rank ON fraud_pattern.automl_leaderboard(rank);
