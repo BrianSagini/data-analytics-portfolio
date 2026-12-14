@@ -119,6 +119,8 @@ def main() -> int:
 
     selected = list(PROJECTS) if args.project == "all" else [args.project]
     apply_schemas(selected)
+    from scripts.load_automl_snapshots import load_snapshots
+    load_snapshots([{'climate': 'climate_risk', 'dark-store': 'dark_store', 'hiring': 'hiring_bias', 'fraud': 'fraud_pattern'}[key] for key in selected])
     failures = {}
     for key in selected:
         log(f"=== Starting {key} ===")
