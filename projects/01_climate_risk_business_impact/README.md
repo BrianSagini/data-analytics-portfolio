@@ -113,6 +113,44 @@ docker compose up -d --build dashboard-climate
 
 The local dashboard port is 8501 by default. In GitHub Codespaces, use the forwarded port shown in the Ports panel.
 
+## Repository structure
+
+```text
+01_climate_risk_business_impact/
+├── pipeline.py              # Weather extraction, validation and loading
+├── data_raw/                # Raw source-response storage location
+├── sql/
+│   ├── 001_schema.sql
+│   ├── 002_risk_scores.sql
+│   ├── 003_financial_impact.sql
+│   └── 004_powerbi_views.sql
+├── dashboard/app.py         # Streamlit dashboard
+└── automl/app.py            # Historical AutoML leaderboard view
+```
+
+## Getting started
+
+The project is executed from the portfolio repository root so it can use the shared database, validation utilities and Docker environment. It is not a standalone notebook.
+
+**Requirements:** GitHub Codespaces or a machine with Docker Engine and the Docker Compose plugin. Python 3.10+ is needed for the environment bootstrap script.
+
+1. Create the private environment file with `python scripts/create_env.py`.
+2. Start PostgreSQL with `docker compose up -d --build postgres`.
+3. Synchronize database credentials with `bash scripts/sync_db_credentials.sh`.
+4. Run this project:
+
+```bash
+docker compose run --build --rm pipeline python scripts/run_pipelines.py --project climate
+```
+
+5. Start the dashboard:
+
+```bash
+docker compose up -d --build dashboard-climate
+```
+
+The dashboard is available on local port **8501** by default. In Codespaces, open the forwarded port from the Ports panel. See the [root setup guide](../../README.md#run-in-github-codespaces-or-locally) for environment details and safe shutdown instructions.
+
 ## Limitations and responsible interpretation
 
 - The risk score is a heuristic, not a scientifically validated climate-risk model.
