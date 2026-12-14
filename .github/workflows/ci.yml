@@ -57,9 +57,15 @@ jobs:
       - name: Start PostgreSQL integration database
         run: docker compose up -d postgres
 
+      - name: Synchronize PostgreSQL roles from the generated environment
+        run: bash scripts/sync_db_credentials.sh
+
       - name: Apply project schemas and load AutoML snapshots
         run: |
           docker compose run --build --rm pipeline python -c "from scripts.run_pipelines import PROJECTS, apply_schemas; apply_schemas(list(PROJECTS)); from scripts.load_automl_snapshots import load_snapshots; load_snapshots(['climate_risk', 'dark_store', 'hiring_bias', 'fraud_pattern'])"
+
+      - name: Verify read-only dashboard database access
+        run: docker compose run --rm dashboard-climate python -c "from shared.database import get_engine; print(get_engine().connect().exec_driver_sql('SELECT COUNT(*) FROM climate_risk.automl_leaderboard').scalar())"
 
       - name: Verify database schema and snapshot row counts
         run: |
