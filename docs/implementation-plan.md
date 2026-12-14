@@ -319,3 +319,6 @@ The reference repositories are design and documentation benchmarks, not code sou
 - [ ] Re-run the main CI workflow on the final screenshot/documentation branch head.
 
 A workflow run that cannot reach an app, or that detects an error/empty state, must be treated as a failed capture. In that case, diagnose the hosted app or database issue first; do not create substitute images or mark screenshot delivery complete.
+
+
+Benchmark refinement: the review also checked MarcSkovMadsen/awesome-streamlit (approximately 2.3k stars), streamlit/llm-examples (approximately 961 stars) and streamlit/demo-uber-nyc-pickups (approximately 371 stars). The detailed comparison and adaptation checklist are now maintained in docs/benchmark-review.md and linked from the root README.
