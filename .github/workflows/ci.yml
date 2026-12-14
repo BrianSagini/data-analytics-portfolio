@@ -42,6 +42,9 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
+      - name: Validate shell scripts
+        run: bash -n database/init/01_init.sh scripts/sync_db_credentials.sh
+
       - name: Compile active Python sources
         run: python -m compileall -q shared projects scripts
 
