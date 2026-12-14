@@ -53,3 +53,19 @@ jobs:
 
       - name: Run automated tests
         run: python -m pytest -q
+
+      - name: Start PostgreSQL integration database
+        run: docker compose up -d postgres
+
+      - name: Apply project schemas and load AutoML snapshots
+        run: |
+          docker compose run --build --rm pipeline python -c "from scripts.run_pipelines import PROJECTS, apply_schemas; apply_schemas(list(PROJECTS)); from scripts.load_automl_snapshots import load_snapshots; load_snapshots(['climate_risk', 'dark_store', 'hiring_bias', 'fraud_pattern'])"
+
+      - name: Verify database schema and snapshot row counts
+        run: |
+          docker compose exec -T postgres psql -U analytics -d analytics -v ON_ERROR_STOP=1 -c "SELECT table_schema, COUNT(*) AS tables FROM information_schema.tables WHERE table_schema IN ('climate_risk','dark_store','hiring_bias','fraud_pattern') AND table_type = 'BASE TABLE' GROUP BY table_schema ORDER BY table_schema"
+          docker compose exec -T postgres psql -U analytics -d analytics -v ON_ERROR_STOP=1 -c "SELECT 'climate_risk' AS schema, COUNT(*) FROM climate_risk.automl_leaderboard UNION ALL SELECT 'dark_store', COUNT(*) FROM dark_store.automl_leaderboard UNION ALL SELECT 'hiring_bias', COUNT(*) FROM hiring_bias.automl_leaderboard UNION ALL SELECT 'fraud_pattern', COUNT(*) FROM fraud_pattern.automl_leaderboard"
+
+      - name: Stop integration database
+        if: always()
+        run: docker compose down
