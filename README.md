@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>Finance &amp; Business Intelligence | Data Science | Applied AI</strong><br/>
-  A portfolio of practical analytical systems built around real business questions, transparent methods and decision support.
+  Practical analytical systems built around business questions, transparent methods and decision support.
 </p>
 
 <p align="center">
@@ -15,122 +15,93 @@
 
 # Data Analytics Portfolio
 
-Four analytics projects, one shared Airflow + Postgres stack, a genuinely different problem in
-each: climate risk scoring, retail fulfillment economics, hiring-fairness auditing, and fraud
-detection with graph analytics. Every pipeline ingests data (real where I could get it, honestly
-labeled synthetic where I couldn't), validates and transforms it, loads it into Postgres, computes
-its analytics in SQL, and serves both a Streamlit dashboard and a Power BI report from the same
-underlying views.
+Four end-to-end analytics projects covering climate exposure, retail operations, responsible-AI auditing and fraud-pattern detection. Each project has a Python pipeline, PostgreSQL data model and SQL analytics, a Streamlit dashboard, and a separate AutoML-results app.
 
-| # | Project | Data | Dashboard | H2O AutoML |
+| # | Project | Data | Dashboard | AutoML results |
 |---|---|---|---|---|
-| 1 | [Climate Risk & Business Impact](projects/01_climate_risk_business_impact/) | Real (Open-Meteo) + synthetic business exposure | [Dashboard app](https://climate-risk-business-impact.streamlit.app/) | [AutoML results](https://climate-risk-automl.streamlit.app/) |
-| 2 | [Dark Store Intelligence](projects/02_dark_store_intelligence/) | Real (UCI Online Retail II) + synthetic store/inventory | [Dashboard app](https://dark-store-intelligence.streamlit.app/) | [AutoML results](https://dark-store-automl.streamlit.app/) |
-| 3 | [AI Hiring Bias Detector](projects/03_ai_hiring_bias_detector/) | 100% synthetic (documented bias injection) | [Dashboard app](https://ai-hiring-bias-detector.streamlit.app/) | [AutoML results](https://ai-hiring-bias-automl.streamlit.app/) |
-| 4 | [Fraud Pattern Evolution Tracker](projects/04_fraud_pattern_evolution/) | 100% synthetic (documented fraud-ring injection) | [Dashboard app](https://fraud-pattern-evolution.streamlit.app/) | [AutoML results](https://fraud-pattern-automl.streamlit.app/) |
+| 1 | [Climate Risk & Business Impact](projects/01_climate_risk_business_impact/) | Open-Meteo climate observations + explicitly synthetic business exposure | [Dashboard](https://climate-risk-business-impact.streamlit.app/) | [Results](https://climate-risk-automl.streamlit.app/) |
+| 2 | [Dark Store Intelligence](projects/02_dark_store_intelligence/) | UCI Online Retail II + explicitly synthetic store/inventory dimensions | [Dashboard](https://dark-store-intelligence.streamlit.app/) | [Results](https://dark-store-automl.streamlit.app/) |
+| 3 | [AI Hiring Bias Detector](projects/03_ai_hiring_bias_detector/) | Fully synthetic applicant and hiring-funnel data | [Dashboard](https://ai-hiring-bias-detector.streamlit.app/) | [Results](https://hiring-bias-automl.streamlit.app/) |
+| 4 | [Fraud Pattern Evolution Tracker](projects/04_fraud_pattern_evolution/) | Fully synthetic transactions with documented fraud-ring injection | [Dashboard](https://fraud-pattern-evolution.streamlit.app/) | [Results](https://fraud-pattern-automl.streamlit.app/) |
 
-*Deployment links are provided as portfolio endpoints; current availability is not verified by the repository CI.*
+Deployment URLs are portfolio links; current availability is not asserted by repository CI.
 
-Each is also published as its own self-contained repo if you want to see one in isolation:
-[climate-risk-business-impact-analyzer](https://github.com/BrianSagini/climate-risk-business-impact-analyzer),
-[dark-store-intelligence-dashboard](https://github.com/BrianSagini/dark-store-intelligence-dashboard),
-[ai-hiring-bias-detector](https://github.com/BrianSagini/ai-hiring-bias-detector),
-[fraud-pattern-evolution-tracker](https://github.com/BrianSagini/fraud-pattern-evolution-tracker).
-This repo is where I actually built and ran them together, sharing one Airflow instance.
+Each project also has a standalone repository:
+- [Climate Risk Business Impact Analyzer](https://github.com/BrianSagini/climate-risk-business-impact-analyzer)
+- [Dark Store Intelligence Dashboard](https://github.com/BrianSagini/dark-store-intelligence-dashboard)
+- [AI Hiring Bias Detector](https://github.com/BrianSagini/ai-hiring-bias-detector)
+- [Fraud Pattern Evolution Tracker](https://github.com/BrianSagini/fraud-pattern-evolution-tracker)
 
-Explore the [project case studies](docs/case_studies/) for the business questions, data provenance,
-analytical workflow, outputs and limitations. See `docs/data_sources.md` and the methodology guides
-for detailed source attribution, formulas, assumptions and responsible interpretation.
+See the [project case studies](docs/case_studies/) for business questions, data provenance, analytical workflows, outputs and limitations. Methodology and source attribution are documented in the project guides and [data sources register](docs/data_sources.md).
 
-## Project case studies
+## Architecture
 
-| Project | Case study |
-|---|---|
-| Climate Risk & Business Impact | [Business question, risk scoring and scenario analysis](docs/case_studies/01-climate-risk-business-impact.md) |
-| Dark Store Intelligence | [Retail demand, inventory simulation and operational analytics](docs/case_studies/02-dark-store-intelligence.md) |
-| AI Hiring Bias Detector | [Fairness metrics and responsible-AI audit](docs/case_studies/03-ai-hiring-bias-detector.md) |
-| Fraud Pattern Evolution Tracker | [Graph analytics, anomaly detection and evaluation](docs/case_studies/04-fraud-pattern-evolution.md) |
+The operational stack is intentionally simple and directly executable:
 
-## Running it
+- Python runs each project's ingestion, validation, transformation, modelling and loading steps.
+- PostgreSQL stores project tables and analytical outputs in four schemas.
+- SQL computes project metrics and reporting tables.
+- Streamlit serves four dashboards and four AutoML-results apps.
+- Docker Compose provides a repeatable local/Codespaces runtime.
+- GitHub Actions checks syntax, configuration, package structure and automated tests.
 
-```bash
-python scripts/create_env.py
-# Creates .env with unique passwords and Airflow encryption/JWT secrets.
-# It refuses to overwrite an existing .env and never prints secret values.
+No workflow orchestrator is required. The four pipelines are run directly through scripts/run_pipelines.py. Power BI project packages are retained and structurally validated; opening and refreshing them in Power BI Desktop is outside the current hosted validation workflow.
 
-docker compose up -d --build postgres airflow-init airflow-apiserver airflow-scheduler airflow-dag-processor
-docker compose ps   # airflow-init should exit 0; the other services should become healthy
-```
+## Run locally or in GitHub Codespaces
 
-Airflow is available at http://localhost:8081. You can manage the DAGs there or through the CLI:
+Prerequisites: Docker with Compose, Git, and Python 3.10+ for the environment bootstrap.
 
-```bash
-docker compose exec airflow-scheduler airflow dags unpause climate_risk_pipeline
-docker compose exec airflow-scheduler airflow dags trigger climate_risk_pipeline
-```
+1. Generate a private environment file:
 
-DAG ids: `climate_risk_pipeline`, `dark_store_pipeline`, `hiring_bias_pipeline`,
-`fraud_pattern_pipeline`. Once a DAG's completed at least one run, bring up its dashboard:
+   python scripts/create_env.py
 
-```bash
-docker compose up -d --build dashboard-climate     # :8501
-docker compose up -d --build dashboard-darkstore    # :8502
-docker compose up -d --build dashboard-hiring       # :8503
-docker compose up -d --build dashboard-fraud        # :8504
-```
+2. Start PostgreSQL:
 
-`docker compose down` shuts everything down without touching the data.
+   docker compose up -d --build postgres
+   docker compose ps
 
-## How it's laid out
+3. Run all four pipelines directly. This applies the idempotent project table schemas before loading data:
 
-```
-airflow/dags/            one DAG per project
-database/init/           first-boot Postgres bootstrap (roles, schemas)
-shared/                  ingestion/validation/database helpers used by every DAG
-projects/0N_*/           each project's pipeline.py, sql/, dashboard/app.py, data_raw/
-powerbi/0N_*/            each project's .pbip report, mirrored from its standalone repo
-docs/                    architecture, data sources, methodology, case studies, build log
-```
+   docker compose run --build --rm pipeline
 
-The stack is intentionally isolated from other applications: it has its own PostgreSQL service,
-Airflow deployment, and configurable development ports. The design rationale and local setup
-assumptions are documented in `docs/environment_audit.md` and `docs/architecture.md`.
+   Run one project at a time when debugging:
 
-## Power BI
+   docker compose run --build --rm pipeline python scripts/run_pipelines.py --project climate
+   docker compose run --rm pipeline python scripts/run_pipelines.py --project dark-store
+   docker compose run --rm pipeline python scripts/run_pipelines.py --project hiring
+   docker compose run --rm pipeline python scripts/run_pipelines.py --project fraud
 
-Every project's Postgres schema exposes read-only `*.powerbi_*` views for reporting.
-The four text-based PBIP report packages and semantic models are now tracked in this repository.
-The package inventory and standalone source snapshots are documented in
-[`powerbi/README.md`](powerbi/README.md). The report structures have been restored and their
-relative report-to-model paths checked; opening, refreshing and rendering every report in Power BI
-Desktop remains a separate validation step and is not claimed as completed here.
+4. Start the four dashboards after the pipelines have populated their tables:
 
-```
-powerbi/01_climate_risk_business_impact/  ClimateRisk.pbip + report + semantic model
-powerbi/02_dark_store_intelligence/       DarkStoreIntelligence.pbip + report + semantic model
-powerbi/03_ai_hiring_bias_detector/       HiringBiasDetector.pbip + report + semantic model
-powerbi/04_fraud_pattern_evolution/       FraudPatternEvolution.pbip + report + semantic model
-```
+   docker compose up -d --build dashboard-climate dashboard-darkstore dashboard-hiring dashboard-fraud
 
-All four PBIP entry points and report/semantic-model source trees are now tracked in this monorepo.
-The canonical standalone sources, source snapshots, packaging inventory, validation boundary, and
-safe synchronization rules are documented in [`powerbi/README.md`](powerbi/README.md). Full design
-reasoning and build history are documented in `docs/how_i_built_this.md` and the project-specific guides.
+   The default local ports are 8501–8504. In GitHub Codespaces, open the forwarded ports from the Ports panel.
 
-## Everything else I verified
+5. Stop services without deleting database data:
 
-The repository includes historical records of Airflow runs, headless-browser testing, and KPI
-reconciliation in `docs/how_i_built_this.md` and `scripts/browser_test_results.json`. These records
-describe checks performed in September 2026; they are historical evidence, not a current health
-check. Live dashboard availability and current pipeline execution have not been independently
-verified as part of this repository review.
+   docker compose down
 
-## If something breaks
+Do not use docker compose down -v unless you deliberately intend to destroy the PostgreSQL data volume.
 
-- **Airflow apiserver crashes with `api_auth/jwt_secret must be set!`**: `AIRFLOW_FERNET_KEY` /
-  `AIRFLOW_JWT_SECRET` are empty in `.env` — generate real values (see Running it above).
-- **`permission denied for schema public` during `airflow db migrate`**: only comes up if you
-  changed `database/init/01_init.sh` and recreated the `postgres_data` volume — Postgres 15+
-  stopped granting `CREATE` on `public` by default; the init script already handles it.
-- **A dashboard shows "No data yet"**: its DAG hasn't completed a run — trigger it and wait;
-  Dark Store in particular takes 30–40 minutes because it parses a real ~45MB spreadsheet.
+## Repository layout
+
+    database/init/           first-boot PostgreSQL roles and schema bootstrap
+    docker/                  shared Python/Streamlit container image
+    projects/01_* ... 04_*/  four independent pipeline, SQL, dashboard and AutoML apps
+    scripts/                 environment bootstrap, direct pipeline runner and validators
+    shared/                  database, ingestion, transformation and validation helpers
+    powerbi/                 retained PBIP reports and semantic-model packages
+    docs/                    architecture, data sources, methodology and case studies
+    profile/                 professional GitHub profile README and visual assets
+
+## Data integrity and responsible interpretation
+
+- Climate observations and UCI retail transactions are sourced from the providers identified in the project documentation. Business exposure, store allocation/inventory, hiring and fraud-ring data are explicitly labelled synthetic where applicable.
+- The hiring project is a fairness-audit demonstration, not a candidate-selection system.
+- The fraud project uses synthetic ground truth; its evaluation metrics must not be represented as production fraud performance.
+- Financial impact, profitability and inventory assumptions are illustrative and are not actuarial or audited financial estimates.
+- Historical browser tests and reconciliation records are labelled by date; they are not presented as current runtime verification.
+
+## Quality and validation
+
+GitHub Actions validates Docker Compose configuration, Python compilation, PBIP package structure and automated tests. Runtime checks are recorded separately in docs/implementation-plan.md; CI passing does not imply that external Streamlit deployments or live data sources are reachable.
