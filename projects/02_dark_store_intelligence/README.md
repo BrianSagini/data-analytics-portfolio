@@ -55,6 +55,21 @@ The cleaning process excludes cancelled invoices and rows with non-positive quan
 
 The Streamlit dashboard presents total revenue, total orders and store count, a fulfilment-network map, weekly revenue trends, inventory analysis, profitability and cross-store comparisons.
 
+## Recorded demand-forecasting results
+
+The archived H2O AutoML leaderboard dated **20 September 2026** contains 28 candidate models for the target `units_demanded`. The rank-one entry is a Deep Learning model.
+
+| Recorded measure | Leaderboard result |
+|---|---:|
+| Model family | Deep Learning |
+| Mean absolute error (MAE) | 12.7503 units |
+| Root mean squared error (RMSE) | 51.2797 units |
+| Mean squared error (MSE) | 2,629.6097 units² |
+
+These figures are historical metrics from the saved output of the [original demand-forecasting notebook](https://github.com/BrianSagini/dark-store-intelligence-dashboard/blob/master/demand_forecast_model.ipynb). They have not been reproduced through a fresh training run on the current branch. The relatively large gap between MAE and RMSE indicates that some prediction errors were substantially larger than the typical absolute error. Forecast usefulness would need to be assessed against a simple baseline, a clearly defined time-based holdout, product-level demand variability and the operational cost of over- or under-forecasting.
+
+The target and fulfilment network are part of a simulation built on historical retail transactions. These scores are not evidence of forecast accuracy for a real retailer or live dark-store network. The companion AutoML page presents the archived leaderboard; it does not retrain the models.
+
 ## Simulation assumptions
 
 The current build uses six hypothetical fulfilment locations. UK orders are assigned among three UK locations using a deterministic customer/invoice hash; Ireland/EIRE orders are assigned to Dublin; selected European countries are assigned to Amsterdam; other countries use a fallback location.
