@@ -240,6 +240,7 @@ See the [implementation plan and audit log](docs/implementation-plan.md) for rec
 - [Hiring Bias methodology](docs/methodology_hiring_bias.md)
 - [Fraud Pattern methodology](docs/methodology_fraud_pattern.md)
 - [Power BI package inventory and validation boundary](powerbi/README.md)
+- [External repository benchmark and adaptation plan](docs/benchmark-review.md)
 - [Implementation plan and audit record](docs/implementation-plan.md)
 
 ---
