@@ -83,8 +83,7 @@ except Exception as exc:  # noqa: BLE001 -- surfaced to the user, not swallowed
 
 if locations.empty:
     st.warning(
-        "No data yet. Trigger the `climate_risk_pipeline` DAG in Airflow "
-        "(http://localhost:8081) and wait for it to complete, then refresh."
+        "No data yet. Run the climate pipeline with scripts/run_pipelines.py, then refresh the dashboard."
     )
     st.stop()
 
