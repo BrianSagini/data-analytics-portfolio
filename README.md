@@ -42,6 +42,19 @@ The portfolio is intentionally business-led: each project starts with a practica
 
 Application URLs are published portfolio links. Their live availability is not guaranteed by repository CI; use the local/Codespaces deployment instructions below if a hosted application is unavailable.
 
+## Application screenshot gallery
+
+The portfolio's visual evidence is taken from the eight published Streamlit applications: four business dashboards and four companion H2O AutoML leaderboard views. These are genuine browser captures, not Power BI exports or illustrative mockups. The AutoML pages display archived model leaderboard snapshots, not live training sessions.
+
+| Project | Streamlit dashboard | Machine-learning results |
+|---|---|---|
+| Climate Risk | ![Climate Risk dashboard](docs/screenshots/climate-dashboard.png) | ![Climate Risk AutoML results](docs/screenshots/climate-automl.png) |
+| Dark Store | ![Dark Store dashboard](docs/screenshots/dark-store-dashboard.png) | ![Dark Store AutoML results](docs/screenshots/dark-store-automl.png) |
+| AI Hiring Bias | ![Hiring Bias dashboard](docs/screenshots/hiring-dashboard.png) | ![Hiring Bias AutoML results](docs/screenshots/hiring-automl.png) |
+| Fraud Pattern | ![Fraud Pattern dashboard](docs/screenshots/fraud-dashboard.png) | ![Fraud Pattern AutoML results](docs/screenshots/fraud-automl.png) |
+
+Screenshot files, capture provenance and re-capture instructions are in [docs/screenshots](docs/screenshots/README.md).
+
 Each project also has a standalone repository:
 - [Climate Risk Business Impact Analyzer](https://github.com/BrianSagini/climate-risk-business-impact-analyzer)
 - [Dark Store Intelligence Dashboard](https://github.com/BrianSagini/dark-store-intelligence-dashboard)
@@ -69,7 +82,7 @@ Each project also has a standalone repository:
 - **scikit-learn / NetworkX / H2O outputs:** selected modelling, fairness and graph-analysis methods; AutoML leaderboard snapshots are persisted for reporting.
 - **Docker Compose:** repeatable development and Codespaces runtime.
 - **GitHub Actions:** automated configuration, syntax, package-structure and test checks.
-- **Power BI Project (PBIP):** retained report and semantic-model source packages. Desktop rendering and refresh are a separate validation step and are not claimed as completed by CI.
+- **Portfolio presentation:** Streamlit dashboards and the companion historical AutoML leaderboard apps are the primary visual deliverables. Power BI Project (PBIP) source packages are retained as optional supporting assets; Power BI Desktop screenshots and rendering are not part of this showcase.
 
 ## Architecture
 
