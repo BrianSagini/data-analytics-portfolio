@@ -377,3 +377,13 @@ The local, data-backed screenshot workflow completed successfully.
 - The capture workflow shut down the temporary Docker Compose stack with docker compose down; it did not delete any persistent data volume.
 
 A manual visual layout review of the PNGs remains a separate presentation QA item; the automated checks establish that each screenshot is a real rendered application page with content, not that every chart is aesthetically optimal.
+
+
+### Final merge and main-branch verification — 15 December 2026
+
+- Pull request #1 was marked ready and squash-merged after the successful eight-app screenshot run.
+- Merge commit: b328aebb7101714b97adc7935b79912f0d15dd34.
+- Main-branch Portfolio CI: https://github.com/BrianSagini/data-analytics-portfolio/actions/runs/49474239989 — success.
+- Main branch contains all eight PNG screenshots, capture_manifest.json, benchmark review, analytical project standard and portfolio roadmap.
+- Automated screenshot capture passed 8/8 pages; the screenshot artifact is retained for 30 days.
+- Remaining optional presentation QA: a person should visually inspect the screenshot gallery at desktop and mobile widths and decide whether any app-specific chart or layout refinements are warranted. This is a visual polish review, not a blocker to the verified capture set.
