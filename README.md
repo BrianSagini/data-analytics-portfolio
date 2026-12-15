@@ -24,12 +24,12 @@ The portfolio is intentionally business-led: each project starts with a practica
 
 ## Portfolio at a glance
 
-| # | Project | Business / analytical focus | Data provenance | Project guide |
-|---|---|---|---|---|
-| 01 | **Climate Risk & Business Impact Analyzer** | Climate indicators, location risk scoring and scenario-based asset impact | Real Open-Meteo observations + synthetic business exposure | [Project README](projects/01_climate_risk_business_impact/README.md) |
-| 02 | **Dark Store Intelligence** | Retail demand, fulfilment performance, inventory simulation and store economics | Real UCI Online Retail II transactions + synthetic store, inventory and cost assumptions | [Project README](projects/02_dark_store_intelligence/README.md) |
-| 03 | **AI Hiring Bias Detector** | Recruitment funnel analysis, group selection rates and fairness auditing | Fully synthetic applicant and hiring-funnel data | [Project README](projects/03_ai_hiring_bias_detector/README.md) |
-| 04 | **Fraud Pattern Evolution Tracker** | Transaction anomaly detection, graph relationships and explainable alerts | Fully synthetic accounts and transactions with injected fraud patterns | [Project README](projects/04_fraud_pattern_evolution/README.md) |
+| # | Project | Business / analytical focus | Data provenance | Project guide | Case study |
+|---|---|---|---|---|---|
+| 01 | **Climate Risk & Business Impact Analyzer** | Climate indicators, location risk scoring and scenario-based asset impact | Real Open-Meteo observations + synthetic business exposure | [Project README](projects/01_climate_risk_business_impact/README.md) | [Read case study](docs/case_studies/01-climate-risk-business-impact.md) |
+| 02 | **Dark Store Intelligence** | Retail demand, fulfilment performance, inventory simulation and store economics | Real UCI Online Retail II transactions + synthetic store, inventory and cost assumptions | [Project README](projects/02_dark_store_intelligence/README.md) | [Read case study](docs/case_studies/02-dark-store-intelligence.md) |
+| 03 | **AI Hiring Bias Detector** | Recruitment funnel analysis, group selection rates and fairness auditing | Fully synthetic applicant and hiring-funnel data | [Project README](projects/03_ai_hiring_bias_detector/README.md) | [Read case study](docs/case_studies/03-ai-hiring-bias-detector.md) |
+| 04 | **Fraud Pattern Evolution Tracker** | Transaction anomaly detection, graph relationships and explainable alerts | Fully synthetic accounts and transactions with injected fraud patterns | [Project README](projects/04_fraud_pattern_evolution/README.md) | [Read case study](docs/case_studies/04-fraud-pattern-evolution.md) |
 
 ### Explore the applications
 
@@ -44,7 +44,7 @@ Application URLs are published portfolio links. Their live availability is not g
 
 ## Application screenshot gallery
 
-The portfolio's visual evidence is taken from the eight published Streamlit applications: four business dashboards and four companion H2O AutoML leaderboard views. These are genuine browser captures, not Power BI exports or illustrative mockups. The AutoML pages display archived model leaderboard snapshots, not live training sessions.
+The portfolio's visual evidence comes from eight genuine browser captures of the repository's own Streamlit applications: four business dashboards and four companion H2O AutoML leaderboard views. The screenshot workflow provisions a fresh database, executes the project pipelines and captures the local apps; it does not rely on a sleeping hosted instance. The AutoML pages display archived model leaderboard snapshots, not live training sessions.
 
 | Project | Streamlit dashboard | Machine-learning results |
 |---|---|---|
@@ -60,6 +60,20 @@ Each project also has a standalone repository:
 - [Dark Store Intelligence Dashboard](https://github.com/BrianSagini/dark-store-intelligence-dashboard)
 - [AI Hiring Bias Detector](https://github.com/BrianSagini/ai-hiring-bias-detector)
 - [Fraud Pattern Evolution Tracker](https://github.com/BrianSagini/fraud-pattern-evolution-tracker)
+
+
+## How to explore this portfolio
+
+Choose a project by the kind of work you want to review:
+
+| Area | Projects and evidence |
+|---|---|
+| Business and operational analytics | [Climate exposure](projects/01_climate_risk_business_impact/README.md), [retail demand and fulfilment](projects/02_dark_store_intelligence/README.md) |
+| SQL, data engineering and analytics pipelines | Four independent Python pipelines, PostgreSQL project schemas, SQL analytical models and documented data provenance |
+| Data science and machine learning | [Demand forecasting](projects/02_dark_store_intelligence/README.md), [fairness model comparison](projects/03_ai_hiring_bias_detector/README.md), [fraud analytics](projects/04_fraud_pattern_evolution/README.md), and [climate risk modelling](projects/01_climate_risk_business_impact/README.md) |
+| Responsible AI and risk | [Hiring fairness audit](projects/03_ai_hiring_bias_detector/README.md), [climate scenario limitations](docs/methodology_climate_risk.md), and [fraud investigation signals](docs/methodology_fraud_pattern.md) |
+
+**Suggested review order:** start with the root project catalogue, open a project README for the business question and data provenance, inspect its case study for the analytical narrative, then open the Streamlit dashboard and its companion model-results view. Technical reviewers can follow the source links, architecture and reproduction instructions.
 
 ## What this portfolio demonstrates
 
@@ -240,7 +254,9 @@ See the [implementation plan and audit log](docs/implementation-plan.md) for rec
 - [Hiring Bias methodology](docs/methodology_hiring_bias.md)
 - [Fraud Pattern methodology](docs/methodology_fraud_pattern.md)
 - [Power BI package inventory and validation boundary](powerbi/README.md)
-- [External repository benchmark and adaptation plan](docs/benchmark-review.md)
+- [External data analytics repository benchmark](docs/benchmark-review.md)
+- [Analytical project standard](docs/analysis-project-standard.md)
+- [Portfolio analytical roadmap](docs/portfolio-roadmap.md)
 - [Implementation plan and audit record](docs/implementation-plan.md)
 
 ---
