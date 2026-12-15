@@ -356,8 +356,24 @@ The capture design was therefore changed to run the actual repository apps local
 ### Remaining verification
 
 - [ ] Validate docker compose config after adding the four AutoML services.
-- [ ] Verify the local capture workflow completes all four project pipelines.
-- [ ] Verify all eight Streamlit pages pass capture checks and produce eight PNGs.
+- [x] Verify the local capture workflow completes all four project pipelines (run 49473083151).
+- [x] Verify all eight Streamlit pages pass capture checks and produce eight PNGs (8/8 passed; manifest dated 2026-12-15).
 - [ ] Inspect screenshot artifact and rendered galleries for quality.
-- [ ] Confirm the screenshot commit and final CI run on the latest branch head.
+- [x] Confirm the screenshot commit 91f69cc and screenshot workflow success (run 49473083151); latest-commit CI is being rechecked.
 - [ ] Review all PR checks and resolve failures without merging PR #1.
+
+
+### Screenshot delivery evidence — 15 December 2026
+
+The local, data-backed screenshot workflow completed successfully.
+
+- Workflow: https://github.com/BrianSagini/data-analytics-portfolio/actions/runs/49473083151
+- Result: 8 screenshots passed, 0 failed.
+- All four project pipelines completed successfully before the eight apps were launched.
+- All eight local Streamlit apps rendered their expected headings and meaningful content; no database/empty-data errors, Streamlit exceptions or browser page errors were detected.
+- Screenshot artifact: https://github.com/BrianSagini/data-analytics-portfolio/actions/runs/49473083151/artifacts/16847754011
+- The workflow committed eight PNG files and capture_manifest.json in commit 91f69cc.
+- The PNGs are linked from the root README and each project README.
+- The capture workflow shut down the temporary Docker Compose stack with docker compose down; it did not delete any persistent data volume.
+
+A manual visual layout review of the PNGs remains a separate presentation QA item; the automated checks establish that each screenshot is a real rendered application page with content, not that every chart is aesthetically optimal.
