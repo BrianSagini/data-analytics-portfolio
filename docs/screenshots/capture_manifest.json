@@ -1,0 +1,106 @@
+{
+  "captured_at_utc": "2026-12-15T05:48:37.501728+00:00",
+  "capture_method": "Playwright Chromium against locally provisioned Docker Compose Streamlit apps after project pipeline execution",
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "results": [
+    {
+      "key": "climate-dashboard",
+      "project": "Climate Risk & Business Impact Analyzer",
+      "kind": "Business dashboard",
+      "url": "http://127.0.0.1:8501",
+      "expected": "Climate Risk & Business Impact Analyzer",
+      "status": "PASS",
+      "screenshot": "docs/screenshots/climate-dashboard.png",
+      "page_title": "Climate Risk & Business Impact",
+      "visible_text_characters": 1434,
+      "browser_page_errors": []
+    },
+    {
+      "key": "climate-automl",
+      "project": "Climate Risk & Business Impact Analyzer",
+      "kind": "H2O AutoML results",
+      "url": "http://127.0.0.1:8505",
+      "expected": "Climate Risk -- H2O AutoML Results",
+      "status": "PASS",
+      "screenshot": "docs/screenshots/climate-automl.png",
+      "page_title": "Climate -- AutoML Results",
+      "visible_text_characters": 675,
+      "browser_page_errors": []
+    },
+    {
+      "key": "dark-store-dashboard",
+      "project": "Dark Store Intelligence",
+      "kind": "Business dashboard",
+      "url": "http://127.0.0.1:8502",
+      "expected": "Dark Store Intelligence Dashboard",
+      "status": "PASS",
+      "screenshot": "docs/screenshots/dark-store-dashboard.png",
+      "page_title": "Dark Store Intelligence",
+      "visible_text_characters": 1531,
+      "browser_page_errors": []
+    },
+    {
+      "key": "dark-store-automl",
+      "project": "Dark Store Intelligence",
+      "kind": "H2O AutoML results",
+      "url": "http://127.0.0.1:8506",
+      "expected": "Dark Store Intelligence -- H2O AutoML Results",
+      "status": "PASS",
+      "screenshot": "docs/screenshots/dark-store-automl.png",
+      "page_title": "Dark Store -- AutoML Results",
+      "visible_text_characters": 681,
+      "browser_page_errors": []
+    },
+    {
+      "key": "hiring-dashboard",
+      "project": "AI Hiring Bias Detector",
+      "kind": "Fairness audit dashboard",
+      "url": "http://127.0.0.1:8503",
+      "expected": "AI Hiring Bias Detector",
+      "status": "PASS",
+      "screenshot": "docs/screenshots/hiring-dashboard.png",
+      "page_title": "AI Hiring Bias Detector",
+      "visible_text_characters": 1079,
+      "browser_page_errors": []
+    },
+    {
+      "key": "hiring-automl",
+      "project": "AI Hiring Bias Detector",
+      "kind": "H2O AutoML results",
+      "url": "http://127.0.0.1:8507",
+      "expected": "AI Hiring Bias Detector -- H2O AutoML Results",
+      "status": "PASS",
+      "screenshot": "docs/screenshots/hiring-automl.png",
+      "page_title": "Hiring -- AutoML Results",
+      "visible_text_characters": 761,
+      "browser_page_errors": []
+    },
+    {
+      "key": "fraud-dashboard",
+      "project": "Fraud Pattern Evolution Tracker",
+      "kind": "Fraud analytics dashboard",
+      "url": "http://127.0.0.1:8504",
+      "expected": "Fraud Pattern Evolution Tracker",
+      "status": "PASS",
+      "screenshot": "docs/screenshots/fraud-dashboard.png",
+      "page_title": "Fraud Pattern Evolution Tracker",
+      "visible_text_characters": 738,
+      "browser_page_errors": []
+    },
+    {
+      "key": "fraud-automl",
+      "project": "Fraud Pattern Evolution Tracker",
+      "kind": "H2O AutoML results",
+      "url": "http://127.0.0.1:8508",
+      "expected": "Fraud Pattern Evolution -- H2O AutoML Results",
+      "status": "PASS",
+      "screenshot": "docs/screenshots/fraud-automl.png",
+      "page_title": "Fraud -- AutoML Results",
+      "visible_text_characters": 693,
+      "browser_page_errors": []
+    }
+  ]
+}

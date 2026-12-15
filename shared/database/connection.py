@@ -1,9 +1,9 @@
-"""Shared Postgres access for every project's ingestion/transform tasks.
+"""Shared Postgres access for project pipelines and Streamlit applications.
 
 Reads ANALYTICS_DATABASE_URL from the environment (set in docker-compose.yml,
 pointed at the container-internal ``postgres`` service) rather than
 hardcoding host/credentials, so the same code works whether it runs inside
-an Airflow task container or a local `python -m` invocation with `.env`
+an Python pipeline container or a local `python -m` invocation with `.env`
 loaded some other way.
 
 On Streamlit Community Cloud there is no .env/docker-compose, so
@@ -14,7 +14,7 @@ Neon database:
     [postgres]
     url = "postgresql://..."
 
-Streamlit isn't installed in the Airflow task containers, so the import is
+Streamlit isn't installed in the Python pipeline containers, so the import is
 attempted lazily and any failure just falls through to the existing
 env-var path unchanged.
 """
@@ -27,21 +27,28 @@ import pandas as pd
 from sqlalchemy import Engine, create_engine, text
 
 
+def _normalize_database_url(url: str) -> str:
+    if url.startswith("postgresql://"):
+        return url.replace("postgresql://", "postgresql+psycopg2://", 1)
+    return url
+
+
 def _resolve_database_url() -> str:
+    # Prefer the explicit runtime environment in Docker/Codespaces. Only
+    # Streamlit Community Cloud needs to fall back to st.secrets.
+    url = os.environ.get("ANALYTICS_DATABASE_URL")
+    if url:
+        return _normalize_database_url(url)
+
     try:
         import streamlit as st
 
         url = st.secrets["postgres"]["url"]
-    except Exception:  # noqa: BLE001 -- no streamlit, no secrets.toml, no [postgres] table: fall back
-        pass
-    else:
-        # Neon's sslmode=require/channel_binding=require query params pass
-        # through to psycopg2/libpq unchanged; only the driver prefix needs
-        # normalizing so SQLAlchemy resolves the same dialect as the local URL.
-        if url.startswith("postgresql://"):
-            url = url.replace("postgresql://", "postgresql+psycopg2://", 1)
-        return url
-    return os.environ["ANALYTICS_DATABASE_URL"]
+    except Exception as exc:  # noqa: BLE001 -- no Streamlit secrets configured
+        raise RuntimeError(
+            "Set ANALYTICS_DATABASE_URL or configure [postgres].url in Streamlit secrets."
+        ) from exc
+    return _normalize_database_url(url)
 
 
 @lru_cache(maxsize=1)
@@ -59,7 +66,7 @@ def upsert_dataframe(
 ) -> int:
     """Idempotent load: insert new rows, update existing ones on conflict.
 
-    Used instead of pandas' `to_sql(if_exists="append")` because DAG reruns
+    Used instead of pandas' `to_sql(if_exists="append")` because pipeline reruns
     for the same logical date must replace that data, not duplicate it.
     Returns the number of rows written.
     """

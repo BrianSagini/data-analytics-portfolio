@@ -83,8 +83,7 @@ except Exception as exc:  # noqa: BLE001 -- surfaced to the user, not swallowed
 
 if locations.empty:
     st.warning(
-        "No data yet. Trigger the `climate_risk_pipeline` DAG in Airflow "
-        "(http://localhost:8081) and wait for it to complete, then refresh."
+        "No data yet. Run the climate pipeline with scripts/run_pipelines.py, then refresh the dashboard."
     )
     st.stop()
 
@@ -98,7 +97,7 @@ if risk_f.empty:
     st.info(
         "Locations are loaded but no yearly risk scores exist yet — the "
         "pipeline's `compute_risk_scores` task needs at least one full "
-        "DAG run to populate `climate_risk.risk_scores`."
+        "The climate pipeline will populate `climate_risk.risk_scores`."
     )
     st.stop()
 

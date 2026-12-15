@@ -49,6 +49,9 @@ if leaderboard.empty:
     st.warning("No AutoML results yet -- run the migration that loads fraud_pattern.automl_leaderboard.")
     st.stop()
 
+if "model_label" in leaderboard.columns:
+    leaderboard["model_id"] = leaderboard["model_label"].fillna(leaderboard["model_id"])
+
 leader = leaderboard.iloc[0]
 
 col1, col2, col3, col4 = st.columns(4)
@@ -56,7 +59,10 @@ col1.metric("Best model", leader["algorithm"])
 col2.metric("AUC", f"{leader['auc']:.4f}")
 col3.metric("Log loss", f"{leader['logloss']:.4f}")
 col4.metric("Models searched", len(leaderboard))
-st.caption(f"Target: `{leader['target_column']}` · trained {leader['trained_at']:%Y-%m-%d %H:%M UTC}")
+st.caption(
+    f"Target: `{leader['target_column']}` · historical H2O leaderboard snapshot: "
+    f"{pd.to_datetime(leader['snapshot_date']).strftime('%Y-%m-%d') if pd.notna(leader.get('snapshot_date')) else 'date unavailable'}"
+)
 
 st.subheader("Leaderboard")
 display = leaderboard[["rank", "model_id", "algorithm", "auc", "logloss", "aucpr", "mean_per_class_error", "rmse"]].rename(

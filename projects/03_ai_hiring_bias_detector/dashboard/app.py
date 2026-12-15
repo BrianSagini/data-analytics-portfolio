@@ -48,8 +48,7 @@ except Exception as exc:  # noqa: BLE001
 
 if metrics.empty:
     st.warning(
-        "No data yet. Trigger the `hiring_bias_pipeline` DAG in Airflow "
-        "(http://localhost:8081) and wait for it to complete, then refresh."
+        "No data yet. Run the hiring pipeline with scripts/run_pipelines.py, then refresh the dashboard."
     )
     st.stop()
 

@@ -38,16 +38,19 @@ I approach analytics with a business-first mindset: understand the decision, exa
 | Financial analysis and reporting | Python and SQL |
 | Credit analysis and risk assessment | Power BI and DAX |
 | Financial services analytics | PostgreSQL and data modelling |
-| Performance monitoring | Apache Airflow and data pipelines |
+| Performance monitoring | Python data pipelines and SQL analytics |
 | Decision support | Machine learning and model evaluation |
 | Business process improvement | Streamlit, Plotly and Docker |
+| Data pipeline automation | GitHub Actions and reproducible Python workflows |
 
 ## Selected projects
 
 ### [Data Analytics Portfolio](https://github.com/BrianSagini/data-analytics-portfolio)
-An integrated portfolio of four end-to-end analytics projects covering climate risk, retail intelligence, recruitment fairness and fraud-pattern analysis. The projects bring together orchestration, data storage, SQL analytics, dashboards and Power BI reporting.
+An integrated portfolio of four end-to-end analytics projects covering climate risk, retail intelligence, recruitment fairness and fraud-pattern analysis. The projects bring together direct Python data pipelines, PostgreSQL, SQL analytics, eight Streamlit dashboard and model-results views, automated quality checks and documented business case studies. Power BI source packages are retained as optional supporting assets; the active portfolio showcase is Streamlit-first.
 
-**Focus:** Business intelligence · Data engineering · Applied analytics
+**Focus:** Business intelligence · Data engineering · Applied analytics · Streamlit
+
+**Explore:** [Portfolio README](https://github.com/BrianSagini/data-analytics-portfolio) · [Climate dashboard](https://climate-risk-business-impact.streamlit.app/) · [Dark Store dashboard](https://dark-store-intelligence.streamlit.app/) · [Hiring fairness dashboard](https://ai-hiring-bias-detector.streamlit.app/) · [Fraud analytics dashboard](https://fraud-pattern-evolution.streamlit.app/)
 
 ### [Fraud Pattern Evolution Tracker](https://github.com/BrianSagini/fraud-pattern-evolution-tracker)
 A fraud analytics project combining unsupervised anomaly detection, graph-based relationship analysis and supervised model comparisons. It evaluates detection results against documented synthetic ground truth and explains the precision–recall trade-offs.

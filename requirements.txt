@@ -1,5 +1,4 @@
-# Shared requirements for dashboards + local dev/tooling (ingestion scripts
-# run inside the Airflow image and use airflow/requirements.txt instead).
+# Shared runtime for direct Python pipelines, Streamlit dashboards and tests.
 streamlit==1.39.0
 pandas==2.2.3
 sqlalchemy==2.0.36

@@ -1,9 +1,8 @@
 # Browser Testing
 
-Real Playwright/Chromium browser tests against all four running Streamlit dashboards — not just
-"container started and logged no error" (which was all the original build verified). Script:
-`scripts/browser_test_dashboards.py`. Screenshots: `scripts/browser_test_screenshots/`.
-Raw results: `scripts/browser_test_results.json`.
+Historical Playwright/Chromium browser tests were run against all four Streamlit dashboards in September 2026. Script: `scripts/browser_test_dashboards.py`. Raw historical results: `scripts/browser_test_results.json`.
+
+The script writes screenshots under `scripts/browser_test_screenshots/` when executed. Screenshot files are not currently tracked in this public repository, so this document does not claim that screenshot evidence is available in the checked-in tree.
 
 ## Method
 
@@ -27,9 +26,7 @@ or uncaught page exceptions.
 | Hiring Bias (:8503) | ✅ | 12 | 0 | 0 (radio, not select) | ✅ switched gender→ethnicity grouping | none | ✅ |
 | Fraud (:8504) | ✅ | 6 | 8 | 3 | ✅ removed a severity tag, no crash | none | ✅ |
 
-All four: **PASS**. Zero console errors, zero uncaught page exceptions, real chart/metric
-content confirmed (not just a non-empty page), at least one real filter interaction performed and
-confirmed not to crash the page, both desktop and narrow-viewport screenshots captured.
+Historical result: all four dashboards were marked **PASS** in the recorded 2026-09-13 run, with zero console errors, zero uncaught page exceptions, chart/metric content confirmed, and at least one filter interaction per dashboard. These results have not been rerun against the current deployment. The recorded JSON is retained; screenshots are not checked into this repository.
 
 ## Issues found and fixed during this testing pass (not fabricated results)
 
