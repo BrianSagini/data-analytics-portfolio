@@ -1,5 +1,5 @@
 {
-  "captured_at_utc": "2026-12-15T05:48:37.501728+00:00",
+  "captured_at_utc": "2026-12-15T06:18:39.256696+00:00",
   "capture_method": "Playwright Chromium against locally provisioned Docker Compose Streamlit apps after project pipeline execution",
   "viewport": {
     "width": 1440,
