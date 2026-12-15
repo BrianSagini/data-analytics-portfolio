@@ -101,5 +101,65 @@ services:
       postgres:
         condition: service_healthy
 
+  automl-climate:
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
+    image: analytics-portfolio-python:3.12
+    env_file: [.env]
+    environment:
+      ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:?Set ANALYTICS_RO_PASSWORD in .env}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
+    command: ["streamlit", "run", "projects/01_climate_risk_business_impact/automl/app.py", "--server.port=8505", "--server.address=0.0.0.0"]
+    ports:
+      - "127.0.0.1:8505:8505"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  automl-darkstore:
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
+    image: analytics-portfolio-python:3.12
+    env_file: [.env]
+    environment:
+      ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:?Set ANALYTICS_RO_PASSWORD in .env}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
+    command: ["streamlit", "run", "projects/02_dark_store_intelligence/automl/app.py", "--server.port=8506", "--server.address=0.0.0.0"]
+    ports:
+      - "127.0.0.1:8506:8506"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  automl-hiring:
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
+    image: analytics-portfolio-python:3.12
+    env_file: [.env]
+    environment:
+      ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:?Set ANALYTICS_RO_PASSWORD in .env}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
+    command: ["streamlit", "run", "projects/03_ai_hiring_bias_detector/automl/app.py", "--server.port=8507", "--server.address=0.0.0.0"]
+    ports:
+      - "127.0.0.1:8507:8507"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  automl-fraud:
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
+    image: analytics-portfolio-python:3.12
+    env_file: [.env]
+    environment:
+      ANALYTICS_DATABASE_URL: postgresql+psycopg2://${ANALYTICS_RO_USER:-analytics_ro}:${ANALYTICS_RO_PASSWORD:?Set ANALYTICS_RO_PASSWORD in .env}@postgres:5432/${ANALYTICS_DB_NAME:-analytics}
+    command: ["streamlit", "run", "projects/04_fraud_pattern_evolution/automl/app.py", "--server.port=8508", "--server.address=0.0.0.0"]
+    ports:
+      - "127.0.0.1:8508:8508"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   postgres_data:
