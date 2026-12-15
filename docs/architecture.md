@@ -9,7 +9,7 @@ The runtime consists of:
 1. **PostgreSQL 16** — one analytics database with four project schemas: climate_risk, dark_store, hiring_bias and fraud_pattern.
 2. **Python pipelines** — direct ingestion, validation, transformation, database loading and model execution through scripts/run_pipelines.py.
 3. **SQL analytics** — idempotent project SQL scripts populate analytical tables.
-4. **Streamlit** — four decision-support dashboards and four AutoML leaderboard applications.
+4. **Streamlit** — four decision-support dashboards (ports 8501–8504) and four AutoML leaderboard applications (ports 8505–8508).
 5. **Docker Compose** — reproducible PostgreSQL, pipeline and dashboard containers.
 6. **GitHub Actions** — syntax, configuration, package-integrity and unit-test checks.
 
@@ -28,7 +28,7 @@ The runtime consists of:
           project SQL models
                 |
                 v
-       Dashboard / AutoML apps
+       Four dashboards + four AutoML apps
 
 ## Project execution
 
@@ -54,5 +54,7 @@ The analytics role is used by ingestion and SQL transformations. Streamlit appli
 - Fraud Pattern: fully synthetic accounts and transactions with known injected ground truth.
 
 ## Reporting
+
+The four business dashboards and four companion AutoML results apps are independently addressable Docker Compose services. The AutoML applications read archived leaderboard snapshots from PostgreSQL; they do not launch H2O training jobs.
 
 The Streamlit dashboards query project tables directly. The AutoML apps read persisted H2O leaderboard snapshots. Power BI PBIP packages are retained and structurally validated; opening, refreshing and rendering them in Power BI Desktop is a separate deferred check.
