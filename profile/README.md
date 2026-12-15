@@ -1,73 +1,77 @@
-# Brian Sagini Nyakonu
+<!-- Profile README source: also copy this file to the root README.md of a public repository named BrianSagini/BrianSagini to activate GitHub's profile README. -->
 
-**Data Science · AI & Machine Learning · Data Engineering · Business Intelligence · Finance & Risk Analytics**
+<p align="center">
+  <img src="assets/profile-banner.svg" alt="Brian Sagini Nyakonu — Finance, Business Intelligence, Data Science and AI" width="100%" />
+</p>
 
-Nairobi, Kenya · Open to suitable opportunities in Kenya, internationally and remotely.
+<h1 align="center">Brian Sagini Nyakonu</h1>
+<p align="center">
+  <strong>Data & AI | Business Intelligence | Finance & Risk</strong><br/>
+  I build data products and intelligent workflows that connect technical execution to business decisions.
+</p>
 
-- **Email:** briansagich12@gmail.com
-- **LinkedIn:** https://www.linkedin.com/in/brian-nyakonu-066185185/
-- **GitHub:** https://github.com/BrianSagini
-- **Website source:** [Open the interactive profile](index.html)
-- **CV:** [View the print-ready CV](cv.html) — use the browser's Print / Save as PDF option.
-
-## Professional summary
-
-Finance and data professional with 7+ years of experience across credit analysis, business intelligence, data engineering and project accounting in financial institutions and international development organisations. Experience includes managing risk across a loan portfolio exceeding KSh 500 million, building BI reporting infrastructure, engineering SQL/Python/Airflow data workflows, and delivering financial reporting for World Bank- and USAID-funded programmes.
-
-## Selected achievements
-
-- Managed credit risk across a loan portfolio exceeding KSh 500 million and assessed 500+ customers.
-- Contributed to a credit risk framework associated with a 15% reduction in credit losses.
-- Streamlined credit review workflows, reducing approval turnaround by 45%.
-- Built Power BI, SQL and Python reporting infrastructure for lending operations and executive KPIs.
-- Automated recurring work, saving approximately 90 staff hours monthly.
-- Resolved a data schema mismatch across 7 datasets and 35 pipeline steps at Old Mutual.
-- Supported project portfolios exceeding KSh 350 million and monthly disbursements above KSh 15 million.
-
-## Featured analytical projects
-
-| Project | Focus | Repository |
-|---|---|---|
-| Climate Risk & Business Impact Analyzer | Climate exposure, scenario analysis and business risk | [GitHub](https://github.com/BrianSagini/climate-risk-business-impact-analyzer) |
-| Dark Store Intelligence | Retail demand, inventory, fulfilment and forecasting | [GitHub](https://github.com/BrianSagini/dark-store-intelligence-dashboard) |
-| AI Hiring Bias Detector | Group-level fairness and adverse-impact auditing | [GitHub](https://github.com/BrianSagini/ai-hiring-bias-detector) |
-| Fraud Pattern Evolution Tracker | Anomaly detection and graph-based transaction analysis | [GitHub](https://github.com/BrianSagini/fraud-pattern-evolution-tracker) |
-| Healthcare Diabetes Risk Prediction | Reproducible machine-learning research prototype | [GitHub](https://github.com/BrianSagini/healthcare-diabetes-prediction) |
-| Credit Card Fraud Detection | Imbalanced financial transaction classification | [GitHub](https://github.com/BrianSagini/finance-creditcard-fraud-detection) |
-
-The complete public repository catalogue also includes Power BI reporting, climate trends, Atlas AI Trading, Mizani ERP / JengaFlow and AI Video Factory. Some are active foundations or works in progress; consult each repository for its current status.
-
-## Experience
-
-- **Assistant Credit Analyst & PMO (Systems) — Underwriting Africa Specialty Limited** | 2026–Present
-- **Data Analyst Consultant — Old Mutual** | Apr 2025 – Sep 2026
-- **Credit Analyst — Discount Capital Limited** | May 2023 – Nov 2025
-- **Business Intelligence Analyst — Discount Capital Limited** | May 2023 – Nov 2025
-- **Project Accountant, Kenya Climate Smart Agricultural Project — KALRO** | Mar 2020 – Mar 2023
-- **Project Consultant (Part-time) — KALRO** | Jan 2022 – Dec 2022
-- **Project Consultant (Part-time) — KOPIA Kenya Centre, KALRO** | Jan 2020 – Nov 2021
-- **USAID Project Accountant — KALRO** | Jan 2019 – Feb 2020
-- **Finance Intern — Kenya Revenue Authority** | Jan 2018 – Dec 2018
-
-## Education and professional qualifications
-
-- Bachelor of Science in Computer Science — Jomo Kenyatta University of Agriculture and Technology (2021–2023)
-- Bachelor of Commerce in Finance and Banking — Kisii University (2014–2018)
-- Certified Public Accountant (CPA) — Kisii University (2014–2021)
-- Data Science Programme — ALX Africa (Jan 2023–Present, as stated in latest CV)
-
-## Technical toolkit
-
-Python · SQL · PostgreSQL · Power BI · DAX · Apache Airflow · Azure Blob Storage · H2O AutoML · scikit-learn · Streamlit · FastAPI · Docker · Git/GitHub · Linux/WSL · data modelling · ETL · data quality · machine learning · financial modelling · credit and fraud risk.
-
-## Certifications
-
-- Business Analytics with Excel — Simplilearn (Jul 2024)
-- Financial Modeling & Valuation — CFI (Jul 2022)
-- Excel Formulas & Functions — Simplilearn (Jul 2022)
-- QuickBooks — Summit Institute (Apr 2021)
-- Certificate in Computer Studies — KIHBT (May 2014)
+<p align="center">
+  <a href="https://briansagini.github.io/">Portfolio</a> ·
+  <a href="https://briansagini.github.io/cv.html">CV</a> ·
+  <a href="https://www.linkedin.com/in/brian-nyakonu-066185185/">LinkedIn</a> ·
+  <a href="mailto:briansagich12@gmail.com">Email</a>
+</p>
 
 ---
 
-For the complete, interactive version, open [profile/index.html](index.html). For the CV, open [cv.html](cv.html).
+### What I work on
+
+I'm a finance and technology professional whose work spans data engineering, analytics, applied machine learning, enterprise systems and financial risk. I bring a business-first perspective to technical problems: understand the decision, establish trustworthy data, build the workflow, and communicate what the evidence actually supports.
+
+- **Data engineering & BI:** Python, SQL, PostgreSQL, ETL/ELT, data modelling, data quality, Airflow and Streamlit.
+- **Data science & applied AI:** classification, anomaly detection, forecasting, model evaluation and responsible-AI analysis.
+- **Finance & risk:** credit analysis, portfolio monitoring, financial modelling, lending operations and decision support.
+- **Product & systems delivery:** enterprise workflows, integrations, automation and technology programme coordination.
+
+Based in Nairobi, Kenya. Open to relevant opportunities in Kenya, internationally and remotely.
+
+### Selected work
+
+These projects show how I approach different business problems — from source data and analytical methods to working dashboards and documented limitations.
+
+| Project | What it explores | Evidence |
+|---|---|---|
+| **[Climate Risk & Business Impact](https://github.com/BrianSagini/climate-risk-business-impact-analyzer)** | Climate indicators, location-level risk scoring and scenario-based business impact. | [Streamlit dashboard](https://climate-risk-business-impact.streamlit.app/) · [Source](https://github.com/BrianSagini/climate-risk-business-impact-analyzer) |
+| **[Dark Store Intelligence](https://github.com/BrianSagini/dark-store-intelligence-dashboard)** | Retail demand, inventory, fulfilment performance and forecasting. | [Streamlit dashboard](https://dark-store-intelligence.streamlit.app/) · [Source](https://github.com/BrianSagini/dark-store-intelligence-dashboard) |
+| **[Fraud Pattern Evolution Tracker](https://github.com/BrianSagini/fraud-pattern-evolution-tracker)** | Transaction anomalies, graph relationships and explainable investigation signals. | [Streamlit dashboard](https://fraud-pattern-evolution.streamlit.app/) · [Source](https://github.com/BrianSagini/fraud-pattern-evolution-tracker) |
+| **[AI Hiring Bias Detector](https://github.com/BrianSagini/ai-hiring-bias-detector)** | Recruitment funnel analysis, group selection rates and fairness auditing. | [Streamlit dashboard](https://ai-hiring-bias-detector.streamlit.app/) · [Source](https://github.com/BrianSagini/ai-hiring-bias-detector) |
+| **[Credit Card Fraud Detection](https://github.com/BrianSagini/finance-creditcard-fraud-detection)** | Imbalanced transaction classification with precision/recall-focused evaluation. | [Source repository](https://github.com/BrianSagini/finance-creditcard-fraud-detection) |
+| **[Healthcare Diabetes Prediction](https://github.com/BrianSagini/healthcare-diabetes-prediction)** | A reproducible machine-learning research prototype and inference API. | [Source repository](https://github.com/BrianSagini/healthcare-diabetes-prediction) |
+
+**Explore the complete [Data Analytics Portfolio](https://github.com/BrianSagini/data-analytics-portfolio)** for architecture, project case studies, genuine dashboard screenshots, data provenance, setup instructions and technical documentation.
+
+> **A note on evidence:** Some projects use synthetic business or transaction data, and some financial or risk values are scenario assumptions. Each project documents its data sources, assumptions and limitations. Hosted demos may occasionally be unavailable.
+
+### Tools & technologies
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL"/>
+  <img src="https://img.shields.io/badge/Apache_Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white" alt="Apache Airflow"/>
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit"/>
+  <img src="https://img.shields.io/badge/ scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker"/>
+  <img src="https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black" alt="Power BI"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub"/>
+</p>
+
+### Professional background
+
+My experience includes data analysis consulting, credit and business intelligence analysis, project accounting, and systems/programme delivery. I've worked with financial-services operations and development programmes, bringing together reporting, risk, controls, data workflows and stakeholder coordination.
+
+For role history, qualifications and further detail, see my [professional portfolio](https://briansagini.github.io/) and [CV](https://briansagini.github.io/cv.html).
+
+---
+
+<p align="center">
+  <strong>Interested in practical data, AI and financial technology?</strong><br/>
+  <a href="mailto:briansagich12@gmail.com">Let's connect</a> ·
+  <a href="https://www.linkedin.com/in/brian-nyakonu-066185185/">LinkedIn</a>
+</p>
