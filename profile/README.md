@@ -39,6 +39,7 @@ The complete public repository catalogue also includes Power BI reporting, clima
 
 ## Experience
 
+- **Assistant Credit Analyst & PMO (Systems) — Underwriting Africa Specialty Limited** | 2026–Present
 - **Data Analyst Consultant — Old Mutual** | Apr 2025 – Sep 2026
 - **Credit Analyst — Discount Capital Limited** | May 2023 – Nov 2025
 - **Business Intelligence Analyst — Discount Capital Limited** | May 2023 – Nov 2025
