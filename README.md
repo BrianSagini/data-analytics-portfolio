@@ -181,7 +181,7 @@ The direct runner applies the project table schemas, loads the documented AutoML
 ### 5. Start the dashboards
 
 ```bash
-docker compose up -d --build dashboard-climate dashboard-darkstore dashboard-hiring dashboard-fraud
+docker compose up -d --build dashboard-climate dashboard-darkstore dashboard-hiring dashboard-fraud automl-climate automl-darkstore automl-hiring automl-fraud
 ```
 
 | Application | Default local port |
@@ -190,8 +190,12 @@ docker compose up -d --build dashboard-climate dashboard-darkstore dashboard-hir
 | Dark Store dashboard | 8502 |
 | Hiring Bias dashboard | 8503 |
 | Fraud Pattern dashboard | 8504 |
+| Climate Risk AutoML results | 8505 |
+| Dark Store AutoML results | 8506 |
+| Hiring Bias AutoML results | 8507 |
+| Fraud Pattern AutoML results | 8508 |
 
-In GitHub Codespaces, open the forwarded ports from the Ports panel. The AutoML leaderboard applications are linked in the portfolio table above and read persisted leaderboard snapshots. They are not currently defined as separate Docker Compose services.
+In GitHub Codespaces, open the forwarded ports from the Ports panel. The four AutoML leaderboard applications run as separate Streamlit services on ports 8505–8508 and read persisted historical leaderboard snapshots; they do not retrain models.
 
 ### 6. Stop services safely
 
