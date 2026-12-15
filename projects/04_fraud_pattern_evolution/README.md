@@ -14,7 +14,7 @@ A financial-crime analytics demonstration combining transaction anomaly detectio
 
 ## Application screenshots
 
-The images below show the published Streamlit fraud analytics dashboard and its companion historical H2O AutoML leaderboard. All accounts, transactions and fraud labels are synthetic.
+The images below are genuine browser captures of the local Streamlit fraud analytics dashboard and its companion historical H2O AutoML leaderboard, populated by the project's documented pipeline. All accounts, transactions and fraud labels are synthetic.
 
 | Fraud analytics dashboard | Machine-learning results |
 |---|---|
