@@ -387,3 +387,25 @@ A manual visual layout review of the PNGs remains a separate presentation QA ite
 - Main branch contains all eight PNG screenshots, capture_manifest.json, benchmark review, analytical project standard and portfolio roadmap.
 - Automated screenshot capture passed 8/8 pages; the screenshot artifact is retained for 30 days.
 - Remaining optional presentation QA: a person should visually inspect the screenshot gallery at desktop and mobile widths and decide whether any app-specific chart or layout refinements are warranted. This is a visual polish review, not a blocker to the verified capture set.
+
+
+## 2026-12-15 — Executive dashboard storytelling enhancement
+
+### Scope implemented on `feature/executive-dashboard-storytelling`
+
+All four Streamlit business dashboards now use an executive-first reporting hierarchy: business readout, headline KPIs, a primary decision-support visual, supporting diagnostics and explicit next-step recommendations.
+
+- **Climate risk:** location risk concentration, scenario-based estimated exposure, historical risk trajectory and location-specific resilience review prompts. The dashboard labels business exposure and financial scenarios as synthetic, identifies the partial-year comparison caveat and avoids implying actuarial validation.
+- **Dark store:** revenue, orders, average order value, latest modeled monthly profitability, weekly demand, inventory cover and replenishment/unit-economics actions. Synthetic store assignment, inventory simulation, stockout proxy and cost assumptions remain explicit.
+- **Hiring fairness:** executive audit summary, funnel progression, adverse-impact comparisons below the 0.80 screening reference, selection-rate comparisons and stage-specific audit actions. The dashboard retains the synthetic-data warning and does not make legal or hiring decisions.
+- **Fraud:** latest-period fraud rate/value, model precision/recall/F1/ROC-AUC, alert workload, connected-account clusters and human-review actions. The alert extract remains labelled as a capped recent sample; no automated decision is implied.
+
+### Verification and delivery
+
+- [x] Updated all four Streamlit dashboard applications.
+- [x] Opened PR #3: https://github.com/BrianSagini/data-analytics-portfolio/pull/3
+- [ ] Confirm Portfolio CI and screenshot-capture workflow complete successfully.
+- [ ] Review captured dashboard screenshots for chart hierarchy, legibility and empty/error states.
+- [ ] Merge only after checks pass; then confirm main-branch CI.
+
+The changes intentionally do not alter SQL transformations, model training, source datasets or stored metrics. All KPI values and recommendations are calculated from existing database outputs and documented assumptions.

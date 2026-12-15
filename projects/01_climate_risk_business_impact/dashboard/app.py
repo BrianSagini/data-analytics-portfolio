@@ -1,154 +1,88 @@
-"""Climate Risk & Business Impact Analyzer -- Streamlit dashboard.
-
-Reads only from climate_risk.* via the read-only ANALYTICS_DATABASE_URL
-connection (analytics_ro role) -- never recomputes risk scores or
-financial impact here; that logic lives in SQL
-(projects/01_climate_risk_business_impact/sql/002_risk_scores.sql,
-003_financial_impact.sql) so the dashboard's numbers always match what
-the pipeline computed.
-"""
+"""Climate Risk & Business Impact — executive decision dashboard."""
 from __future__ import annotations
-
-import os
-import sys
-
-# Streamlit Community Cloud runs this file directly from its own location
-# with no PYTHONPATH set (unlike docker-compose locally), so the repo root
-# -- where shared/ lives -- isn't on sys.path without this.
+import os, sys
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")))
-
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 from sqlalchemy import text
-
 from shared.database import get_engine
 
-st.set_page_config(page_title="Climate Risk & Business Impact", layout="wide")
-st.title("🌎 Climate Risk & Business Impact Analyzer")
-st.caption(
-    "Real climate history from Open-Meteo (archive-api.open-meteo.com). "
-    "Business exposure figures (industry, revenue, asset value) are "
-    "**synthetic placeholders** for portfolio-demo purposes, not real "
-    "company financials. See docs/methodology_climate_risk.md for the "
-    "risk-scoring and financial-impact methodology and its limitations."
-)
-
+st.set_page_config(page_title="Climate Risk | Executive View", page_icon="🌎", layout="wide")
+st.title("🌎 Climate Risk & Business Impact")
+st.caption("Executive view · Real Open-Meteo weather history; synthetic business exposure and financial scenarios. Not an actuarial loss model.")
 
 @st.cache_data(ttl=300)
-def load_locations() -> pd.DataFrame:
-    engine = get_engine()
-    return pd.read_sql(text("SELECT * FROM climate_risk.locations ORDER BY name"), engine)
-
-
-@st.cache_data(ttl=300)
-def load_risk_scores() -> pd.DataFrame:
-    engine = get_engine()
-    return pd.read_sql(
-        text(
-            """
-            SELECT r.*, l.name, l.lat, l.lon, l.industry
-            FROM climate_risk.risk_scores r
-            JOIN climate_risk.locations l ON l.location_id = r.location_id
-            ORDER BY r.location_id, r.year
-            """
-        ),
-        engine,
-    )
-
-
-@st.cache_data(ttl=300)
-def load_financial_impact() -> pd.DataFrame:
-    engine = get_engine()
-    return pd.read_sql(
-        text(
-            """
-            SELECT f.*, l.name, l.industry
-            FROM climate_risk.scenario_financial_impact f
-            JOIN climate_risk.locations l ON l.location_id = f.location_id
-            ORDER BY f.location_id, f.year, f.scenario
-            """
-        ),
-        engine,
-    )
-
+def load(query: str) -> pd.DataFrame:
+    return pd.read_sql(text(query), get_engine())
 
 try:
-    locations = load_locations()
-    risk = load_risk_scores()
-    impact = load_financial_impact()
-except Exception as exc:  # noqa: BLE001 -- surfaced to the user, not swallowed
-    st.error(f"Could not connect to the analytics database: {exc}")
+    locations = load("SELECT * FROM climate_risk.locations ORDER BY name")
+    risk = load("""SELECT r.*, l.name, l.lat, l.lon, l.industry, l.asset_value_usd
+                   FROM climate_risk.risk_scores r JOIN climate_risk.locations l ON l.location_id=r.location_id
+                   ORDER BY r.location_id, r.year""")
+    impact = load("""SELECT f.*, l.name, l.industry FROM climate_risk.scenario_financial_impact f
+                     JOIN climate_risk.locations l ON l.location_id=f.location_id""")
+except Exception as exc:
+    st.error(f"Could not connect to analytics database: {exc}")
+    st.stop()
+if locations.empty or risk.empty:
+    st.warning("No climate data. Run the climate pipeline, then refresh.")
     st.stop()
 
-if locations.empty:
-    st.warning(
-        "No data yet. Run the climate pipeline with scripts/run_pipelines.py, then refresh the dashboard."
-    )
+selected = st.multiselect("Locations in scope", locations["name"].tolist(), default=locations["name"].tolist())
+if not selected:
+    st.info("Select at least one location.")
     st.stop()
+risk_f = risk[risk["name"].isin(selected)].copy()
+impact_f = impact[impact["name"].isin(selected)].copy()
+year = int(risk_f["year"].max())
+latest = risk_f[risk_f["year"] == year].sort_values("risk_score", ascending=False)
+scenario = st.selectbox("Illustrative financial scenario", ["moderate", "severe", "mild"])
+impact_latest = impact_f[(impact_f["year"] == year) & (impact_f["scenario"] == scenario)].sort_values("estimated_impact_usd", ascending=False)
+top = latest.iloc[0]
+avg = float(latest["risk_score"].mean())
+total_impact = float(impact_latest["estimated_impact_usd"].sum()) if not impact_latest.empty else 0
+elevated = int((latest["risk_score"] >= 60).sum())
 
-selected_locations = st.multiselect(
-    "Locations", options=locations["name"].tolist(), default=locations["name"].tolist()
-)
-risk_f = risk[risk["name"].isin(selected_locations)]
-impact_f = impact[impact["name"].isin(selected_locations)]
+st.subheader("Executive readout")
+st.markdown(f"**{elevated} of {len(latest)} locations** have a heuristic risk score of 60 or above in {year}. **{top['name']}** ranks highest at **{top['risk_score']:.1f}/100**. The selected portfolio's {scenario}-scenario modeled exposure is **${total_impact:,.0f}**.")
+st.caption(f"Latest available year: {year}. The current year may be partial, so do not compare it directly with full prior years. Risk bands are triage labels, not actuarial classifications.")
+a,b,c,d=st.columns(4)
+a.metric("Average risk score",f"{avg:.1f}/100")
+b.metric("Highest-risk location",f"{top['risk_score']:.1f}/100",str(top["name"]))
+c.metric(f"Modeled exposure · {scenario}",f"${total_impact:,.0f}")
+d.metric("Locations ≥ 60 risk",f"{elevated}/{len(latest)}")
 
-if risk_f.empty:
-    st.info(
-        "Locations are loaded but no yearly risk scores exist yet — the "
-        "pipeline's `compute_risk_scores` task needs at least one full "
-        "The climate pipeline will populate `climate_risk.risk_scores`."
-    )
-    st.stop()
+left,right=st.columns((1.25,1))
+with left:
+    st.subheader("Risk concentration by location")
+    fig=px.bar(latest.sort_values("risk_score"),x="risk_score",y="name",orientation="h",color="risk_score",color_continuous_scale="OrRd",labels={"risk_score":"Heuristic risk score","name":"Location"})
+    fig.update_layout(coloraxis_showscale=False,yaxis_title=None,xaxis_range=[0,100])
+    st.plotly_chart(fig,use_container_width=True)
+with right:
+    st.subheader(f"Modeled impact · {scenario}")
+    if impact_latest.empty: st.info("No impact rows for this selection.")
+    else:
+        fig=px.bar(impact_latest.sort_values("estimated_impact_usd"),x="estimated_impact_usd",y="name",orientation="h",color="industry",labels={"estimated_impact_usd":"Estimated impact (USD)","name":"Location"})
+        fig.update_layout(yaxis_title=None)
+        st.plotly_chart(fig,use_container_width=True)
 
-col1, col2, col3 = st.columns(3)
-latest_year = int(risk_f["year"].max())
-latest = risk_f[risk_f["year"] == latest_year]
-col1.metric("Highest risk score", f"{latest['risk_score'].max():.0f}/100", latest.loc[latest['risk_score'].idxmax(), 'name'])
-col2.metric("Avg risk score (latest year)", f"{latest['risk_score'].mean():.1f}/100")
-col3.metric("Locations tracked", len(locations))
+st.subheader("Risk trajectory")
+fig=px.line(risk_f,x="year",y="risk_score",color="name",markers=True,labels={"risk_score":"Heuristic risk score","year":"Year","name":"Location"})
+fig.update_yaxes(range=[0,100])
+st.plotly_chart(fig,use_container_width=True)
 
-st.subheader("Business locations & climate risk")
-map_df = latest.copy()
-fig_map = px.scatter_geo(
-    map_df, lat="lat", lon="lon", size="risk_score", color="risk_score",
-    hover_name="name", hover_data={"industry": True, "risk_score": ":.1f", "lat": False, "lon": False},
-    color_continuous_scale="OrRd", scope="usa", title=f"Risk score by location ({latest_year})",
-)
-st.plotly_chart(fig_map, use_container_width=True)
+st.subheader("Recommended management actions")
+for _,row in latest.head(3).iterrows():
+    score=float(row["risk_score"])
+    action=("Prioritise a site-level resilience review and validate critical asset protection." if score>=60 else "Review local heat and heavy-rain exposure; confirm continuity and maintenance plans." if score>=30 else "Maintain routine monitoring and refresh the exposure assessment as new observations arrive.")
+    st.markdown(f"- **{row['name']} · {score:.1f}/100:** {action}")
+st.caption("Recommendations are prioritisation prompts based on a transparent heuristic. Validate site conditions and actual insured values before decisions.")
 
-st.subheader("Risk score trend by location")
-fig_trend = px.line(risk_f, x="year", y="risk_score", color="name", markers=True)
-st.plotly_chart(fig_trend, use_container_width=True)
-
-st.subheader("Estimated financial impact by scenario")
-scenario = st.selectbox("Scenario", options=["mild", "moderate", "severe"], index=1)
-impact_scenario = impact_f[(impact_f["scenario"] == scenario) & (impact_f["year"] == latest_year)]
-impact_scenario = impact_scenario.sort_values("estimated_impact_usd", ascending=False)
-fig_impact = px.bar(
-    impact_scenario, x="name", y="estimated_impact_usd", color="industry",
-    labels={"estimated_impact_usd": "Estimated impact (USD)", "name": "Location"},
-    title=f"Estimated {scenario}-scenario financial impact, {latest_year}",
-)
-st.plotly_chart(fig_impact, use_container_width=True)
-
-st.dataframe(
-    impact_scenario[["name", "industry", "estimated_impact_usd", "pct_of_asset_value"]]
-    .rename(columns={"name": "Location", "estimated_impact_usd": "Estimated impact (USD)", "pct_of_asset_value": "% of asset value"}),
-    use_container_width=True,
-    hide_index=True,
-)
-
+with st.expander("Location-level detail"):
+    detail=latest[["name","industry","year","risk_score","extreme_heat_days","heavy_precip_days","temp_anomaly_c"]].copy()
+    detail.columns=["Location","Industry","Year","Risk score","Extreme-heat days","Heavy-precipitation days","Temperature anomaly (°C)"]
+    st.dataframe(detail.round(2),use_container_width=True,hide_index=True)
 with st.expander("Methodology & limitations"):
-    st.markdown(
-        """
-        - **Climate data** is real, sourced from Open-Meteo's historical archive (no API key required).
-        - **Risk score** (0-100) is an illustrative heuristic: `extreme_heat_days * 1.5 + heavy_precip_days * 2.0 + max(temp_anomaly, 0) * 10`,
-          capped at 100. It is **not** a scientifically validated or actuarial climate risk model.
-        - **Temperature anomaly** is measured against each location's *own earliest year in this dataset*
-          (~3 years of history), not a 30-year climatological normal — treat it as a short-window signal only.
-        - **Business exposure** (industry, revenue, asset value) is synthetic and illustrative, not real company data.
-        - **Financial impact** = `(risk_score/100) * asset_value * scenario_multiplier`, where multipliers
-          (2% / 5% / 12% for mild/moderate/severe) are judgment-call placeholders, not derived from an insurance model.
-        """
-    )
+    st.markdown("- Real climate observations are sourced from Open-Meteo; industry, revenue and asset values are synthetic.\n- Risk score = heat days × 1.5 + heavy-precipitation days × 2 + positive temperature anomaly × 10, capped at 100.\n- Temperature anomaly uses each location's earliest year in this short dataset, not a 30-year normal.\n- Scenario multipliers are illustrative: mild 2%, moderate 5%, severe 12% of risk-weighted asset value.\n- Not a validated catastrophe, actuarial or insurance loss model. The latest year may be partial.")
