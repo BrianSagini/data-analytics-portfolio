@@ -1,113 +1,72 @@
-<!--
-PROFILE README DRAFT
-To activate this on GitHub, copy this file to README.md in a public repository
-named exactly BrianSagini, and copy profile/assets/profile-banner.svg to assets/profile-banner.svg.
--->
+# Brian Sagini Nyakonu
 
-<p align="center">
-  <img src="./assets/profile-banner.svg" alt="Brian Sagini Nyakonu — Finance, Business Intelligence, Data Science and AI" width="100%" />
-</p>
+**Data Science · AI & Machine Learning · Data Engineering · Business Intelligence · Finance & Risk Analytics**
 
-<h1 align="center">Brian Sagini Nyakonu</h1>
-<p align="center">
-  <strong>Finance &amp; Business Intelligence | Data Science | Applied AI</strong>
-</p>
-<p align="center">
-  Building analytical solutions that connect financial insight, business performance and intelligent technology.
-</p>
+Nairobi, Kenya · Open to suitable opportunities in Kenya, internationally and remotely.
 
-<p align="center">
-  <a href="https://github.com/BrianSagini/data-analytics-portfolio">Analytics Portfolio</a> ·
-  <a href="https://github.com/BrianSagini">GitHub</a>
-</p>
+- **Email:** briansagich12@gmail.com
+- **LinkedIn:** https://www.linkedin.com/in/brian-nyakonu-066185185/
+- **GitHub:** https://github.com/BrianSagini
+- **Website source:** [Open the interactive profile](index.html)
+- **CV:** [View the print-ready CV](cv.html) — use the browser's Print / Save as PDF option.
+
+## Professional summary
+
+Finance and data professional with 7+ years of experience across credit analysis, business intelligence, data engineering and project accounting in financial institutions and international development organisations. Experience includes managing risk across a loan portfolio exceeding KSh 500 million, building BI reporting infrastructure, engineering SQL/Python/Airflow data workflows, and delivering financial reporting for World Bank- and USAID-funded programmes.
+
+## Selected achievements
+
+- Managed credit risk across a loan portfolio exceeding KSh 500 million and assessed 500+ customers.
+- Contributed to a credit risk framework associated with a 15% reduction in credit losses.
+- Streamlined credit review workflows, reducing approval turnaround by 45%.
+- Built Power BI, SQL and Python reporting infrastructure for lending operations and executive KPIs.
+- Automated recurring work, saving approximately 90 staff hours monthly.
+- Resolved a data schema mismatch across 7 datasets and 35 pipeline steps at Old Mutual.
+- Supported project portfolios exceeding KSh 350 million and monthly disbursements above KSh 15 million.
+
+## Featured analytical projects
+
+| Project | Focus | Repository |
+|---|---|---|
+| Climate Risk & Business Impact Analyzer | Climate exposure, scenario analysis and business risk | [GitHub](https://github.com/BrianSagini/climate-risk-business-impact-analyzer) |
+| Dark Store Intelligence | Retail demand, inventory, fulfilment and forecasting | [GitHub](https://github.com/BrianSagini/dark-store-intelligence-dashboard) |
+| AI Hiring Bias Detector | Group-level fairness and adverse-impact auditing | [GitHub](https://github.com/BrianSagini/ai-hiring-bias-detector) |
+| Fraud Pattern Evolution Tracker | Anomaly detection and graph-based transaction analysis | [GitHub](https://github.com/BrianSagini/fraud-pattern-evolution-tracker) |
+| Healthcare Diabetes Risk Prediction | Reproducible machine-learning research prototype | [GitHub](https://github.com/BrianSagini/healthcare-diabetes-prediction) |
+| Credit Card Fraud Detection | Imbalanced financial transaction classification | [GitHub](https://github.com/BrianSagini/finance-creditcard-fraud-detection) |
+
+The complete public repository catalogue also includes Power BI reporting, climate trends, Atlas AI Trading, Mizani ERP / JengaFlow and AI Video Factory. Some are active foundations or works in progress; consult each repository for its current status.
+
+## Experience
+
+- **Data Analyst Consultant — Old Mutual** | Apr 2025 – Sep 2026
+- **Credit Analyst — Discount Capital Limited** | May 2023 – Nov 2025
+- **Business Intelligence Analyst — Discount Capital Limited** | May 2023 – Nov 2025
+- **Project Accountant, Kenya Climate Smart Agricultural Project — KALRO** | Mar 2020 – Mar 2023
+- **Project Consultant (Part-time) — KALRO** | Jan 2022 – Dec 2022
+- **Project Consultant (Part-time) — KOPIA Kenya Centre, KALRO** | Jan 2020 – Nov 2021
+- **USAID Project Accountant — KALRO** | Jan 2019 – Feb 2020
+- **Finance Intern — Kenya Revenue Authority** | Jan 2018 – Dec 2018
+
+## Education and professional qualifications
+
+- Bachelor of Science in Computer Science — Jomo Kenyatta University of Agriculture and Technology (2021–2023)
+- Bachelor of Commerce in Finance and Banking — Kisii University (2014–2018)
+- Certified Public Accountant (CPA) — Kisii University (2014–2021)
+- Data Science Programme — ALX Africa (Jan 2023–Present, as stated in latest CV)
+
+## Technical toolkit
+
+Python · SQL · PostgreSQL · Power BI · DAX · Apache Airflow · Azure Blob Storage · H2O AutoML · scikit-learn · Streamlit · FastAPI · Docker · Git/GitHub · Linux/WSL · data modelling · ETL · data quality · machine learning · financial modelling · credit and fraud risk.
+
+## Certifications
+
+- Business Analytics with Excel — Simplilearn (Jul 2024)
+- Financial Modeling & Valuation — CFI (Jul 2022)
+- Excel Formulas & Functions — Simplilearn (Jul 2022)
+- QuickBooks — Summit Institute (Apr 2021)
+- Certificate in Computer Studies — KIHBT (May 2014)
 
 ---
 
-## Professional profile
-
-I am a finance and business intelligence professional with an interest in using data, technology and analytical thinking to solve practical business problems.
-
-My work sits at the intersection of **financial analysis, credit and risk, business intelligence, data engineering and applied machine learning**. I enjoy turning complex datasets into clear evidence, useful reporting and decision-support tools — from exploratory analysis and predictive modelling to automated pipelines and interactive dashboards.
-
-I approach analytics with a business-first mindset: understand the decision, examine the quality and limitations of the evidence, select an appropriate method, and communicate the result clearly.
-
-## Core capabilities
-
-| Finance & business | Data & technology |
-|---|---|
-| Financial analysis and reporting | Python and SQL |
-| Credit analysis and risk assessment | Power BI and DAX |
-| Financial services analytics | PostgreSQL and data modelling |
-| Performance monitoring | Python data pipelines and SQL analytics |
-| Decision support | Machine learning and model evaluation |
-| Business process improvement | Streamlit, Plotly and Docker |
-| Data pipeline automation | GitHub Actions and reproducible Python workflows |
-
-## Selected projects
-
-### [Data Analytics Portfolio](https://github.com/BrianSagini/data-analytics-portfolio)
-An integrated portfolio of four end-to-end analytics projects covering climate risk, retail intelligence, recruitment fairness and fraud-pattern analysis. The projects bring together direct Python data pipelines, PostgreSQL, SQL analytics, eight Streamlit dashboard and model-results views, automated quality checks and documented business case studies. Power BI source packages are retained as optional supporting assets; the active portfolio showcase is Streamlit-first.
-
-**Focus:** Business intelligence · Data engineering · Applied analytics · Streamlit
-
-**Explore:** [Portfolio README](https://github.com/BrianSagini/data-analytics-portfolio) · [Climate dashboard](https://climate-risk-business-impact.streamlit.app/) · [Dark Store dashboard](https://dark-store-intelligence.streamlit.app/) · [Hiring fairness dashboard](https://ai-hiring-bias-detector.streamlit.app/) · [Fraud analytics dashboard](https://fraud-pattern-evolution.streamlit.app/)
-
-### [Fraud Pattern Evolution Tracker](https://github.com/BrianSagini/fraud-pattern-evolution-tracker)
-A fraud analytics project combining unsupervised anomaly detection, graph-based relationship analysis and supervised model comparisons. It evaluates detection results against documented synthetic ground truth and explains the precision–recall trade-offs.
-
-**Focus:** Financial crime analytics · Graph analytics · Machine learning
-
-### [Dark Store Intelligence Dashboard](https://github.com/BrianSagini/dark-store-intelligence-dashboard)
-A retail analytics solution exploring demand, inventory, fulfilment and forecasting, with an emphasis on translating model outputs into operational and inventory decisions.
-
-**Focus:** Operations analytics · Forecasting · Business intelligence
-
-### [AI Hiring Bias Detector](https://github.com/BrianSagini/ai-hiring-bias-detector)
-An analytical audit tool examining group-level selection-rate disparities and adverse-impact indicators. It is designed for fairness analysis, not candidate scoring or ranking.
-
-**Focus:** Responsible AI · Statistical analysis · Model governance
-
-### [Climate Risk & Business Impact Analyzer](https://github.com/BrianSagini/climate-risk-business-impact-analyzer)
-A data-driven exploration of climate exposure and potential business impacts, combining historical weather data with clearly labelled scenario assumptions.
-
-**Focus:** Risk analytics · Scenario analysis · Data visualisation
-
-### [Healthcare Diabetes Prediction](https://github.com/BrianSagini/healthcare-diabetes-prediction)
-A reproducible machine-learning research project covering data validation, preprocessing pipelines, model comparison, evaluation and an optional prediction API. It is a research prototype, not a clinically validated diagnostic tool.
-
-**Focus:** Predictive analytics · Reproducible ML · API development
-
-### [Credit Card Fraud Detection](https://github.com/BrianSagini/finance-creditcard-fraud-detection)
-A notebook-based study of transaction data, class imbalance and fraud classification using baseline machine-learning models.
-
-**Focus:** Credit card risk · Classification · Model evaluation
-
-## Technology toolkit
-
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/SQL-4479A1?style=flat-square&logo=postgresql&logoColor=white" alt="SQL" />
-  <img src="https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=222222" alt="Power BI" />
-  <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white" alt="Pandas" />
-  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
-  <img src="https://img.shields.io/badge/Apache_Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white" alt="Apache Airflow" />
-  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit" />
-</p>
-
-## What guides my work
-
-- **Business relevance:** analytics should help answer a real question or improve a decision.
-- **Evidence over hype:** distinguish measured results from assumptions, synthetic data and illustrative scenarios.
-- **Responsible modelling:** consider data leakage, class imbalance, fairness, validation and model limitations.
-- **Clear communication:** make findings understandable to technical and non-technical stakeholders.
-- **Continuous learning:** build, test, document and improve practical solutions.
-
-## Collaboration
-
-I welcome opportunities to contribute to work involving financial analytics, business intelligence, data science, risk analysis and applied AI — particularly projects where rigorous analysis can support better organisational decisions.
-
-<p align="center">
-  <em>Turning data into intelligence. Turning intelligence into impact.</em>
-</p>
+For the complete, interactive version, open [profile/index.html](index.html). For the CV, open [cv.html](cv.html).

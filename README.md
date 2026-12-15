@@ -18,6 +18,9 @@
 
 # Data Analytics Portfolio
 
+> **[Visit Brian Sagini Nyakonu's professional profile](profile/)** — career overview, selected projects, technical capabilities, experience and printable CV.
+
+
 This repository brings together four end-to-end analytical projects across climate exposure, retail operations, responsible AI and financial-crime analytics. The work demonstrates how raw or generated data can be transformed into validated datasets, PostgreSQL models, analytical measures and interactive decision-support applications.
 
 The portfolio is intentionally business-led: each project starts with a practical question, explains its data provenance and assumptions, documents its analytical method, and distinguishes demonstrated results from limitations.
