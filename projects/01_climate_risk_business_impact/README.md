@@ -13,7 +13,7 @@ A climate-risk analytics prototype that combines observed historical weather wit
 
 ## Application screenshots
 
-The images below are captured from the published Streamlit applications, not mockups. The AutoML view is a historical leaderboard snapshot rather than a live training session.
+The images below are genuine browser captures of the repository's Streamlit applications, run locally against a freshly populated project database. They are not mockups. The AutoML view is a historical leaderboard snapshot rather than a live training session.
 
 | Business dashboard | Machine-learning results |
 |---|---|
