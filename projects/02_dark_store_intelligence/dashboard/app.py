@@ -46,15 +46,15 @@ negative=int((pm["profit_estimate"]<0).sum()) if not pm.empty else 0
 inv_summary=inv.groupby("name").agg(avg_days_of_supply=("days_of_supply","mean"),restock_proxy_events=("stockout_days","sum"),avg_turnover=("turnover_ratio","mean")).reset_index()
 
 st.subheader("Executive readout")
-story=f"The selected network generated **\${revenue:,.0f}** across **{orders:,} orders** (average order value **\${aov:,.2f}**)."
-if month is not None: story+=f" In the latest modeled month (**{month}**), estimated network profit is **\${profit:,.0f}**, with **{negative} of {len(pm)} stores** showing a negative estimate."
+story=f"The selected network generated **${revenue:,.0f}** across **{orders:,} orders** (average order value **${aov:,.2f}**)."
+if month is not None: story+=f" In the latest modeled month (**{month}**), estimated network profit is **${profit:,.0f}**, with **{negative} of {len(pm)} stores** showing a negative estimate."
 st.markdown(story)
 st.caption("Revenue and orders reflect source transactions assigned to illustrative stores. Profitability, inventory and stockout indicators depend on synthetic assumptions.")
 a,b,c,d=st.columns(4)
-a.metric("Revenue in dataset",f"\${revenue:,.0f}")
+a.metric("Revenue in dataset",f"${revenue:,.0f}")
 b.metric("Orders",f"{orders:,}")
-c.metric("Average order value",f"\${aov:,.2f}")
-d.metric("Estimated profit · latest month",f"\${profit:,.0f}" if month is not None else "N/A")
+c.metric("Average order value",f"${aov:,.2f}")
+d.metric("Estimated profit · latest month",f"${profit:,.0f}" if month is not None else "N/A")
 
 left,right=st.columns((1.3,1))
 with left:
