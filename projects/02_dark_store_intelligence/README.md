@@ -13,7 +13,7 @@ A retail and fulfilment analytics prototype built around historical online retai
 
 ## Application screenshots
 
-The images below show the published Streamlit retail dashboard and its companion historical H2O AutoML leaderboard. Store allocation and financial assumptions remain synthetic, as explained below.
+The images below are genuine browser captures of the local Streamlit retail dashboard and its companion historical H2O AutoML leaderboard, populated by the project's documented pipeline. Store allocation and financial assumptions remain synthetic, as explained below.
 
 | Business dashboard | Machine-learning results |
 |---|---|
