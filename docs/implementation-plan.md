@@ -322,3 +322,42 @@ A workflow run that cannot reach an app, or that detects an error/empty state, m
 
 
 Benchmark refinement: the review also checked MarcSkovMadsen/awesome-streamlit (approximately 2.3k stars), streamlit/llm-examples (approximately 961 stars) and streamlit/demo-uber-nyc-pickups (approximately 371 stars). The detailed comparison and adaptation checklist are now maintained in docs/benchmark-review.md and linked from the root README.
+
+
+## 2026-12-15 — Data analytics portfolio benchmark and project-storytelling improvements
+
+The user authorised autonomous completion of the portfolio improvement work on the existing working branch. The main repository remains unchanged; PR #1 remains open and unmerged.
+
+### Repositories inspected
+
+- AlexTheAnalyst/PortfolioProjects — 1,626 stars at review time. Used as the portfolio-level reference for project discoverability, breadth across analyst tools and straightforward project entry points.
+- DataWithBaraa/sql-data-analytics-project — 316 stars at review time. Used as the project-level reference for numbered analysis stages, ordered SQL scripts, separation of data/docs/scripts, a project roadmap and links from analytical chapters to source queries.
+- CICIFLY/Data-Analytics-Projects — 591 stars at review time. Used as a reference for showing supporting notebooks, visual evidence and written findings.
+- Supporting references from the previous review remain documented in docs/benchmark-review.md. Star counts are snapshots, not quality ratings.
+
+### Adaptations implemented
+
+- [x] Expanded docs/benchmark-review.md with the selected data-analysis references, verified GitHub star counts and specific patterns to adapt.
+- [x] Added docs/analysis-project-standard.md with a reusable business-first, provenance-led, staged analytical workflow and a project-quality checklist.
+- [x] Added docs/portfolio-roadmap.md with a Mermaid lifecycle diagram and project-by-project analytical paths.
+- [x] Updated the root README project catalogue to link directly to the four case studies as well as the project READMEs.
+- [x] Added portfolio navigation by business/operational analytics, data engineering/SQL, data science/ML and responsible AI/risk.
+- [x] Updated the root README and project README screenshot descriptions to document genuine local application captures rather than implying screenshots are from currently hosted app instances.
+- [x] Added four local Docker Compose AutoML Streamlit services on ports 8505–8508. Existing four dashboard services remain on ports 8501–8504.
+- [x] Reworked screenshot automation to provision temporary database credentials, start PostgreSQL, execute the four pipelines, start all eight local Streamlit apps and capture only after heading/content/error checks pass.
+- [x] Extended the screenshot workflow timeout to 60 minutes and ensured docker compose down runs even after failure; it does not delete the named volume.
+
+### Screenshot failure investigation
+
+The first hosted-app capture run (49247060222) failed all eight captures. The remote apps either did not render the expected heading or were not reachable in a meaningful ready state. The artifact contained the manifest/README only, not valid PNG screenshots. This failure is not hidden or represented as successful delivery.
+
+The capture design was therefore changed to run the actual repository apps locally against a freshly populated PostgreSQL database in GitHub Actions. The next workflow run must prove that all four pipelines and all eight local apps execute successfully before any screenshots are committed.
+
+### Remaining verification
+
+- [ ] Validate docker compose config after adding the four AutoML services.
+- [ ] Verify the local capture workflow completes all four project pipelines.
+- [ ] Verify all eight Streamlit pages pass capture checks and produce eight PNGs.
+- [ ] Inspect screenshot artifact and rendered galleries for quality.
+- [ ] Confirm the screenshot commit and final CI run on the latest branch head.
+- [ ] Review all PR checks and resolve failures without merging PR #1.
