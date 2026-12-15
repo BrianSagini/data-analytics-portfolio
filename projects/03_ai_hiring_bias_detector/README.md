@@ -15,7 +15,7 @@ A responsible-AI audit demonstration that examines group-level differences acros
 
 ## Application screenshots
 
-The images below show the published Streamlit fairness-audit dashboard and its companion historical H2O AutoML leaderboard. All applicant data are synthetic; neither view is a candidate-selection tool.
+The images below are genuine browser captures of the local Streamlit fairness-audit dashboard and its companion historical H2O AutoML leaderboard, populated by the project's documented pipeline. All applicant data are synthetic; neither view is a candidate-selection tool.
 
 | Fairness audit dashboard | Machine-learning results |
 |---|---|
