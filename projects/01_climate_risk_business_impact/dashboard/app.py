@@ -46,12 +46,12 @@ total_impact = float(impact_latest["estimated_impact_usd"].sum()) if not impact_
 elevated = int((latest["risk_score"] >= 60).sum())
 
 st.subheader("Executive readout")
-st.markdown(f"**{elevated} of {len(latest)} locations** have a heuristic risk score of 60 or above in {year}. **{top['name']}** ranks highest at **{top['risk_score']:.1f}/100**. The selected portfolio's {scenario}-scenario modeled exposure is **\${total_impact:,.0f}**.")
+st.markdown(f"**{elevated} of {len(latest)} locations** have a heuristic risk score of 60 or above in {year}. **{top['name']}** ranks highest at **{top['risk_score']:.1f}/100**. The selected portfolio's {scenario}-scenario modeled exposure is **${total_impact:,.0f}**.")
 st.caption(f"Latest available year: {year}. The current year may be partial, so do not compare it directly with full prior years. Risk bands are triage labels, not actuarial classifications.")
 a,b,c,d=st.columns(4)
 a.metric("Average risk score",f"{avg:.1f}/100")
 b.metric("Highest-risk location",f"{top['risk_score']:.1f}/100",str(top["name"]))
-c.metric(f"Modeled exposure · {scenario}",f"\${total_impact:,.0f}")
+c.metric(f"Modeled exposure · {scenario}",f"${total_impact:,.0f}")
 d.metric("Locations ≥ 60 risk",f"{elevated}/{len(latest)}")
 
 left,right=st.columns((1.25,1))
