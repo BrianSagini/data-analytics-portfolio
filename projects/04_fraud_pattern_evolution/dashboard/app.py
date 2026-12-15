@@ -37,13 +37,13 @@ ring_accounts=int(graph["account_id"].nunique()) if not graph.empty else 0
 st.subheader("Executive readout")
 if ev is not None:
     precision,recall=float(ev["precision"]),float(ev["recall"])
-    st.markdown(f"The latest month shows a **{rate:.2%} synthetic fraud rate** and **\${fraud_amount:,.0f}** in labelled fraudulent transaction value. The anomaly detector has **{recall:.0%} recall** and **{precision:.0%} precision** at the evaluated threshold. Treat flagged activity as a human-review signal, not an automated decision.")
+    st.markdown(f"The latest month shows a **{rate:.2%} synthetic fraud rate** and **${fraud_amount:,.0f}** in labelled fraudulent transaction value. The anomaly detector has **{recall:.0%} recall** and **{precision:.0%} precision** at the evaluated threshold. Treat flagged activity as a human-review signal, not an automated decision.")
 else:
     st.markdown(f"The latest month shows a **{rate:.2%} synthetic fraud rate**. Model evaluation metrics are not available.")
 st.caption("Monthly fraud value is generated ground truth. The recent-alert table is capped at 500 records, not a complete case-management queue.")
 a,b,c,d=st.columns(4)
 a.metric("Latest-month fraud rate",f"{rate:.2%}")
-b.metric("Fraudulent transaction value",f"\${fraud_amount:,.0f}")
+b.metric("Fraudulent transaction value",f"${fraud_amount:,.0f}")
 c.metric("Model recall",f"{float(ev['recall']):.2f}" if ev is not None else "N/A")
 d.metric("Model precision",f"{float(ev['precision']):.2f}" if ev is not None else "N/A")
 
